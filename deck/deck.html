@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicVoice: pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: #0e2a47; }
+  .s { width: 1280px; height: 720px; padding: 64px 80px; page-break-after: always; background: #f7f4ee; position: relative; overflow: hidden; }
+  .s.dark { background: #0e2a47; color: #fff; }
+  h1 { font-size: 96px; margin: 120px 0 10px; letter-spacing: -2px; }
+  h2 { font-size: 44px; margin: 0 0 28px; }
+  p, li { font-size: 25px; line-height: 1.45; }
+  ul { padding-left: 28px; margin: 0; }
+  li { margin-bottom: 10px; }
+  .accent { color: #e2731b; }
+  .tag { font-size: 30px; font-weight: 600; }
+  .foot { position: absolute; bottom: 28px; left: 80px; right: 80px; font-size: 15px; opacity: .7; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .box { background: #fff; border: 1px solid #e3ddd2; border-radius: 16px; padding: 22px 26px; }
+  .dark .box { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+  .box h3 { margin: 0 0 8px; font-size: 26px; }
+  .box p { margin: 0; font-size: 21px; }
+  .small { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<section class="s dark">
+  <h1>CivicVoice</h1>
+  <p class="tag">Say it. File it. Track it.</p>
+  <p class="tag accent">குரல் கொடுங்கள், குறை பதிவாகும்</p>
+  <p>A voice-first civic complaint app. Launching in Tamil Nadu.</p>
+  <p class="foot">India Runs on Voice hackathon, Round 2 · Independent prototype. Not connected to, or endorsed by, any government.</p>
+</section>
+
+<section class="s">
+  <h2>The problem</h2>
+  <ul>
+    <li>Potholes, blocked drains, garbage, broken streetlights, open manholes and irregular water supply affect people every day.</li>
+    <li>Reporting them usually means forms, apps in English, logins and long menus. Many people give up, or post on social media and hope someone notices.</li>
+    <li>After reporting, people rarely know what happened. Complaints get closed without a proper fix.</li>
+  </ul>
+  <p class="small">Examples from the founder's own life: potholes on OMR, Chennai (daily route); a Sholinganallur stretch fixed only after an Instagram post; water supply in Ooty only every few days (residents' accounts; DT Next, April 2024, reported the problem across 36 wards).</p>
+  <p class="foot">Sources: founder's own experience; DT Next, April 2024 (link to be added).</p>
+</section>
+
+<section class="s">
+  <h2>The solution: speak, check, submit, track</h2>
+  <div class="cols">
+    <div class="box"><h3>1. Speak</h3><p>Tap the mic and describe the problem in Tamil, English or both (Auto). Listening continues until you pause.</p></div>
+    <div class="box"><h3>2. Check</h3><p>The app fills a simple form: problem, place, urgency, your words. Anything it did not hear is left empty and asked for, never guessed.</p></div>
+    <div class="box"><h3>3. Submit</h3><p>Add up to 5 photos, your name and phone. You get a reference number. Urgent hazards show helpline numbers.</p></div>
+    <div class="box"><h3>4. Track and reopen</h3><p>See every status step and full history. If it is closed but not fixed, say so, add a reason and a photo, and it is filed again.</p></div>
+  </div>
+  <p class="foot">Built and working today in the prototype. Complaints stay inside CivicVoice; nothing is sent to any government system.</p>
+</section>
+
+<section class="s">
+  <h2>Who it is for</h2>
+  <ul>
+    <li><b>Residents</b> who are more comfortable speaking than typing, or speaking Tamil rather than English: older people, daily commuters, people with low literacy.</li>
+    <li><b>Resident welfare associations and ward volunteers</b> who report problems for a whole street.</li>
+    <li><b>Later:</b> civic bodies that want clear, structured, photo-backed complaints instead of free-text posts.</li>
+  </ul>
+  <p><b>How many:</b> every household in a city with civic services is a potential user. We do not quote a market size here until we have a verified source; first-year numbers below are targets, not measurements.</p>
+  <p class="foot">No unsourced statistics are used in this deck.</p>
+</section>
+
+<section class="s">
+  <h2>How it works (and what it depends on)</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Speech to text:</b> the browser's built-in speech recognition (Chrome, Edge). Free today. Optional Wispr Flow speech when an API key is set.</li>
+        <li><b>Understanding:</b> built-in keyword rules, no key needed. Optional AI model, used only when its answer matches the user's own words.</li>
+        <li><b>Server:</b> Node 22, zero npm packages, one JSON file. Starts with <i>docker compose up</i>, no keys.</li>
+        <li><b>Per-state config:</b> languages, words, departments and helplines live in config files, not code. Karnataka stub included.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>If a dependency gets costly or stops</h3>
+      <p>Browser speech is free but has no guarantee and works best in Chrome/Edge: the typed box always works as a fallback. Wispr and the AI model are optional: without keys the app shows "key not set" and keeps working on built-in rules. No paid service is required to run it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>Launch plan</h2>
+  <ul>
+    <li><b>Step 1 (target):</b> ten first users on OMR, Chennai: neighbours, a resident welfare association and daily commuters. Watch them report real problems by voice; fix the words the app misses (config only).</li>
+    <li><b>Step 2 (target):</b> one resident welfare association uses it for a month to collect and follow up street problems.</li>
+    <li><b>Step 3 (target):</b> share structured reports with the local civic body, with permission, and verify department and helpline mappings from official sources (current ones are marked mock).</li>
+    <li><b>Step 4 (target):</b> a second state by adding its config file, starting with the Karnataka stub.</li>
+  </ul>
+  <p class="foot">All steps above are plans and targets, not results.</p>
+</section>
+
+<section class="s dark">
+  <h2>What is real today</h2>
+  <ul>
+    <li>Working prototype: landing, record, check and submit, track, status screens.</li>
+    <li>Voice in Tamil, English or both; typed fallback; editable form; up to 5 photos; name and phone; reference numbers; status steps; reopen with reason and photos.</li>
+    <li>23 automated tests pass. Runs with <i>docker compose up</i>, no keys.</li>
+    <li>Not yet verified: real-world Tamil speech accuracy across devices, the live Wispr API (needs an approved key), official department mappings.</li>
+  </ul>
+  <p class="foot">CivicVoice · Independent prototype · Not connected to, or endorsed by, any government.</p>
+</section>
+
+</body>
+</html>
