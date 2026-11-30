@@ -1,0 +1,33 @@
+{
+  "state_code": "karnataka",
+  "state_name": "Karnataka",
+  "stub": true,
+  "inherit": "tamil_nadu",
+  "languages": [
+    { "code": "kn-IN", "label": "ಕನ್ನಡ" },
+    { "code": "en-IN", "label": "English" }
+  ],
+  "default_language": "kn-IN",
+  "phrases": {
+    "greeting": { "kn": "ನಮಸ್ಕಾರ. ಏನು ಸಮಸ್ಯೆ? ಹೇಳಿ.", "en": "Hello. What is the problem? Please tell me." },
+    "ask_landmark": { "kn": "ಯಾವ ಸ್ಥಳದ ಹತ್ತಿರ?", "en": "Which landmark is it near?" },
+    "confirm": { "kn": "ದಾಖಲಿಸಲೇ?", "en": "Shall I file this?" }
+  },
+  "yes_words": ["haudu", "yes", "ok", "okay", "sari"],
+  "no_words": ["illa", "no"],
+  "correct_words": ["change", "correct"],
+  "skip_words": ["skip"],
+  "status_words": ["status"],
+  "issue_types": {
+    "road_damage": { "label": { "kn": "ರಸ್ತೆ ಹಾನಿ", "en": "Road damage" }, "synonyms": ["pothole", "gadde", "road damage"], "body": "Local civic body (stub, to be configured)" },
+    "drainage": { "label": { "kn": "ಚರಂಡಿ", "en": "Drainage" }, "synonyms": ["drainage", "drain", "charandi"], "body": "Local civic body (stub, to be configured)" },
+    "garbage": { "label": { "kn": "ಕಸ", "en": "Garbage" }, "synonyms": ["garbage", "kasa"], "body": "Local civic body (stub, to be configured)" },
+    "streetlight": { "label": { "kn": "ಬೀದಿ ದೀಪ", "en": "Streetlight" }, "synonyms": ["streetlight", "street light"], "body": "Local civic body (stub, to be configured)" },
+    "water_supply": { "label": { "kn": "ನೀರು ಪೂರೈಕೆ", "en": "Water supply" }, "synonyms": ["water supply", "no water"], "body": "Local civic body (stub, to be configured)" },
+    "open_manhole": { "label": { "kn": "ತೆರೆದ ಮ್ಯಾನ್‌ಹೋಲ್", "en": "Open manhole" }, "synonyms": ["manhole"], "body": "Local civic body (stub, to be configured)" },
+    "other": { "label": { "kn": "ಇತರೆ", "en": "Other" }, "synonyms": [], "body": "To be decided" }
+  },
+  "urgency_high_words": ["accident", "danger", "flood"],
+  "busy_place_words": ["highway", "signal", "junction", "main road"],
+  "helplines": []
+}

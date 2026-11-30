@@ -1,0 +1,436 @@
+{
+  "state_code": "tamil_nadu",
+  "state_name": "Tamil Nadu",
+  "stub": false,
+  "languages": [
+    {
+      "code": "ta-IN",
+      "label": "தமிழ்"
+    },
+    {
+      "code": "en-IN",
+      "label": "English"
+    }
+  ],
+  "default_language": "ta-IN",
+  "phrases": {
+    "greeting": {
+      "ta": "வணக்கம். என்ன பிரச்சனை? சொல்லுங்கள்.",
+      "en": "Hello. What is the problem? Please tell me."
+    },
+    "ask_landmark": {
+      "ta": "எந்த இடத்துக்கு பக்கத்துல?",
+      "en": "Which landmark is it near?"
+    },
+    "ask_photo": {
+      "ta": "புகைப்படம் எடுக்கணுமா? வேண்டாம்னா தவிர்க்கலாம்.",
+      "en": "Do you want to add a photo? You can skip."
+    },
+    "ask_issue": {
+      "ta": "ரோடு, டிரைனேஜ், குப்பை, லைட், தண்ணீர்? எது?",
+      "en": "Road, drainage, garbage, light or water? Which one?"
+    },
+    "ask_correction": {
+      "ta": "மாத்தி சொல்லுங்க.",
+      "en": "Please say the correction."
+    },
+    "readback": {
+      "ta": "புகார்:",
+      "en": "Complaint:"
+    },
+    "confirm": {
+      "ta": "பதிவு செய்யட்டுமா?",
+      "en": "Shall I file this?"
+    },
+    "filed": {
+      "ta": "பதிவு செய்யப்பட்டது. குறிப்பு எண்",
+      "en": "Filed. Your reference number is"
+    },
+    "status_prefix": {
+      "ta": "உங்கள் புகாரின் நிலை:",
+      "en": "Your complaint status is:"
+    },
+    "ask_fixed": {
+      "ta": "பிரச்சனை சரியாகிவிட்டதா?",
+      "en": "Has the problem been fixed?"
+    },
+    "reopened": {
+      "ta": "மறுபடியும் பதிவு செய்தேன்.",
+      "en": "I have raised it again."
+    },
+    "ok_noted": {
+      "ta": "சரி, நன்றி.",
+      "en": "Okay, thank you."
+    },
+    "retry_noise": {
+      "ta": "சத்தம் அதிகமா இருக்கு. மறுபடி சொல்லுங்க.",
+      "en": "It is noisy. Please say it again."
+    },
+    "no_complaint": {
+      "ta": "இன்னும் புகார் எதுவும் இல்லை.",
+      "en": "There is no complaint yet."
+    },
+    "location_question": {
+      "ta": "உங்கள் போன் இருப்பிடத்தை பயன்படுத்தலாமா?",
+      "en": "May I use your phone's location?"
+    },
+    "need_location": {
+      "ta": "இடம் தெரிந்தால்தான் புகாரை கண்டுபிடிக்க முடியும். இடத்தை டைப் பண்ணுங்க.",
+      "en": "A location is needed to find the place. Please type an address or landmark."
+    },
+    "mic_denied": {
+      "ta": "மைக் தடுக்கப்பட்டுள்ளது. அனுமதி கொடுங்க, இல்லனா டைப் பண்ணுங்க.",
+      "en": "The microphone is blocked. Allow it in the browser, or type instead."
+    },
+    "no_speech_support": {
+      "ta": "இந்த பிரௌசரில் குரல் வசதி இல்லை. Chrome அல்லது Edge பயன்படுத்துங்க, இல்லனா டைப் பண்ணுங்க.",
+      "en": "This browser does not support voice input. Use Chrome or Edge, or type instead."
+    },
+    "network_error": {
+      "ta": "குரல் சேவையை அடைய முடியவில்லை. இணையத்தை பாருங்க, இல்லனா டைப் பண்ணுங்க.",
+      "en": "The browser's speech service could not be reached. Check the internet, try Chrome or Edge, or type instead."
+    },
+    "safety_advisory": {
+      "ta": "இது ஆபத்தான பிரச்சனை. உடனே உதவி எண்ணை அழையுங்கள்.",
+      "en": "This looks dangerous. Please also call the helpline now."
+    },
+    "no_voice": {
+      "ta": "இந்த சாதனத்தில் தமிழ் குரல் இல்லை. பதில்கள் திரையில் காட்டப்படும்.",
+      "en": "This device has no voice for this language. Replies are shown on screen."
+    },
+    "wispr_failed": {
+      "ta": "Wispr குரல் சேவை கிடைக்கவில்லை. பிரௌசர் குரல் பயன்படுத்துகிறேன்.",
+      "en": "Wispr speech is unavailable. Switching to browser speech."
+    },
+    "tap_hint": {
+      "ta": "மைக்கை தொட்டு பேசுங்கள்.",
+      "en": "Tap the microphone and speak."
+    },
+    "landing_line": {
+      "ta": "குரல் கொடுங்கள், குறை பதிவாகும்",
+      "en": "Speak up, and your complaint gets recorded."
+    }
+  },
+  "urgency_labels": {
+    "high": {
+      "ta": "அதிக அவசரம்",
+      "en": "high urgency"
+    },
+    "medium": {
+      "ta": "நடுத்தர அவசரம்",
+      "en": "medium urgency"
+    },
+    "low": {
+      "ta": "குறைந்த அவசரம்",
+      "en": "low urgency"
+    }
+  },
+  "status_labels": {
+    "Filed": {
+      "ta": "பதிவு செய்யப்பட்டது",
+      "en": "Filed"
+    },
+    "Assigned": {
+      "ta": "ஒதுக்கப்பட்டது",
+      "en": "Assigned"
+    },
+    "In Progress": {
+      "ta": "நடைபெறுகிறது",
+      "en": "In progress"
+    },
+    "Closed": {
+      "ta": "முடிக்கப்பட்டது",
+      "en": "Closed"
+    },
+    "Reopened": {
+      "ta": "மீண்டும் திறக்கப்பட்டது",
+      "en": "Reopened"
+    }
+  },
+  "yes_words": [
+    "aama",
+    "ama",
+    "yes",
+    "ok",
+    "okay",
+    "sari",
+    "seri",
+    "ஆமா",
+    "ஆம்",
+    "சரி"
+  ],
+  "no_words": [
+    "illa",
+    "illai",
+    "no",
+    "venam",
+    "vendam",
+    "இல்ல",
+    "இல்லை",
+    "வேண்டாம்"
+  ],
+  "correct_words": [
+    "maathunga",
+    "mathunga",
+    "change",
+    "correct",
+    "மாத்துங்க"
+  ],
+  "skip_words": [
+    "skip",
+    "venam",
+    "vendam",
+    "thavirkka",
+    "வேண்டாம்",
+    "தவிர்"
+  ],
+  "status_words": [
+    "ennachu",
+    "status",
+    "enna aachu",
+    "என்னாச்சு",
+    "நிலை"
+  ],
+  "landmark_markers_before": [
+    "pakkathula",
+    "pakkathil",
+    "pakkathu",
+    "pakkam",
+    "பக்கத்துல",
+    "பக்கத்தில்",
+    "பக்கத்து",
+    "அருகில்",
+    "அருகே"
+  ],
+  "landmark_markers_after": [
+    "near",
+    "opposite",
+    "beside",
+    "adjacent"
+  ],
+  "stop_words": [
+    "la",
+    "ila",
+    "il",
+    "in",
+    "at",
+    "on",
+    "ah",
+    "aa",
+    "a",
+    "an",
+    "the",
+    "our",
+    "my",
+    "is",
+    "are",
+    "there",
+    "illa",
+    "irukku",
+    "iruku",
+    "nu",
+    "and",
+    "kitta",
+    "since",
+    "for",
+    "of",
+    "to",
+    "this",
+    "that",
+    "one",
+    "ல",
+    "இல்ல",
+    "இருக்கு",
+    "இருக்கிறது",
+    "ஒரு",
+    "எங்க",
+    "எங்கள்",
+    "என்னோட"
+  ],
+  "place_words": [
+    "signal",
+    "bus stand",
+    "bus stop",
+    "junction",
+    "school",
+    "temple",
+    "hospital",
+    "market",
+    "station",
+    "bridge",
+    "சிக்னல்",
+    "பஸ் ஸ்டாப்",
+    "பஸ் ஸ்டாண்ட்",
+    "கோவில்",
+    "பள்ளி",
+    "மருத்துவமனை"
+  ],
+  "issue_types": {
+    "road_damage": {
+      "label": {
+        "ta": "சாலை சேதம்",
+        "en": "Road damage"
+      },
+      "synonyms": [
+        "pothole",
+        "pallam",
+        "gadda",
+        "kuzhi",
+        "road damage",
+        "broken road",
+        "பள்ளம்",
+        "குழி",
+        "சாலை",
+        "பாத்ஹோல்",
+        "பாட்ஹோல்"
+      ],
+      "body": "Local civic body or highways team (mock mapping, verify before real use)"
+    },
+    "drainage": {
+      "label": {
+        "ta": "வடிகால் பிரச்சனை",
+        "en": "Drainage problem"
+      },
+      "synonyms": [
+        "drainage",
+        "drain",
+        "sewage",
+        "sewer",
+        "kazhivu neer",
+        "ozhugudhu",
+        "overflow",
+        "வடிகால்",
+        "கழிவுநீர்",
+        "டிரைனேஜ்",
+        "ட்ரைனேஜ்",
+        "டிரெயினேஜ்"
+      ],
+      "body": "Metro water and sewerage board (mock mapping, verify before real use)"
+    },
+    "garbage": {
+      "label": {
+        "ta": "குப்பை",
+        "en": "Garbage"
+      },
+      "synonyms": [
+        "garbage",
+        "kuppai",
+        "waste",
+        "trash",
+        "குப்பை",
+        "கார்பேஜ்"
+      ],
+      "body": "Solid waste management team (mock mapping, verify before real use)"
+    },
+    "streetlight": {
+      "label": {
+        "ta": "தெருவிளக்கு",
+        "en": "Streetlight"
+      },
+      "synonyms": [
+        "streetlight",
+        "street light",
+        "theru vilakku",
+        "vilakku",
+        "light",
+        "தெருவிளக்கு",
+        "விளக்கு",
+        "ஸ்ட்ரீட் லைட்",
+        "ஸ்ட்ரீட்லைட்",
+        "லைட்"
+      ],
+      "body": "Electrical wing of the local body (mock mapping, verify before real use)"
+    },
+    "water_supply": {
+      "label": {
+        "ta": "குடிநீர் பிரச்சனை",
+        "en": "Water supply"
+      },
+      "synonyms": [
+        "water supply",
+        "no water",
+        "kudineer",
+        "thanni varala",
+        "drinking water",
+        "குடிநீர்",
+        "தண்ணி வரல",
+        "தண்ணீர் வரல"
+      ],
+      "body": "Water supply team (mock mapping, verify before real use)"
+    },
+    "open_manhole": {
+      "label": {
+        "ta": "திறந்த மேன்ஹோல்",
+        "en": "Open manhole"
+      },
+      "synonyms": [
+        "manhole",
+        "open manhole",
+        "மேன்ஹோல்",
+        "மேன் ஹோல்"
+      ],
+      "body": "Sewerage team (mock mapping, verify before real use)"
+    },
+    "other": {
+      "label": {
+        "ta": "மற்றவை",
+        "en": "Other"
+      },
+      "synonyms": [],
+      "body": "To be decided"
+    }
+  },
+  "urgency_high_words": [
+    "accident",
+    "bayama",
+    "danger",
+    "dangerous",
+    "flood",
+    "flooding",
+    "live wire",
+    "open manhole",
+    "periya pallam",
+    "ஆபத்து",
+    "பயமா"
+  ],
+  "busy_place_words": [
+    "omr",
+    "highway",
+    "signal",
+    "junction",
+    "main road",
+    "bridge",
+    "ஓஎம்ஆர்",
+    "சிக்னல்",
+    "ஜங்ஷன்",
+    "ஹைவே"
+  ],
+  "helplines": [
+    {
+      "name": "Greater Chennai Corporation complaints",
+      "number": "1913"
+    },
+    {
+      "name": "Chennai Metro Water (CMWSSB)",
+      "number": "1916"
+    },
+    {
+      "name": "CM Helpline (Mudhalvarin Mugavari)",
+      "number": "1100"
+    }
+  ],
+  "dictionary_hints": [
+    "OMR",
+    "Sholinganallur",
+    "Perungudi",
+    "Thoraipakkam",
+    "Karapakkam",
+    "Navalur",
+    "Siruseri",
+    "Velachery",
+    "Taramani",
+    "Udhagamandalam",
+    "Ooty",
+    "Chennai"
+  ]
+}
