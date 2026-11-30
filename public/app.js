@@ -98,21 +98,24 @@ const say = (key, extra) => { S.lastQ = key; return speak(phrase(key) + (extra ?
 const PENDING = { fIssue: 'Waiting for you to speak', fLandmark: 'Not given yet', fUrgency: 'Not known yet', fDesc: 'Nothing yet', fBody: 'Decided from the problem type', fPhoto: 'None' };
 function setField(id, value) {
   const el = $(id);
+  if (el.tagName === 'SELECT' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { if (document.activeElement !== el) el.value = value || ''; return; }
   el.textContent = value || PENDING[id];
   el.className = value ? '' : 'pending';
 }
 function renderCard() {
   const f = S.fields;
   const cfg = S.cfg;
+  fillIssueSelect();
   if (!f) {
     Object.keys(PENDING).forEach((id) => setField(id, null));
     $('safety').hidden = true;
-    $('toReview').disabled = true;
+    updateNext();
     return;
   }
   const def = cfg.issue_types[f.issue_type];
-  setField('fIssue', f.issue_type === 'other' ? null : pick(def && def.label));
+  setField('fIssue', f.issue_type === 'other' ? null : f.issue_type);
   setField('fLandmark', f.landmark ? cap(f.landmark) : f.lat != null ? 'Your phone location' : null);
+  $('errIssue').textContent = ''; $('errWhere').textContent = '';
   setField('fUrgency', cap(pick(cfg.urgency_labels && cfg.urgency_labels[f.urgency]) || f.urgency));
   setField('fDesc', f.description);
   setField('fBody', f.issue_type === 'other' ? null : def && def.body);
@@ -120,7 +123,7 @@ function renderCard() {
   if (S.photo) { ph.className = ''; ph.innerHTML = ''; const img = new Image(); img.src = S.photo; img.alt = 'Attached photo'; ph.appendChild(img); }
   else setField('fPhoto', null);
   renderSafety();
-  $('toReview').disabled = !(f.issue_type !== 'other' && (f.landmark || f.lat != null));
+  updateNext();
 }
 function renderSafety() {
   const box = $('safety');
@@ -184,6 +187,7 @@ function renderLatest() {
 /* ---------- listening: browser speech ---------- */
 function stopRec() {
   S.recId++;
+  S.finishRec = null;
   if (S.rec) { try { S.rec.abort(); } catch (e) { /* ignore */ } S.rec = null; }
   if (S.stopRecording) { S.stopRecording(true); S.stopRecording = null; }
 }
@@ -194,25 +198,37 @@ function listen() {
   const id = S.recId;
   const r = new SR();
   S.rec = r;
-  r.lang = S.lang; r.interimResults = true; r.continuous = false; r.maxAlternatives = 5;
-  let heard = false, done = false;
+  r.lang = S.auto ? S.cfg.default_language : S.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 5;
+  let heard = false, done = false, finals = '', segs = 0, lastAlts = [], quiet = null;
+  const finish = () => {
+    if (done || id !== S.recId) return;
+    done = true; clearTimeout(quiet); S.finishRec = null;
+    try { r.stop(); } catch (e) { /* ignore */ }
+    const t = (finals || $('transcript').textContent).trim();
+    if (!t) { setMic('idle'); return; }
+    if (S.auto) autoPickLang(t);
+    updateNext();
+    handle(t, segs === 1 ? lastAlts : []);
+  };
+  S.finishRec = finish;
   const silence = setTimeout(() => { if (!heard && id === S.recId) { try { r.abort(); } catch (e) { /* ignore */ } onSilence(); } }, 6000);
   r.onstart = () => { if (id === S.recId) setMic('listening'); };
   r.onresult = (e) => {
     if (id !== S.recId) return;
     heard = true; clearTimeout(silence);
-    let text = '', final = false, last = null;
+    let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      text += e.results[i][0].transcript;
-      if (e.results[i].isFinal) { final = true; last = e.results[i]; }
+      const res = e.results[i];
+      if (res.isFinal) {
+        finals += res[0].transcript.trim() + ' '; segs++;
+        lastAlts = [];
+        for (let j = 1; j < res.length; j++) if (res[j] && res[j].transcript) lastAlts.push(res[j].transcript.trim());
+      } else interim += res[0].transcript;
     }
-    $('transcript').textContent = text;
-    if (final && !done) {
-      done = true;
-      const alts = [];
-      for (let j = 1; last && j < last.length; j++) if (last[j] && last[j].transcript) alts.push(last[j].transcript.trim());
-      handle(text.trim(), alts);
-    }
+    $('transcript').textContent = (finals + interim).trim();
+    updateNext();
+    // Wait for a 2.5 s pause before treating the sentence as finished.
+    clearTimeout(quiet); quiet = setTimeout(finish, 2500);
   };
   r.onerror = (e) => {
     if (id !== S.recId) return;
@@ -223,7 +239,7 @@ function listen() {
     else if (e.error === 'no-speech') onSilence();
     else if (e.error !== 'aborted') failure();
   };
-  r.onend = () => { clearTimeout(silence); if (id === S.recId && !done && !heard && S.micState === 'listening') setMic('idle'); };
+  r.onend = () => { clearTimeout(silence); if (id !== S.recId || done) return; if (heard) finish(); else if (S.micState === 'listening') setMic('idle'); };
   try { r.start(); } catch (e) { setMic('idle'); }
 }
 
@@ -323,23 +339,21 @@ async function listenWispr() {
 }
 
 function onSilence() {
-  if (!S.repeated && S.lastQ && S.mode !== 'idle') { S.repeated = true; say(S.lastQ).then(listen); }
-  else { S.repeated = false; setMic('idle'); }
+  S.repeated = false; setMic('idle');
 }
 async function ask(key, mode) {
-  const ep = S.epoch;
-  S.mode = mode;
-  await say(key);
-  if (ep === S.epoch) listen();
+  S.mode = mode; S.lastQ = key;
+  setReply(phrase(key));
+  setMic('idle');
 }
 
 /* ---------- conversation ---------- */
 async function failure() {
   S.fails++;
   if (S.fails >= 2) { openTyped(); showNotice(phrase('retry_noise') + ' You can also type below, or switch the language button if you spoke the other language.'); }
-  await say('retry_noise');
+  setReply(phrase('retry_noise'));
   if (S.mode === 'idle') S.mode = 'report';
-  listen();
+  setMic('idle');
 }
 
 async function handle(text, alts) {
@@ -451,16 +465,10 @@ async function readBack() {
   stopRec();
   go('review');
   S.mode = 'confirm';
-  const f = S.fields;
-  const def = S.cfg.issue_types[f.issue_type];
-  const where = f.landmark ? ', ' + cap(f.landmark) : f.lat != null ? ', phone location' : '';
-  const urg = pick(S.cfg.urgency_labels && S.cfg.urgency_labels[f.urgency]);
   renderCard();
-  const ep = S.epoch;
-  await speak(`${phrase('readback')} ${pick(def && def.label)}${where}, ${urg}. ${phrase('confirm')}`);
-  if (ep !== S.epoch) return;
   S.lastQ = 'confirm';
-  listen();
+  setReply(phrase('confirm'));
+  setMic('idle');
 }
 async function onConfirm(text) {
   const it = await api('/api/intent', heardBody(text));
@@ -531,6 +539,7 @@ function resetDraft() {
 
 $('mic').addEventListener('click', async () => {
   if (S.micState === 'listening') {
+    if (S.finishRec) { S.finishRec(); return; }
     if (S.stopRecording) { S.stopRecording(false); return; } // Wispr: stop and send what was said
     stopRec(); return setMic('idle');
   }
@@ -538,8 +547,7 @@ $('mic').addEventListener('click', async () => {
   if (S.micState === 'thinking') return;
   if (S.mode === 'idle') {
     if (S.latest && S.fields && S.latest.issue_type === S.fields.issue_type) resetDraft();
-    if (!S.greeted) { S.greeted = true; S.mode = 'report'; await say('greeting'); }
-    else S.mode = 'report';
+    S.greeted = true; S.mode = 'report';
   }
   listen();
 });
@@ -571,19 +579,26 @@ $('newBtn').addEventListener('click', () => { resetDraft(); go('record'); });
 function renderLangButtons() {
   const g = $('langGroup');
   g.innerHTML = '';
+  const auto = document.createElement('button');
+  auto.type = 'button'; auto.dataset.code = 'auto';
+  auto.innerHTML = 'Auto <small>' + S.cfg.languages.map((l) => l.label).join(' + ') + '</small>';
+  auto.setAttribute('aria-pressed', String(Boolean(S.auto)));
+  auto.addEventListener('click', () => setLang('auto'));
+  g.appendChild(auto);
   for (const l of S.cfg.languages) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = l.label;
     b.lang = l.code.split('-')[0];
     b.dataset.code = l.code;
-    b.setAttribute('aria-pressed', String(l.code === S.lang));
+    b.setAttribute('aria-pressed', String(!S.auto && l.code === S.lang));
     b.addEventListener('click', () => setLang(l.code));
     g.appendChild(b);
   }
 }
 function setLang(code) {
-  S.lang = code;
+  S.auto = code === 'auto';
+  S.lang = S.auto ? S.cfg.default_language : code;
   store.set('cv-lang-' + S.state, code);
   S.greeted = false; S.noVoiceWarned = false;
   if (S.mode !== 'idle') resetDraft();
@@ -596,7 +611,8 @@ async function loadState(code) {
   S.state = code;
   S.cfg = await api('/api/config?state=' + encodeURIComponent(code));
   const saved = store.get('cv-lang-' + code);
-  S.lang = S.cfg.languages.some((l) => l.code === saved) ? saved : S.cfg.default_language;
+  S.auto = !S.cfg.languages.some((l) => l.code === saved); // Auto unless a language was picked
+  S.lang = S.auto ? S.cfg.default_language : saved;
   S.greeted = false; S.noVoiceWarned = false;
   resetDraft();
   renderLangButtons();
@@ -637,11 +653,14 @@ document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click'
   const to = b.dataset.go;
   // Leaving the record or review screen stops listening and speaking.
   if (to === 'home') { stopRec(); if (synth) synth.cancel(); setMic('idle'); }
+  // Back from review to record: the next thing said starts the description again.
+  if (to === 'record' && S.mode === 'confirm') { stopRec(); S.mode = 'report'; setReply(phrase('greeting')); setMic('idle'); }
   go(to);
 }));
 $('toReview').addEventListener('click', () => { if (S.fields) readBack(); });
 $('submitBtn').addEventListener('click', () => {
-  if (!S.fields || S.fields.issue_type === 'other') { go('record'); return; }
+  if (!S.fields) { go('record'); return; }
+  if (!reviewComplete()) return;
   stopRec(); if (synth) synth.cancel();
   fileIt();
 });
@@ -706,3 +725,62 @@ $('findForm').addEventListener('submit', async (e) => {
   const r = Array.isArray(all) && all.find((x) => x.reference === want);
   if (r) openStatus(r); else msg.textContent = 'No complaint with number ' + want + '. Check the number and try again.';
 });
+
+/* ---------- Auto language, Next, Clear, editable review form ---------- */
+// Auto: listen with the state's main language (handles mixed speech), reply in the script the person used.
+function autoPickLang(text) {
+  const latin = (text.match(/[a-z]/gi) || []).length;
+  const other = (text.match(/[^\x00-\x7F]/g) || []).length;
+  const en = S.cfg.languages.find((l) => l.code.startsWith('en'));
+  S.lang = latin > other && en ? en.code : S.cfg.default_language;
+}
+function saidText() { return ($('typedInput').value.trim() || $('transcript').textContent.trim()); }
+function updateNext() { $('toReview').disabled = !(S.fields || saidText()); }
+$('typedInput').addEventListener('input', updateNext);
+$('toReview').addEventListener('click', async () => {
+  stopRec(); if (synth) synth.cancel();
+  const typed = $('typedInput').value.trim();
+  const text = typed || (!S.fields && $('transcript').textContent.trim());
+  if (text) {
+    if (S.auto) autoPickLang(text);
+    const r = await api('/api/extract', heardBody(text));
+    S.fields = r.fields; S.photo = null; S.lat = null; S.lng = null;
+    if (typed) { $('transcript').textContent = typed; $('typedInput').value = ''; }
+  }
+  if (S.fields) readBack();
+});
+$('clearBtn').addEventListener('click', () => {
+  resetDraft();
+  $('typedInput').value = '';
+  setReply(phrase('greeting'));
+  updateNext();
+});
+function fillIssueSelect() {
+  const sel = $('fIssue');
+  const keep = sel.value;
+  sel.innerHTML = '';
+  sel.add(new Option('Choose the problem', ''));
+  for (const [key, def] of Object.entries(S.cfg.issue_types)) if (key !== 'other') sel.add(new Option(pick(def.label), key));
+  sel.value = keep;
+}
+$('fIssue').addEventListener('change', (e) => {
+  if (!S.fields) return;
+  S.fields.issue_type = e.target.value || 'other';
+  if (S.fields.issue_type === 'open_manhole') { S.fields.urgency = 'high'; S.fields.safety_flag = true; }
+  renderCard();
+});
+$('fLandmark').addEventListener('input', (e) => {
+  if (!S.fields) return;
+  const v = e.target.value.trim();
+  S.fields.landmark = v || null; S.fields.location_text = v || null;
+  $('errWhere').textContent = '';
+});
+$('fDesc').addEventListener('input', (e) => { if (S.fields) S.fields.description = e.target.value.trim(); });
+// A missing field is asked for, never guessed.
+function reviewComplete() {
+  const f = S.fields;
+  let ok = true;
+  if (!f || f.issue_type === 'other') { $('errIssue').textContent = 'Please choose the problem.'; ok = false; }
+  if (!f || (!f.landmark && f.lat == null)) { $('errWhere').textContent = 'Please say or type where it is.'; ok = false; }
+  return ok;
+}

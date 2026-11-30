@@ -73,10 +73,9 @@
     <section id="scr-record" class="screen" aria-labelledby="recTitle" hidden>
       <div class="wrap narrow">
         <div class="screen-head">
-          <button class="back" type="button" data-go="home" aria-label="Back to home">&larr; Back</button>
           <h2 id="recTitle">Tell us the problem</h2>
         </div>
-        <p class="step-note">Step 1 of 2 &middot; Choose your language, tap the mic and speak</p>
+        <p class="step-note">Step 1 of 2 &middot; Tap the mic and speak in Tamil, English or both. Tap again when you finish</p>
 
         <div class="lang" role="group" aria-label="Language you will speak" id="langGroup"></div>
 
@@ -113,8 +112,11 @@
         </details>
 
         <div class="bar">
-          <button class="btn quiet" type="button" data-go="home">Cancel</button>
-          <button id="toReview" class="btn primary" type="button" disabled>Next &rarr;</button>
+          <button class="btn quiet back" type="button" data-go="home">&larr; Back</button>
+          <div class="bar-right">
+            <button id="clearBtn" class="btn quiet" type="button">Clear</button>
+            <button id="toReview" class="btn primary" type="button" disabled>Next &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
@@ -123,17 +125,16 @@
     <section id="scr-review" class="screen" aria-labelledby="slipTitle" hidden>
       <div class="wrap narrow">
         <div class="screen-head">
-          <button class="back" type="button" data-go="record" aria-label="Back to recording">&larr; Back</button>
           <h2 id="slipTitle">Check and submit</h2>
         </div>
-        <p class="step-note">Step 2 of 2 &middot; Is this right? Say "yes" or tap Submit</p>
+        <p class="step-note">Step 2 of 2 &middot; Check the details. Change anything that is wrong, then submit</p>
 
         <div class="slip">
           <dl id="card">
-            <div class="field"><dt>Problem</dt><dd id="fIssue" class="pending">Waiting for you to speak</dd></div>
-            <div class="field"><dt>Where</dt><dd id="fLandmark" class="pending">Not given yet</dd></div>
+            <div class="field"><dt><label for="fIssue">Problem</label></dt><dd><select id="fIssue"></select><p id="errIssue" class="err" role="alert"></p></dd></div>
+            <div class="field"><dt><label for="fLandmark">Where</label></dt><dd><input id="fLandmark" type="text" autocomplete="off" placeholder="e.g. near Sholinganallur signal"><p id="errWhere" class="err" role="alert"></p></dd></div>
             <div class="field"><dt>Urgency</dt><dd id="fUrgency" class="pending">Not known yet</dd></div>
-            <div class="field wide"><dt>In your words</dt><dd id="fDesc" class="pending">Nothing yet</dd></div>
+            <div class="field wide"><dt><label for="fDesc">In your words</label></dt><dd><textarea id="fDesc" rows="3"></textarea></dd></div>
             <div class="field"><dt>Goes to</dt><dd id="fBody" class="pending">Decided from the problem type</dd></div>
             <div class="field"><dt>Photo</dt><dd id="fPhoto" class="pending">None</dd></div>
           </dl>
@@ -148,8 +149,11 @@
         </div>
 
         <div class="bar">
-          <button id="cancelBtn" class="btn quiet" type="button">Cancel</button>
-          <button id="submitBtn" class="btn primary" type="button">Submit complaint</button>
+          <button class="btn quiet back" type="button" data-go="record">&larr; Back</button>
+          <div class="bar-right">
+            <button id="cancelBtn" class="btn quiet" type="button">Cancel</button>
+            <button id="submitBtn" class="btn primary" type="button">Submit complaint</button>
+          </div>
         </div>
       </div>
     </section>
@@ -158,7 +162,6 @@
     <section id="scr-track" class="screen" aria-labelledby="trackListTitle" hidden>
       <div class="wrap narrow">
         <div class="screen-head">
-          <button class="back" type="button" data-go="home" aria-label="Back to home">&larr; Back</button>
           <h2 id="trackListTitle">Track your complaints</h2>
         </div>
         <form id="findForm" class="find" role="search">
@@ -170,6 +173,9 @@
           <p id="findMsg" class="find-msg" role="status"></p>
         </form>
         <ul id="trackList" class="track-list" aria-label="Your complaints"></ul>
+        <div class="bar">
+          <button class="btn quiet back" type="button" data-go="home">&larr; Back</button>
+        </div>
       </div>
     </section>
 
@@ -177,7 +183,6 @@
     <section id="scr-status" class="screen" aria-labelledby="trackTitle" hidden>
       <div class="wrap narrow">
         <div class="screen-head">
-          <button class="back" type="button" data-go="track" aria-label="Back to the list">&larr; Back</button>
           <h2 id="trackTitle">Complaint status</h2>
         </div>
         <div class="status-card">
@@ -191,8 +196,11 @@
         </div>
         <p class="hint">Ask by voice on the Record screen: "En complaint ennachu?" or "What is the status?"</p>
         <div class="bar">
-          <button id="advance" class="btn quiet" type="button" disabled>Move status forward (demo)</button>
-          <button id="newBtn" class="btn primary" type="button">New complaint</button>
+          <button class="btn quiet back" type="button" data-go="track">&larr; Back</button>
+          <div class="bar-right">
+            <button id="advance" class="btn quiet" type="button" disabled>Move status forward (demo)</button>
+            <button id="newBtn" class="btn primary" type="button">New complaint</button>
+          </div>
         </div>
       </div>
     </section>
