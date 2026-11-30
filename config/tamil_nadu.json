@@ -109,6 +109,14 @@
     "landing_line": {
       "ta": "குரல் கொடுங்கள், குறை பதிவாகும்",
       "en": "Speak up, and your complaint gets recorded."
+    },
+    "btn_resolved": {
+      "ta": "சரி செய்யப்பட்டது",
+      "en": "Resolved"
+    },
+    "btn_not_resolved": {
+      "ta": "இன்னும் சரி செய்யப்படவில்லை",
+      "en": "Still not resolved"
     }
   },
   "urgency_labels": {

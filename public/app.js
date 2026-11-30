@@ -116,7 +116,7 @@ function renderCard() {
   setField('fIssue', f.issue_type === 'other' ? null : f.issue_type);
   setField('fLandmark', f.landmark ? cap(f.landmark) : f.lat != null ? 'Your phone location' : null);
   $('errIssue').textContent = ''; $('errWhere').textContent = '';
-  setField('fUrgency', cap(pick(cfg.urgency_labels && cfg.urgency_labels[f.urgency]) || f.urgency));
+  setField('fUrgency', f.urgency || 'medium');
   setField('fDesc', f.description);
   setField('fBody', f.issue_type === 'other' ? null : def && def.body);
   const ph = $('fPhoto');
@@ -153,6 +153,7 @@ function renderLatest() {
   const steps = $('steps');
   steps.innerHTML = '';
   $('history').innerHTML = '';
+  $('fixedRow').hidden = true;
   if (!r || r.none) { $('latest').textContent = 'No complaint yet. Your first one will show here.'; $('latestRef').textContent = ''; adv.disabled = true; return; }
   const def = S.cfg.issue_types[r.issue_type];
   $('latestRef').textContent = r.reference;
@@ -164,7 +165,7 @@ function renderLatest() {
   const at = r.status === 'Reopened' ? 1 : FLOW.indexOf(r.status);
   FLOW.forEach((st, i) => {
     const li = document.createElement('li');
-    li.textContent = pick(S.cfg.status_labels && S.cfg.status_labels[st]) || st;
+    li.textContent = bi(S.cfg.status_labels && S.cfg.status_labels[st]) || st;
     if (i < at) li.className = 'done';
     if (i === at) li.className = r.status === 'Closed' ? 'done' : 'done now';
     if (i === at) li.setAttribute('aria-current', 'step');
@@ -182,6 +183,10 @@ function renderLatest() {
     $('history').appendChild(li);
   }
   adv.disabled = r.status === 'Closed';
+  $('fixedRow').hidden = r.status !== 'Closed';
+  $('fixedYes').textContent = bi(S.cfg.phrases.btn_resolved);
+  $('fixedNo').textContent = bi(S.cfg.phrases.btn_not_resolved);
+  if (r.status !== 'Closed') $('fixedMsg').textContent = '';
 }
 
 /* ---------- listening: browser speech ---------- */
@@ -473,9 +478,9 @@ async function readBack() {
 async function onConfirm(text) {
   const it = await api('/api/intent', heardBody(text));
   if (it.correct || it.no) return ask('ask_correction', 'correct');
-  if (it.yes) return fileIt();
-  S.fails++;
-  return ask('confirm', 'confirm');
+  if (it.yes) { if (reviewComplete()) return fileIt(); return setMic('idle'); }
+  // Anything else said on the review screen updates the form.
+  return onCorrect(text);
 }
 async function onCorrect(text) {
   const r = await api('/api/extract', heardBody(text));
@@ -577,24 +582,16 @@ $('advance').addEventListener('click', async () => {
 $('newBtn').addEventListener('click', () => { resetDraft(); go('record'); });
 
 function renderLangButtons() {
+  // One dropdown: Auto (state language + English) first, then the state's languages in config order.
   const g = $('langGroup');
   g.innerHTML = '';
-  const auto = document.createElement('button');
-  auto.type = 'button'; auto.dataset.code = 'auto';
-  auto.innerHTML = 'Auto <small>' + S.cfg.languages.map((l) => l.label).join(' + ') + '</small>';
-  auto.setAttribute('aria-pressed', String(Boolean(S.auto)));
-  auto.addEventListener('click', () => setLang('auto'));
-  g.appendChild(auto);
-  for (const l of S.cfg.languages) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = l.label;
-    b.lang = l.code.split('-')[0];
-    b.dataset.code = l.code;
-    b.setAttribute('aria-pressed', String(!S.auto && l.code === S.lang));
-    b.addEventListener('click', () => setLang(l.code));
-    g.appendChild(b);
-  }
+  const sel = document.createElement('select');
+  sel.id = 'langSelect'; sel.setAttribute('aria-label', 'Language you will speak');
+  sel.add(new Option('Auto (' + S.cfg.languages.map((l) => l.label).join(' + ') + ')', 'auto'));
+  for (const l of S.cfg.languages) sel.add(new Option(l.label, l.code));
+  sel.value = S.auto ? 'auto' : S.lang;
+  sel.addEventListener('change', () => setLang(sel.value));
+  g.appendChild(sel);
 }
 function setLang(code) {
   S.auto = code === 'auto';
@@ -760,8 +757,11 @@ function fillIssueSelect() {
   const keep = sel.value;
   sel.innerHTML = '';
   sel.add(new Option('Choose the problem', ''));
-  for (const [key, def] of Object.entries(S.cfg.issue_types)) if (key !== 'other') sel.add(new Option(pick(def.label), key));
+  for (const [key, def] of Object.entries(S.cfg.issue_types)) if (key !== 'other') sel.add(new Option(bi(def.label), key));
   sel.value = keep;
+  const u = $('fUrgency'); const ku = u.value; u.innerHTML = '';
+  for (const lv of ['low', 'medium', 'high']) u.add(new Option(cap(bi(S.cfg.urgency_labels && S.cfg.urgency_labels[lv]) || lv), lv));
+  u.value = ku || 'medium';
 }
 $('fIssue').addEventListener('change', (e) => {
   if (!S.fields) return;
@@ -784,3 +784,23 @@ function reviewComplete() {
   if (!f || (!f.landmark && f.lat == null)) { $('errWhere').textContent = 'Please say or type where it is.'; ok = false; }
   return ok;
 }
+
+// Bilingual label: the state's own language first, English in brackets.
+function bi(o) {
+  if (!o) return '';
+  const p = o[S.cfg.default_language.split('-')[0]];
+  return p && o.en && p !== o.en ? p + ' (' + o.en + ')' : (p || o.en || '');
+}
+$('fUrgency').addEventListener('change', (e) => {
+  if (!S.fields) return;
+  S.fields.urgency = e.target.value;
+  S.fields.safety_flag = e.target.value === 'high';
+  renderCard();
+});
+$('fixedYes').addEventListener('click', () => { $('fixedRow').hidden = true; $('fixedMsg').textContent = phrase('ok_noted'); });
+$('fixedNo').addEventListener('click', async () => {
+  if (!S.latest || S.latest.none) return;
+  S.latest = await api(`/api/complaints/${S.latest.reference}/reopen`, {});
+  renderLatest();
+  $('fixedMsg').textContent = phrase('reopened');
+});

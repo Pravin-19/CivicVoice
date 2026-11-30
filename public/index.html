@@ -133,7 +133,7 @@
           <dl id="card">
             <div class="field"><dt><label for="fIssue">Problem</label></dt><dd><select id="fIssue"></select><p id="errIssue" class="err" role="alert"></p></dd></div>
             <div class="field"><dt><label for="fLandmark">Where</label></dt><dd><input id="fLandmark" type="text" autocomplete="off" placeholder="e.g. near Sholinganallur signal"><p id="errWhere" class="err" role="alert"></p></dd></div>
-            <div class="field"><dt>Urgency</dt><dd id="fUrgency" class="pending">Not known yet</dd></div>
+            <div class="field"><dt><label for="fUrgency">Urgency</label></dt><dd><select id="fUrgency"></select></dd></div>
             <div class="field wide"><dt><label for="fDesc">In your words</label></dt><dd><textarea id="fDesc" rows="3"></textarea></dd></div>
             <div class="field"><dt>Goes to</dt><dd id="fBody" class="pending">Decided from the problem type</dd></div>
             <div class="field"><dt>Photo</dt><dd id="fPhoto" class="pending">None</dd></div>
@@ -189,10 +189,15 @@
           <span id="latestRef" class="ref"></span>
           <p id="latest" class="status-what">Loading…</p>
           <ol id="steps" class="steps" aria-label="Progress"></ol>
-          <details class="log">
+          <details class="log" open>
             <summary>Full history</summary>
             <ol id="history" class="history"></ol>
           </details>
+          <div id="fixedRow" class="fixed-row" hidden>
+            <button id="fixedYes" class="btn ghost" type="button"></button>
+            <button id="fixedNo" class="btn primary" type="button"></button>
+          </div>
+          <p id="fixedMsg" class="fixed-msg" role="status"></p>
         </div>
         <p class="hint">Ask by voice on the Record screen: "En complaint ennachu?" or "What is the status?"</p>
         <div class="bar">
