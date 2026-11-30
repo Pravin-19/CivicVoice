@@ -136,7 +136,9 @@
             <div class="field"><dt><label for="fUrgency">Urgency</label></dt><dd><select id="fUrgency"></select></dd></div>
             <div class="field wide"><dt><label for="fDesc">In your words</label></dt><dd><textarea id="fDesc" rows="3"></textarea></dd></div>
             <div class="field"><dt>Goes to</dt><dd id="fBody" class="pending">Decided from the problem type</dd></div>
-            <div class="field"><dt>Photo</dt><dd id="fPhoto" class="pending">None</dd></div>
+            <div class="field wide"><dt>Photos (up to 5)</dt><dd><div id="fPhoto" class="thumbs"></div><label class="btn quiet add-photo">+ Add photos<input id="photos" type="file" accept="image/*" multiple hidden></label></dd></div>
+            <div class="field"><dt><label for="fName">Your name</label></dt><dd><input id="fName" type="text" autocomplete="name" placeholder="Your name"><p id="errName" class="err" role="alert"></p></dd></div>
+            <div class="field"><dt><label for="fPhone">Phone number</label></dt><dd><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"><p id="errPhone" class="err" role="alert"></p></dd></div>
           </dl>
           <div id="safety" class="hazard" role="alert" hidden></div>
         </div>
@@ -163,6 +165,7 @@
       <div class="wrap narrow">
         <div class="screen-head">
           <h2 id="trackListTitle">Track your complaints</h2>
+          <button class="mic-small head-mic" type="button" data-mic aria-label="Ask by voice"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
         </div>
         <form id="findForm" class="find" role="search">
           <label for="findInput">Complaint number</label>
@@ -184,6 +187,7 @@
       <div class="wrap narrow">
         <div class="screen-head">
           <h2 id="trackTitle">Complaint status</h2>
+          <button class="mic-small head-mic" type="button" data-mic aria-label="Ask by voice"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
         </div>
         <div class="status-card">
           <span id="latestRef" class="ref"></span>
@@ -197,6 +201,18 @@
             <button id="fixedYes" class="btn ghost" type="button"></button>
             <button id="fixedNo" class="btn primary" type="button"></button>
           </div>
+          <form id="reopenForm" class="reopen" hidden>
+            <label for="reopenReason">Why is it not fixed?</label>
+            <textarea id="reopenReason" rows="3" placeholder="e.g. They filled the pothole but it broke again after rain"></textarea>
+            <p id="errReason" class="err" role="alert"></p>
+            <span class="box-label">Photo of how it looks now (up to 5)</span>
+            <div id="reopenThumbs" class="thumbs"></div>
+            <label class="btn quiet add-photo">+ Add photos<input id="reopenPhotos" type="file" accept="image/*" multiple hidden></label>
+            <div class="fixed-row">
+              <button id="reopenCancel" class="btn quiet" type="button">Cancel</button>
+              <button class="btn primary" type="submit">File it again</button>
+            </div>
+          </form>
           <p id="fixedMsg" class="fixed-msg" role="status"></p>
         </div>
         <p class="hint">Ask by voice on the Record screen: "En complaint ennachu?" or "What is the status?"</p>

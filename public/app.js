@@ -11,6 +11,7 @@ const S = {
   fails: 0, latest: null, recId: 0, rec: null, repeated: false, lastQ: null, greeted: false, micState: 'idle',
   epoch: 0, // bumped on every reset so a half-finished spoken step cannot overwrite a newer screen
   noVoiceWarned: false, stopRecording: null,
+  photos: [], reopenPhotos: [], name: '', phone: '',
 };
 
 const k = () => (S.lang || 'en').split('-')[0];
@@ -107,7 +108,8 @@ function renderCard() {
   const cfg = S.cfg;
   fillIssueSelect();
   if (!f) {
-    Object.keys(PENDING).forEach((id) => setField(id, null));
+    Object.keys(PENDING).forEach((id) => { if ($(id)) setField(id, null); });
+    renderThumbs('fPhoto', S.photos, () => renderCard());
     $('safety').hidden = true;
     updateNext();
     return;
@@ -119,9 +121,8 @@ function renderCard() {
   setField('fUrgency', f.urgency || 'medium');
   setField('fDesc', f.description);
   setField('fBody', f.issue_type === 'other' ? null : def && def.body);
-  const ph = $('fPhoto');
-  if (S.photo) { ph.className = ''; ph.innerHTML = ''; const img = new Image(); img.src = S.photo; img.alt = 'Attached photo'; ph.appendChild(img); }
-  else setField('fPhoto', null);
+  renderThumbs('fPhoto', S.photos, () => renderCard());
+  $('fName').value = S.name || ''; $('fPhone').value = S.phone || '';
   renderSafety();
   updateNext();
 }
@@ -187,6 +188,7 @@ function renderLatest() {
   $('fixedYes').textContent = bi(S.cfg.phrases.btn_resolved);
   $('fixedNo').textContent = bi(S.cfg.phrases.btn_not_resolved);
   if (r.status !== 'Closed') $('fixedMsg').textContent = '';
+  $('reopenForm').hidden = true;
 }
 
 /* ---------- listening: browser speech ---------- */
@@ -394,6 +396,7 @@ async function onReport(text) {
   S.fields = r.fields; S.photo = null; S.lat = null; S.lng = null;
   S.mode = 'report';
   renderCard();
+  if (document.body.dataset.screen !== 'record') go('record');
   return nextStep();
 }
 async function nextStep() {
@@ -496,7 +499,8 @@ async function onCorrect(text) {
 }
 
 async function fileIt() {
-  const body = { state: S.state, fields: { ...S.fields, photo: S.photo, lat: S.lat, lng: S.lng } };
+  if (!reviewComplete()) return setMic('idle');
+  const body = { state: S.state, fields: { ...S.fields, photo: S.photos[0] || null, photos: S.photos, name: S.name, phone: S.phone, lat: S.lat, lng: S.lng } };
   const out = await api('/api/complaints', body);
   S.latest = out.record;
   S.mode = 'idle'; S.fails = 0; S.lastQ = null;
@@ -537,7 +541,7 @@ async function onFixed(text) {
 function resetDraft() {
   S.epoch++;
   stopRec(); if (synth) synth.cancel();
-  S.fields = null; S.photo = null; S.lat = null; S.lng = null; S.fails = 0; S.mode = 'idle'; S.lastQ = null; S.alts = [];
+  S.fields = null; S.photo = null; S.photos = []; S.lat = null; S.lng = null; S.fails = 0; S.mode = 'idle'; S.lastQ = null; S.alts = [];
   $('photoRow').hidden = true; $('transcript').textContent = ''; clearNotice();
   renderCard(); setMic('idle');
 }
@@ -571,6 +575,7 @@ $('photo').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   S.photo = await downscale(file);
+  if (S.photos.length < 5) S.photos.push(S.photo);
   $('photoRow').hidden = true;
   readBack();
 });
@@ -782,6 +787,7 @@ function reviewComplete() {
   let ok = true;
   if (!f || f.issue_type === 'other') { $('errIssue').textContent = 'Please choose the problem.'; ok = false; }
   if (!f || (!f.landmark && f.lat == null)) { $('errWhere').textContent = 'Please say or type where it is.'; ok = false; }
+  if (!contactComplete()) ok = false;
   return ok;
 }
 
@@ -798,9 +804,45 @@ $('fUrgency').addEventListener('change', (e) => {
   renderCard();
 });
 $('fixedYes').addEventListener('click', () => { $('fixedRow').hidden = true; $('fixedMsg').textContent = phrase('ok_noted'); });
-$('fixedNo').addEventListener('click', async () => {
+$('fixedNo').addEventListener('click', () => { S.reopenPhotos = []; renderThumbs('reopenThumbs', S.reopenPhotos); $('reopenReason').value = ''; $('errReason').textContent = ''; $('fixedRow').hidden = true; $('reopenForm').hidden = false; $('reopenReason').focus(); });
+
+/* ---------- photos (up to 5), name and phone, reopen with reason, mic on every screen ---------- */
+function renderThumbs(id, list, onChange) {
+  const box = $(id);
+  if (!box || !list) return;
+  box.innerHTML = '';
+  list.forEach((src, i) => {
+    const fig = document.createElement('span'); fig.className = 'thumb';
+    const img = new Image(); img.src = src; img.alt = 'Photo ' + (i + 1);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+    x.addEventListener('click', () => { list.splice(i, 1); renderThumbs(id, list, onChange); if (onChange) onChange(); });
+    fig.append(img, x); box.appendChild(fig);
+  });
+}
+async function addPhotos(input, list, id) {
+  for (const file of [...(input.files || [])]) { if (list.length >= 5) break; list.push(await downscale(file)); }
+  input.value = '';
+  renderThumbs(id, list);
+}
+$('photos').addEventListener('change', async (e) => { await addPhotos(e.target, S.photos, 'fPhoto'); renderCard(); });
+$('reopenPhotos').addEventListener('change', (e) => addPhotos(e.target, S.reopenPhotos, 'reopenThumbs'));
+$('fName').addEventListener('input', (e) => { S.name = e.target.value.trim(); $('errName').textContent = ''; });
+$('fPhone').addEventListener('input', (e) => { S.phone = e.target.value.trim(); $('errPhone').textContent = ''; });
+function contactComplete() {
+  let ok = true;
+  if (!S.name) { $('errName').textContent = 'Please enter your name.'; ok = false; }
+  if (!/^(\+91)?[6-9]\d{9}$/.test(S.phone.replace(/[ -]/g, ''))) { $('errPhone').textContent = 'Please enter a 10-digit mobile number.'; ok = false; }
+  return ok;
+}
+$('reopenCancel').addEventListener('click', () => { $('reopenForm').hidden = true; $('fixedRow').hidden = false; });
+$('reopenForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const reason = $('reopenReason').value.trim();
+  if (!reason) { $('errReason').textContent = 'Please tell us what is still wrong.'; return; }
   if (!S.latest || S.latest.none) return;
-  S.latest = await api(`/api/complaints/${S.latest.reference}/reopen`, {});
+  S.latest = await api(`/api/complaints/${S.latest.reference}/reopen`, { reason, photos: S.reopenPhotos });
   renderLatest();
   $('fixedMsg').textContent = phrase('reopened');
 });
+// Mic on the Track and Status screens: same voice flow as the Record screen.
+document.querySelectorAll('[data-mic]').forEach((b) => b.addEventListener('click', () => $('mic').click()));

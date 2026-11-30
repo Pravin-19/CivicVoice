@@ -53,7 +53,7 @@ function send(res, code, body, type = 'application/json') {
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
-function readBody(req, limit = 4 * 1024 * 1024) {
+function readBody(req, limit = 12 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -144,7 +144,7 @@ async function api(req, res, url) {
   }
   const m = p.match(/^\/api\/complaints\/(CV-\d+)\/(advance|reopen)$/);
   if (req.method === 'POST' && m) {
-    const r = m[2] === 'advance' ? store.advance(m[1]) : store.reopen(m[1]);
+    const r = m[2] === 'advance' ? store.advance(m[1]) : store.reopen(m[1], await readBody(req).catch(() => ({})));
     return r.error ? send(res, r.code || 400, { error: r.error }) : send(res, 200, r.record);
   }
   return send(res, 404, { error: 'not found' });
