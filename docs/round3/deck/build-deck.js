@@ -6,7 +6,7 @@ const { applyTheme } = require(SKILL + '/scripts/apply_theme.js');
 
 const ROOT = 'D:/Pravin_Hackathons/civicvoice-kit/civicvoice/docs/round3/deck';
 const IMG = (f) => path.join(ROOT, 'img', f);
-const OUT = path.join(ROOT, 'CivicVoice-Finale-v12.pptx');
+const OUT = path.join(ROOT, 'CivicVoice-Finale-v14.pptx');
 
 const NAVY = '0E2A47', ORANGE = 'E2731B', INK = '1F2937', MUTED = '5B6472', TINT = 'F3F5F8', LINE = 'D9DEE5', GREEN = '1E7A4C', RED = 'B42318';
 const THEME = {
@@ -210,7 +210,7 @@ s.addText('TODAY', { x: M + 0.3, y: 1.6, w: 5, h: 0.4, fontSize: 16, bold: true,
 s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.5, y: 3.6, w: 0.5, h: 0.6, fill: { color: ORANGE }, line: { color: ORANGE } });
 card(s, 7.15, 1.45, 5.58, 4.95, 'EAF4EE');
 s.addText('CIVICVOICE', { x: 7.45, y: 1.6, w: 5, h: 0.4, fontSize: 16, bold: true, color: GREEN, charSpacing: 2, valign: 'top', isTextBox: true, margin: 0 });
-[['🗣️', 'Say one sentence in Tamil'], ['✅', 'It reads it back; you fix it by voice'], ['📍', 'Landmark → district and taluk'], ['🔁', 'Tracks, and reopens if not fixed']].forEach(([e, t], i) => {
+[['🗣️', 'Say one sentence in Tamil or English'], ['✅', 'It reads it back; you fix it by voice'], ['📍', 'Landmark → district and taluk'], ['🔁', 'Tracks, and reopens if not fixed']].forEach(([e, t], i) => {
   const y = 2.15 + i * 1.0;
   icon(s, 7.45, y, 0.75, e, 'FFFFFF');
   s.addText(t, { x: 8.4, y, w: 4.1, h: 0.75, fontSize: 16, color: INK, valign: 'middle', isTextBox: true, margin: 0 });
@@ -267,7 +267,9 @@ s.addNotes('Do this live: say CivicVoice once, describe the problem in Tamil, an
 // ---------- 9. Engineer side ----------
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Technical depth' });
 s.addText('Engineers update by voice; citizens see proof', { placeholder: 'title' });
-shot(s, '05-staff.png', M, 1.5, 7.3);
+{ const w = 7.3, h = w * 529 / 1280;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M - 0.04, y: 1.5 - 0.04, w: w + 0.08, h: h + 0.08, rectRadius: 0.08, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 1 }, shadow: { type: 'outer', blur: 8, offset: 2, angle: 90, color: '000000', opacity: 0.18 } });
+  s.addImage({ path: IMG('05-staff.png'), x: M, y: 1.5, w, h }); }
 card(s, 8.2, 1.5, 4.53, 4.4, TINT);
 s.addText('Say it in Tamil', { x: 8.45, y: 1.65, w: 4.0, h: 0.45, fontSize: 18, bold: true, color: NAVY, valign: 'top', isTextBox: true, margin: 0 });
 s.addText([

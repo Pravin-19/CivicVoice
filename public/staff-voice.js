@@ -77,9 +77,9 @@
     let echo = null, loud = 0, blocks = 0;
     const off = cvPreroll.watch((rms) => {
       if (!V.cur || V.cur.a !== a) return off();
-      if (++blocks <= 1) { echo = rms; return; }
-      if (rms > Math.max(0.035, echo * 2.5)) { if (++loud >= 2) { off(); V.preroll = cvPreroll.take(0.7); listenServer(); } }
-      else { loud = 0; echo = echo * 0.85 + rms * 0.15; }
+      if (++blocks <= 3) { echo = Math.max(echo || 0, rms); return; } // first ~0.75 s: learn how loud our own voice comes back
+      if (rms > Math.max(0.06, echo * 3)) { if (++loud >= 3) { off(); V.preroll = cvPreroll.take(0.7); listenServer(); } }
+      else { loud = 0; echo = Math.max(echo * 0.97, rms); }
     });
   }
   function speakBrowser(msg) {
@@ -328,6 +328,13 @@
         if (!chip) return speak(P('no_filter', { f: r.filter }));
         chip.click();
         return speak(P('showing', { label: chip.textContent, n: document.querySelectorAll('#list .s-card').length }));
+      }
+      case 'dept_pick': { // highlight the department list and ask which one
+        if (S.role === 'chief') return speak(P('chief_all_depts'));
+        const sel = $('dept'); sel.focus(); sel.classList.add('flash'); setTimeout(() => sel.classList.remove('flash'), 2400);
+        try { if (sel.showPicker) sel.showPicker(); } catch (e) { /* the browser wants a tap to open the list */ }
+        const names = Object.values(S.cfg.departments || {}).map((d) => L(d)).join(', ');
+        return speak(P('dept_which', { list: names }));
       }
       case 'dept': {
         const label = L(S.cfg.departments[r.dept]) || r.dept;

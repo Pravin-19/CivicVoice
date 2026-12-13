@@ -111,9 +111,9 @@ function watchBargeIn(a) {
   let echo = null, loud = 0, blocks = 0;
   const off = cvPreroll.watch((rms) => {
     if (ttsAudio !== a || S.micState !== 'speaking') return off();
-    if (++blocks <= 1) { echo = rms; return; } // first quarter second: learn how loud our own voice comes back
-    if (rms > Math.max(0.035, echo * 2.5)) { if (++loud >= 2) { off(); bargeIn(); } }
-    else { loud = 0; echo = echo * 0.85 + rms * 0.15; }
+    if (++blocks <= 3) { echo = Math.max(echo || 0, rms); return; } // first ~0.75 s: learn how loud our own voice comes back
+    if (rms > Math.max(0.06, echo * 3)) { if (++loud >= 3) { off(); bargeIn(); } }
+    else { loud = 0; echo = Math.max(echo * 0.97, rms); }
   });
 }
 function bargeIn() {
@@ -495,7 +495,35 @@ async function recordUtterance() {
 
 // What was heard goes into "What we heard". While the problem is being described, a second sentence is compared
 // with the first: a different problem (or "no, it is this") replaces it; more detail is added to it.
+// Only the problem goes into "What we heard": the wake word and lead-in commands ("CivicVoice, I need to record a
+// complaint which is…", "புகார் கொடுக்கணும்") are dropped from the start of what was said.
+function complaintOnly(text) {
+  let t = String(text || '').trim();
+  const lead = (S.cfg.command_lead_words || []).slice().sort((a, b) => b.length - a.length);
+  for (let i = 0; i < 4; i++) {
+    const before = t;
+    const wm = wakeMatch(t);
+    if (wm && wm.start <= 2) t = t.slice(wm.end);
+    t = t.replace(/^[\s,.!?:;\-]+/u, '');
+    const low = t.toLowerCase();
+    const hit = lead.find((w) => low.startsWith(w.toLowerCase()));
+    if (hit) t = t.slice(hit.length);
+    t = t.replace(/^[\s,.!?:;\-]+/u, '');
+    if (t === before) break;
+  }
+  return t || String(text || '').trim();
+}
+// "CivicVoice", "Civic Voice.", "See big big voice": only the wake word, nothing asked yet.
+function wakeOnly(text) {
+  const t = String(text || '').trim();
+  const words = t.replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 4) return false;
+  const wm = wakeMatch(t);
+  if (wm && t.slice(0, wm.start).trim().length <= 3 && !t.slice(wm.end).replace(/[\s,.!?:;\-]/g, '')) return true;
+  return /(voice|voise|vois|voys|வாய்ஸ்|வாய்ச்|வாய்ஸ)/i.test(t) && words.length <= 4 && !/(record|track|open|complaint|புகார்|திற)/i.test(t);
+}
 async function addHeard(text) {
+  text = complaintOnly(text);
   const tr = $('transcript'), before = tr.textContent.trim();
   const describing = document.body.dataset.screen === 'record' && ['report', 'issue', 'summary'].includes(S.mode);
   if (describing && before && text.trim().split(/\s+/).length >= 4) {
@@ -537,9 +565,10 @@ async function listenServer() {
     if (S.prerolled) { const wm = wakeMatch(out.text); if (wm) out.text = out.text.slice(wm.end).replace(/^[\s,.!?:;\-]*(இல்|ல்|ல|லே|கிட்ட|கிட்டே)?[\s,.!?:;\-]*/u, '').trim(); }
     S.autoRec = false;
     if (!out.text) return onSilence();
+    if (wakeOnly(out.text)) { chime(); return listen(); } // just "CivicVoice" (even misheard): listen for the request
     if (isEcho(out.text)) return onSilence();
     // "நன்றி / போதும் / bye" ends the conversation: back to waiting for "CivicVoice".
-    if (S.convo && out.text.split(/\s+/).length <= 4 && hasWord(out.text, S.cfg.bye_words)) { S.convo = false; return speak(phrase('convo_end')); }
+    if (S.convo && out.text.split(/\s+/).length <= 4 && hasWord(out.text, S.cfg.bye_words)) { S.convo = false; toast(phrase('convo_end')); return speak(phrase('convo_end'), { quiet: true }); }
     await addHeard(out.text);
     handle(out.text, []);
   } catch (e) {
@@ -551,9 +580,16 @@ async function listenServer() {
   }
 }
 
+// A short floating note at the bottom of any page; it goes away by itself after about 3 seconds.
+function toast(text) {
+  let t = document.getElementById('cvToast');
+  if (!t) { t = document.createElement('div'); t.id = 'cvToast'; t.className = 'cv-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = text; t.lang = k(); t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3000);
+}
 function onSilence() {
   S.repeated = false;
-  if (S.convo) { S.convo = false; setReply(phrase('convo_sleep')); } // 5 s of nothing: back to waiting for "CivicVoice"
+  if (S.convo) { S.convo = false; toast(phrase('convo_sleep')); } // 5 s of nothing: back to waiting for "CivicVoice"
   setMic('idle');
 }
 // After a reply, listen again by itself while a conversation is on (no need to say "CivicVoice" again).
@@ -678,7 +714,7 @@ async function onHomeVoice(text) {
   const r = await api('/api/extract', heardBody(text)).catch(() => null);
   if (r && r.fields && r.fields.issue_type !== 'other' && r.confidence >= 0.6 && r.words >= 3) { // a real civic problem was named
     resetDraft(); go('record');
-    $('transcript').textContent = text; S.mode = 'report';
+    $('transcript').textContent = complaintOnly(text); S.mode = 'report';
     return handle(text, []);
   }
   const p = await api('/api/page', { text, screen: 'home', state: S.state, info: {} }).catch(() => null);
@@ -704,7 +740,7 @@ async function tryNav(text) {
 }
 // How to use each page: said the first time a page is shown after a load, then only when asked ("help").
 const INTRO = new Set();
-function pageHelpKey(screen) { return { track: 'track_help', status: 'status_help', home: 'home_help' }[screen] || 'nav_help'; }
+function pageHelpKey(screen) { return { track: 'track_help', status: 'status_help', home: 'home_help', record: S.cfg.phrases.record_intro ? 'record_intro' : 'nav_help' }[screen] || 'nav_help'; }
 function helpOrHint(screen) { return INTRO.has(screen) ? phrase('say_help') : (INTRO.add(screen), phrase(pageHelpKey(screen))); }
 async function doNav(r) {
   const screen = document.body.dataset.screen;
@@ -748,12 +784,16 @@ async function doNav(r) {
       if (key) { ask(null, S.mode, phrase('lang_set') + ' ' + phrase(key)); return true; }
       await speak(phrase('lang_set')); return true;
     }
-    case 'record': resetDraft(); go('record'); await speak(phrase('greeting')); startTalking(); return true;
+    case 'record': { // first visit: how to describe a complaint (district, then problem); later just the short greeting
+      const first = !INTRO.has('record') && S.cfg.phrases.record_intro;
+      resetDraft(); go('record'); INTRO.add('record');
+      await speak(phrase(first ? 'record_intro' : 'greeting')); startTalking(); return true;
+    }
     case 'next':
       if ($('toReview').disabled) { await speak(phrase('greeting')); return true; }
       $('toReview').click(); return true;
     case 'submit':
-      if (screen === 'status') { if ($('reopenForm').hidden) return false; $('reopenForm').requestSubmit(); await tell(phrase('reopen_filed')); return true; }
+      if (screen === 'status') { if ($('reopenForm').hidden) return false; if (!$('reopenReason').value.trim()) { await tell(phrase('reopen_need_reason')); return true; } $('reopenForm').requestSubmit(); await tell(phrase('reopen_filed')); return true; }
       if (!reviewComplete()) { ask(null, 'confirm', pendingLine()); return true; }
       await speak(phrase('nav_submitting'));
       $('submitBtn').click(); return true;
@@ -767,7 +807,8 @@ async function doNav(r) {
       const list = await api('/api/complaints').catch(() => []);
       const hit = (Array.isArray(list) ? list : []).find((c) => c.reference === r.ref);
       if (!hit) { await speak(r.ref + ': ' + phrase('track_not_found')); return true; }
-      openStatus(hit); return true;
+      S.pending = { type: 'open', item: hit }; // say back the number that was heard; open only on "yes"
+      ask(null, 'page_confirm', phrase('confirm_open').replace('{x}', hit.reference + ', ' + (pick((S.cfg.issue_types[hit.issue_type] || {}).label) || ''))); return true;
     }
     default: return false;
   }
@@ -1146,7 +1187,7 @@ $('state').addEventListener('change', (e) => { store.set('cv-state', e.target.va
     await loadState(first);
     if (S.stt === 'browser' && !SR) { showNotice(phrase('no_speech_support')); openTyped(); }
     await restoreScreen();
-    welcome();
+    if (document.body.dataset.screen === 'home') welcome(); else INTRO.add('home'); // the Home welcome belongs to Home only
     wakeInit();
   } catch (e) {
     showNotice('Could not load the app data: ' + e.message);
@@ -1181,6 +1222,12 @@ function show(name) {
   updateStateLock();
   if (name === 'track') loadTrackList();
   if ((name === 'track' || name === 'status') && !INTRO.has(name) && from && from !== name) { INTRO.add(name); setTimeout(() => { if (document.body.dataset.screen === name && S.micState === 'idle') tell(phrase(pageHelpKey(name))); }, 900); }
+  // Record page, first visit (e.g. the "Record a complaint" button): say how to describe the complaint, unless the
+  // person is already talking or has said the complaint.
+  if (name === 'record' && !INTRO.has('record') && S.cfg.phrases.record_intro && from && from !== name) {
+    INTRO.add('record');
+    setTimeout(() => { if (document.body.dataset.screen === 'record' && S.micState === 'idle' && !$('transcript').textContent.trim()) speak(phrase('record_intro')); }, 900);
+  }
   if (name === 'home') startHomeLine(); else stopHomeLine();
   window.scrollTo(0, 0);
 }
@@ -1250,7 +1297,8 @@ async function restoreScreen() {
   if (last === 'record' || last === 'review') {
     const d = drafts().find((x) => x.id === store.session('cv-draft'));
     if (d) { openDraft(d); return keepNav(); }
-    if (last === 'record') { show('record'); return keepNav(); }
+    // Nothing was said or typed yet: a refresh starts fresh on Home (with the Home welcome).
+    return;
   }
 }
 $('submitBtn').addEventListener('click', () => {
@@ -1723,9 +1771,18 @@ async function doTrackAction(r) {
       const list = await api('/api/complaints').catch(() => []);
       const hit = (Array.isArray(list) ? list : []).find((c) => c.reference === r.ref);
       if (!hit) { await tell(r.ref + ': ' + phrase('track_not_found')); return true; }
-      openStatus(hit); return true;
+      S.pending = { type: 'open', item: hit }; // say back what was understood, open only on "yes"
+      ask(null, 'page_confirm', phrase('confirm_open').replace('{x}', hit.reference + ', ' + (pick((S.cfg.issue_types[hit.issue_type] || {}).label) || ''))); return true;
     }
     case 'open_draft': { const d = ds[r.position - 1]; if (!d) return false; await tell(phrase('opening_draft')); openDraft(d); return true; }
+    case 'open_item': { // the Nth card in the list on screen
+      const cards = [...$('trackList').querySelectorAll('button.tcard')];
+      const c = r.position === 'last' ? cards[cards.length - 1] : cards[r.position - 1];
+      if (!c) { await tell(phrase('track_not_found')); return true; }
+      const label = [c.querySelector('.t-ref'), c.querySelector('.t-what')].filter(Boolean).map((e) => e.textContent.trim()).join(', ');
+      S.pending = { type: 'click', el: c };
+      ask(null, 'page_confirm', phrase('confirm_open').replace('{x}', label)); return true;
+    }
     case 'delete_drafts':
       if (!ds.length) { await tell(phrase('no_drafts')); return true; }
       S.pending = { type: 'delete_drafts', ids: ds.map((d) => d.id) };
@@ -1746,6 +1803,12 @@ async function onPageConfirm(text) {
   const kind = (await api('/api/answer', { text, state: S.state }).catch(() => ({}))).kind;
   // "ஆமா பண்ணிடு / delete பண்ணு / do it" (even half-heard) is a yes; a clear "no / வேண்டாம்" always wins.
   const yes = kind === 'yes' || (kind !== 'no' && hasWord(text, S.cfg.confirm_do_words));
+  if (job && (job.type === 'open' || job.type === 'click')) {
+    const scr = document.body.dataset.screen; S.mode = scr === 'home' ? 'home' : PAGE_VOICE.includes(scr) ? scr : 'idle';
+    if (!yes) return tell(phrase('not_opened'));
+    if (job.type === 'open') openStatus(job.item); else job.el.click();
+    return;
+  }
   if (job && yes) {
     saveDrafts(drafts().filter((d) => !job.ids.includes(d.id)));
     if (job.ids.includes(S.draftId)) S.draftId = null;
@@ -1787,9 +1850,29 @@ async function onTrackVoice(text) {
   await tell(phrase('not_relevant') + ' ' + helpOrHint('track'));
   return setMic('idle');
 }
+// While the "Why is it not fixed?" form is open, a sentence is a command (submit, photo, cancel, close) or the reason.
+// The reason is read back for a yes, so a misheard sentence is never filed silently.
+async function onReopenVoice(text) {
+  const r = S.latest, said = String(text || '').trim();
+  const has = (key) => hasWord(said, S.cfg[key] || []);
+  if (has('reopen_words') === false && has('close_words')) { // "close பண்ணு / சரியாயிடுச்சு": it is fixed after all
+    $('reopenCancel').click();
+    S.latest = await api(`/api/complaints/${r.reference}/resolve`, {}).catch(() => S.latest); renderLatest();
+    await say('ok_noted'); return setMic('idle');
+  }
+  if (has('cancel_words')) { $('reopenCancel').click(); await tell(phrase('reopen_cancelled')); return setMic('idle'); }
+  if (hasWord(said, (S.cfg.nav_words || {}).photo || [])) return doNav({ action: 'photo' });
+  if (has('resubmit_words')) {
+    if (!$('reopenReason').value.trim()) { await tell(phrase('reopen_need_reason')); return setMic('idle'); }
+    $('reopenForm').requestSubmit(); await tell(phrase('reopen_filed')); return setMic('idle');
+  }
+  $('reopenReason').value = said; // the latest sentence is the reason (replaces, never piles up)
+  return ask(null, 'status', phrase('reopen_reason_check').replace('{r}', said));
+}
 async function onStatusVoice(text) {
   S.mode = 'status';
   const r = S.latest;
+  if (r && !r.none && $('reopenForm') && !$('reopenForm').hidden) return onReopenVoice(text);
   if (!r || r.none) { await tell(phrase('no_complaint')); return setMic('idle'); }
   const it = await api('/api/intent', heardBody(text));
   // Whole sentences: "close பண்ணல, திருப்பி open பண்ணு, issue முடியல" means reopen (reopen words win over close words).

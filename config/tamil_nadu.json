@@ -129,7 +129,7 @@
       "en": "Got it. Say more to add details, or tap Next."
     },
     "track_help": {
-      "ta": "புகார் எண்ணைச் சொல்லுங்க (உதா: CV 4), இல்லன்னா \"எல்லாம்\", \"open ஆனவை\", \"closed ஆனவை\", \"வரைவுகள்\" என்று சொல்லுங்க.",
+      "ta": "புகார் எண்ணைச் சொல்லுங்க, உதாரணமா \"CV 4\". இல்லன்னா \"எல்லாம்\", \"open ஆனவை\", \"closed ஆனவை\", \"வரைவுகள்\" என்று சொல்லுங்க.",
       "en": "Say a complaint number, like \"CV 4\", or say \"All\", \"Open\", \"Closed\" or \"Drafts\"."
     },
     "track_found": {
@@ -165,8 +165,8 @@
       "en": "A complaint can be reopened only once."
     },
     "welcome": {
-      "ta": "சிவிக் வாய்ஸுக்கு வரவேற்கிறோம். புகார் சொல்ல, முதலில் \"சிவிக் வாய்ஸ்\" என்று சொல்லுங்கள். பீப் சத்தம் கேட்டதும், உங்கள் மாவட்டத்தின் பெயர், பிறகு பிரச்சனையைச் சொல்லுங்கள். உதாரணம்: சென்னை, எங்க தெருவுல லைட் எரியல.",
-      "en": "Welcome to CivicVoice. To report a problem, say \"CivicVoice\". After the beep, say your district name first, then the problem. For example: Chennai, the street light on my road is not working."
+      "ta": "சிவிக் வாய்ஸுக்கு வரவேற்கிறோம். புகார் அளிக்கவோ, உங்கள் புகாரின் நிலையைப் பார்க்கவோ, முதலில் \"சிவிக் வாய்ஸ்\" என்று சொல்லுங்கள். பிறகு உங்களுக்கு என்ன வேண்டும் என்று சொல்லுங்கள்.",
+      "en": "Welcome to CivicVoice. To make a complaint or track one, first say \"CivicVoice\", then say what you need."
     },
     "nav_help": {
       "ta": "நீங்கள் சொல்லலாம்: புதிய புகார், என் புகார்கள், அடுத்து, சமர்ப்பி, பின்னால், முகப்பு.",
@@ -265,8 +265,8 @@
       "en": "Mobile"
     },
     "not_relevant": {
-      "ta": "நீங்க சொன்னது இந்தப் பக்கத்துக்குப் பொருந்தல. மறுபடியும் சொல்லுங்க.",
-      "en": "What you said does not fit this page. Please say it again."
+      "ta": "இது இந்தப் பக்கத்துக்குப் பொருந்தல. மீண்டும் சரியான தகவலைக் கூறுங்கள்.",
+      "en": "That does not fit this page. Please say the right details again."
     },
     "lang_set": {
       "ta": "சரி, இனிமே தமிழ்ல பேசுறேன்.",
@@ -435,6 +435,30 @@
     "replaced": {
       "ta": "சரி, முதல்ல சொன்னதை விட்டுட்டு இப்போ சொன்ன பிரச்சனையை எடுத்துக்கிட்டேன்.",
       "en": "Okay, I replaced what you said before with this new problem."
+    },
+    "record_intro": {
+      "ta": "சிவிக் வாய்ஸுக்கு வரவேற்கிறோம். புகார் சொல்ல, முதலில் \"சிவிக் வாய்ஸ்\" என்று சொல்லுங்கள். பீப் சத்தம் கேட்டதும், உங்கள் மாவட்டத்தின் பெயர், பிறகு பிரச்சனையைச் சொல்லுங்கள். உதாரணம்: சென்னை, எங்க தெருவுல லைட் எரியல.",
+      "en": "Welcome to CivicVoice. To report a problem, say \"CivicVoice\". After the beep, say your district name first, then the problem. For example: Chennai, the street light on my road is not working."
+    },
+    "reopen_reason_check": {
+      "ta": "காரணம்: \"{r}\". சரின்னா \"submit\"-னு சொல்லுங்க. மாத்தணும்னா புது காரணத்தை சொல்லுங்க. Photo சேர்க்க \"photo\"-னு சொல்லுங்க.",
+      "en": "Reason: \"{r}\". Say \"submit\" if that is right, or say the reason again. Say \"photo\" to add a photo."
+    },
+    "reopen_need_reason": {
+      "ta": "முதல்ல ஏன் சரியாகலன்னு சொல்லுங்க.",
+      "en": "First say why it is not fixed."
+    },
+    "reopen_cancelled": {
+      "ta": "சரி, திரும்ப open பண்ணல.",
+      "en": "Okay, not reopened."
+    },
+    "confirm_open": {
+      "ta": "{x} திறக்கட்டுமா? \"ஆமா\" அல்லது \"வேண்டாம்\" சொல்லுங்க.",
+      "en": "Open {x}? Say yes or no."
+    },
+    "not_opened": {
+      "ta": "சரி, திறக்கல. மீண்டும் சொல்லுங்க.",
+      "en": "Okay, not opened. Please say it again."
     }
   },
   "urgency_labels": {
@@ -1217,7 +1241,6 @@
       "புகார் பதிவு",
       "புகார் பதிவு பண்ணணும்",
       "புகார் பதிவு செய்",
-      "புகார் சொல்லணும்",
       "complaint பண்ணணும்",
       "complaint கொடுக்கணும்",
       "complaint record பண்ணு",
@@ -1244,7 +1267,18 @@
       "complaint podanum",
       "another complaint",
       "one more complaint",
-      "raise a new complaint"
+      "raise a new complaint",
+      "start",
+      "starting",
+      "start recording",
+      "start a complaint",
+      "record",
+      "recording",
+      "new recording",
+      "ஆரம்பி",
+      "ஆரம்பிக்கலாம்",
+      "ரெக்கார்டு",
+      "record பண்ணு"
     ],
     "home": [
       "home",
@@ -2191,6 +2225,10 @@
     "convo_sleep": {
       "ta": "நான் காத்திருக்கேன். தேவைப்பட்டா \"CivicVoice\"-னு சொல்லுங்க.",
       "en": "I will wait. Say \"CivicVoice\" when you need me."
+    },
+    "dept_which": {
+      "ta": "எந்த department? {list}. பெயரைச் சொல்லுங்க.",
+      "en": "Which department? {list}. Say the name."
     }
   },
   "clear_words": [
@@ -2550,5 +2588,70 @@
     "நெல்லை": "Tirunelveli",
     "kanyakumari": "Kanniyakumari",
     "madras": "Chennai"
-  }
+  },
+  "item_words": [
+    "ticket",
+    "டிக்கெட்",
+    "complaint",
+    "complaints",
+    "புகார்",
+    "card",
+    "item"
+  ],
+  "resubmit_words": [
+    "submit",
+    "resubmit",
+    "re-submit",
+    "submit again",
+    "file it again",
+    "file again",
+    "send it",
+    "சமர்ப்பி",
+    "மறுபடியும் submit",
+    "திரும்ப submit",
+    "மறுபடியும் file",
+    "அனுப்பு",
+    "அனுப்பிடு",
+    "file பண்ணு",
+    "file பண்ணிரு",
+    "file பண்ணிடு",
+    "register பண்ணு",
+    "register பண்ணிரு",
+    "register பண்ணிடு",
+    "complaint பண்ணிரு",
+    "complaint பண்ணிடு"
+  ],
+  "cancel_words": [
+    "cancel",
+    "கேன்சல்",
+    "விட்டுடு",
+    "வேண்டாம் விடு",
+    "form close",
+    "close the form"
+  ],
+  "command_lead_words": [
+    "i need to record a complaint",
+    "i want to record a complaint",
+    "i would like to record a complaint",
+    "i need to raise a complaint",
+    "i want to raise a complaint",
+    "i need to file a complaint",
+    "i want to file a complaint",
+    "record a complaint",
+    "raise a complaint",
+    "file a complaint",
+    "i want to complain",
+    "i need to complain",
+    "which is",
+    "complaint raise பண்ணணும்",
+    "complaint raise பண்ணு",
+    "complaint பண்ணணும்",
+    "complaint கொடுக்கணும்",
+    "புகார் கொடுக்கணும்",
+    "புகார் சொல்லணும்",
+    "புகார் பதிவு பண்ணணும்",
+    "ஒரு complaint",
+    "ஒரு புகார்",
+    "complaint register பண்ணணும்"
+  ]
 }

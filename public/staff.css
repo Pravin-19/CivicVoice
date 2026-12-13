@@ -163,3 +163,4 @@ body.s-has-detail .s-board { display: none; }
   .s-kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
   .s-list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-content: start; gap: 14px; }
 }
+.s-dept select.flash { outline: 3px solid var(--accent, #e2731b); outline-offset: 2px; }

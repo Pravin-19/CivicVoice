@@ -479,3 +479,7 @@ body { padding-bottom: 76px; }
 /* State picker highlighted when someone asks by voice to change the state */
 .state-pick select.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
 .add-photo.flash { outline: 3px solid var(--accent, #e2731b); outline-offset: 3px; }
+/* Floating note (e.g. "I will wait, say CivicVoice"): bottom centre, fades out by itself */
+.cv-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); max-width: min(760px, 92vw); background: #0e2a47; color: #fff; padding: 14px 22px; border-radius: 16px; box-shadow: 0 14px 34px -14px rgba(14, 42, 71, .7); font-size: 1.05rem; line-height: 1.45; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.cv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .cv-toast { transition: none; } }

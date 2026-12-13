@@ -170,3 +170,12 @@ test('everyday place names (Ooty, ஊட்டி, Kovai, Trichy) find their LGD
   assert.equal(places.findPlace('naan kovai la irukken', tn).district, 'Coimbatore');
   assert.equal(places.findPlace('Trichy bus stand', tn).district, 'Tiruchirappalli');
 });
+
+test('a status question on the Status page is answered there, not sent to the Track list', () => {
+  const cmd = require('../lib/command.js');
+  const tn = require('../config/tamil_nadu.json');
+  assert.equal(cmd.citizen('What is the status of the complaint?', tn, { screen: 'status' }).action, 'none');
+  assert.equal(cmd.citizen('என் complaint நிலைமை என்ன?', tn, { screen: 'status' }).action, 'none');
+  assert.equal(cmd.citizen('tracking page-க்கு போ', tn, { screen: 'status' }).action, 'track');
+  assert.equal(cmd.citizen('complaint status', tn, { screen: 'home' }).action, 'track');
+});
