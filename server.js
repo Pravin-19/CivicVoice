@@ -281,7 +281,7 @@ async function api(req, res, url) {
       if (r.action !== 'none') { const out = { ...r, heard: t, engine: 'rules' }; voiceLog.log({ route: 'agent', screen: ctx.screen, mode: ctx.mode, heard: out.heard, action: out.action, engine: out.engine || null }); return send(res, 200, out); }
     }
     const first = candidates(b)[0] || '';
-    const short = first.split(/\s+/).filter(Boolean).length <= 8;
+    const short = first.split(/\s+/).filter(Boolean).length <= 25; // long sentences are understood too (the AI only picks from the actions allowed on this page)
     // Not while the app is asking a question (yes/no, which problem, where): those answers are not commands.
     const asking = ['confirm', 'correct', 'issue', 'landmark', 'geo', 'fixed', 'status', 'summary', 'district', 'track', 'name_ok', 'page_confirm'].includes(ctx.mode);
     if (short && !asking && ctx.screen !== 'record' && ctx.mode !== 'report') {
