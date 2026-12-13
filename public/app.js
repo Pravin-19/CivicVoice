@@ -127,7 +127,15 @@ function bargeIn() {
 }
 // Returns a promise; it resolves to 'blocked' when the browser will not play sound before the first tap.
 function speak(text, opts = {}) {
-  if (String(text).startsWith(phrase('not_relevant'))) { if (++S.convoMiss >= 2) S.convo = false; } else S.convoMiss = 0;
+  if (String(text).startsWith(phrase('not_relevant'))) {
+    if (++S.convoMiss >= 2) S.convo = false;
+    if (S.convoMiss >= 3) { // third miss in a row on this page: stop asking again, point to typing or the buttons
+      S.convoMiss = 0;
+      const typing = ['record', 'review'].includes(document.body.dataset.screen);
+      if (typing) openTyped();
+      text = phrase(typing ? 'type_instead' : 'type_instead_page');
+    }
+  } else if (text !== phrase('type_instead') && text !== phrase('type_instead_page')) S.convoMiss = 0;
   if (S.autoRec && S.micState === 'listening') { S.autoRec = false; stopRec(); } // never record over our own reply
   if (!opts.quiet) setReply(text);
   if (text === S.lastSpoken && Date.now() - (S.lastSpokenAt || 0) < 3000) return Promise.resolve(); // just said: no echo
@@ -575,7 +583,7 @@ async function listenServer() {
     // Server speech unavailable: fall back to browser speech for the rest of the visit.
     S.stt = 'browser';
     $('sttBadge').textContent = 'Speech: browser (' + (e.message || 'speech service unavailable') + ')';
-    showNotice(phrase('wispr_failed'));
+    showNotice(phrase('wispr_failed')); openTyped(); speak(phrase('speech_down'));
     setMic('idle');
   }
 }
@@ -627,11 +635,12 @@ function unsay(text) {
 /* ---------- conversation ---------- */
 async function failure() {
   S.fails++;
-  if (S.fails >= 2) { openTyped(); showNotice(phrase('retry_noise') + ' You can also type below.'); }
   if (S.mode === 'idle') S.mode = 'report';
-  // Said out loud: "Sorry, I did not understand, please say it again" (and listen once more, not forever).
-  if (S.fails < 2) return ask('not_understood', S.mode);
-  setReply(phrase('not_understood'));
+  // 1st and 2nd time: "Sorry, I did not understand, please say it again" (and listen again).
+  if (S.fails < 3) return ask('not_understood', S.mode);
+  // 3rd time in a row: offer the typed box instead of asking forever.
+  S.fails = 0; openTyped();
+  await speak(phrase('type_instead'));
   setMic('idle');
 }
 
@@ -782,7 +791,9 @@ async function doNav(r) {
       if (S.mode === 'confirm' && screen === 'review') { await speak(phrase('lang_set')); readBack(); return true; }
       const key = S.lastQ && S.cfg.phrases[S.lastQ] ? S.lastQ : null;
       if (key) { ask(null, S.mode, phrase('lang_set') + ' ' + phrase(key)); return true; }
-      await speak(phrase('lang_set')); return true;
+      // Nothing was asked: say the page's own message again in the new language (Home: the welcome).
+      if (screen === 'home') { await homeSay(phrase('lang_set') + ' ' + phrase('welcome')); return true; }
+      await speak(phrase('lang_set') + ' ' + phrase(pageHelpKey(screen))); return true;
     }
     case 'record': { // first visit: how to describe a complaint (district, then problem); later just the short greeting
       const first = !INTRO.has('record') && S.cfg.phrases.record_intro;

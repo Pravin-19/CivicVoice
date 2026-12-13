@@ -313,8 +313,8 @@
       "en": "Okay, voice is on. Say \"CivicVoice\" any time."
     },
     "home_help": {
-      "ta": "சொல்லலாம்: \"புகார் பதிவு பண்ணணும்\", \"என் புகார் நிலை\", \"Agent mode\", இல்லன்னா நேரடியா மாவட்டமும் பிரச்சனையும் சொல்லுங்க.",
-      "en": "You can say: record a complaint, track my complaint, agent mode, or just say your district and the problem."
+      "ta": "இது சிவிக் வாய்ஸ் முகப்புப் பக்கம். இங்கிருந்து புகார் பதிவு செய்யலாம், உங்கள் புகாரின் நிலையைப் பார்க்கலாம். புகார் கொடுக்க, மாவட்டமும் பிரச்சனையும் சொல்லுங்க, உதாரணமா \"சென்னை, எங்க தெருவுல லைட் எரியல\". நிலையைப் பார்க்க, \"என் புகார் நிலை\"-னு சொல்லுங்க.",
+      "en": "This is the CivicVoice home page. From here you can register a complaint or check its status. To complain, say your district and the problem, for example \"Chennai, the street light on my road is not working\". To check, say \"my complaint status\"."
     },
     "confirm_delete_drafts": {
       "ta": "{n} வரைவுகளையும் அழிக்கட்டுமா? \"ஆமா\" அல்லது \"வேண்டாம்\" சொல்லுங்க.",
@@ -459,6 +459,18 @@
     "not_opened": {
       "ta": "சரி, திறக்கல. மீண்டும் சொல்லுங்க.",
       "en": "Okay, not opened. Please say it again."
+    },
+    "type_instead": {
+      "ta": "மன்னிக்கவும், மூன்று முறை புரியல. கீழே உள்ள பெட்டியில் எழுதுங்க, நான் அதைப் புரிஞ்சுக்கறேன்.",
+      "en": "Sorry, I could not understand three times. Please type it in the box below and I will take it from there."
+    },
+    "type_instead_page": {
+      "ta": "மன்னிக்கவும், மூன்று முறை புரியல. திரையில் உள்ள பட்டன்களைத் தொடுங்க, அல்லது கொஞ்சம் கழிச்சு மீண்டும் சொல்லுங்க.",
+      "en": "Sorry, I could not understand three times. Please tap the buttons on the screen, or try again in a moment."
+    },
+    "speech_down": {
+      "ta": "குரல் சேவை இப்போது வேலை செய்யல. கீழே உள்ள பெட்டியில் எழுதுங்க.",
+      "en": "The voice service is not working right now. Please type in the box below."
     }
   },
   "urgency_labels": {
@@ -1335,7 +1347,27 @@
       "தெரியல சொல்லு",
       "eppadi use pannanum",
       "eppadi use panradhu",
-      "theriyala"
+      "theriyala",
+      "explain the page",
+      "explain",
+      "what this page",
+      "what does this page",
+      "what it represents",
+      "how can i register",
+      "how do i register",
+      "how to register",
+      "how can i file",
+      "how do i file",
+      "how to file a complaint",
+      "how can i complain",
+      "விளக்கு",
+      "விளக்கம்",
+      "விளக்கிச் சொல்லு",
+      "இந்த பக்கம் என்ன",
+      "எப்படி complaint பண்றது",
+      "எப்படி புகார் கொடுக்கறது",
+      "எப்படி register பண்றது",
+      "eppadi complaint panradhu"
     ],
     "lang_en": [
       "speak in english",
