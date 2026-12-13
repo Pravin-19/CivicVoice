@@ -111,9 +111,9 @@ function watchBargeIn(a) {
   let echo = null, loud = 0, blocks = 0;
   const off = cvPreroll.watch((rms) => {
     if (ttsAudio !== a || S.micState !== 'speaking') return off();
-    if (++blocks <= 3) { echo = Math.max(echo || 0, rms); return; } // first ~0.75 s: learn how loud our own voice comes back
-    if (rms > Math.max(0.06, echo * 3)) { if (++loud >= 3) { off(); bargeIn(); } }
-    else { loud = 0; echo = Math.max(echo * 0.97, rms); }
+    if (++blocks <= 3) { echo = echo == null ? rms : (echo + rms) / 2; return; } // first ~0.75 s: learn how loud our own voice comes back
+    if (rms > Math.max(0.045, echo * 2.5)) { if (++loud >= 3) { off(); bargeIn(); } }
+    else { loud = 0; echo = echo * 0.85 + rms * 0.15; }
   });
 }
 function bargeIn() {
@@ -732,10 +732,10 @@ async function onHomeVoice(text) {
   setMic('idle');
 }
 // On Home, replies show in the bar at the bottom and are spoken; the bar goes away a few seconds later.
-async function homeSay(line) {
+async function homeSay(line, lang) {
   const bar = $('welcomeBar');
   if (bar && document.body.dataset.screen === 'home') { $('welcomeText').textContent = line; bar.hidden = false; bar.classList.remove('needs-tap'); }
-  await speak(line, { quiet: true });
+  await speak(line, { quiet: true, lang });
   clearTimeout(homeSay.t);
   if (bar) homeSay.t = setTimeout(() => { if (!S.micState || S.micState === 'idle') bar.hidden = true; }, 4000);
 }
@@ -782,6 +782,16 @@ async function doNav(r) {
     }
     case 'voice_on': await wakeEnable(); await homeSay(phrase('voice_on')); return true;
     case 'lang_en': case 'lang_ta': {
+      // "Say it in English / தமிழ்ல சொல்லு": repeat the current message once in that language; the app stays as it is.
+      if (hasWord(String(r.heard || ''), S.cfg.say_once_words || [])) {
+        const want = r.action === 'lang_en' ? 'en' : 'ta';
+        const key = S.lastQ && S.cfg.phrases[S.lastQ] ? S.lastQ : screen === 'home' ? 'welcome' : pageHelpKey(screen);
+        const o = S.cfg.phrases[key] || {};
+        const line = o[want] || o.en || '';
+        const code = want === 'en' ? 'en-IN' : S.cfg.default_language;
+        if (screen === 'home') await homeSay(line, code); else await speak(line, { lang: code });
+        return true;
+      }
       const code = r.action === 'lang_en' ? (S.cfg.languages.find((l) => l.code.startsWith('en')) || {}).code : S.cfg.default_language;
       if (!code) return false;
       S.auto = r.action === 'lang_ta'; S.lang = code; // no reset: the complaint in progress is kept
@@ -1741,7 +1751,8 @@ function wakeGo() {
   const english = !S.auto && String(S.lang).startsWith('en');
   const rest = english ? wake.rest.trim() : '';
   // Kept talking after "CivicVoice"? Take the last 4 seconds of sound too, so the whole sentence is heard.
-  if (S.stt === 'server' && window.cvPreroll && cvPreroll.on && wake.rest.replace(/[^\p{L}\p{N}]/gu, '').length > 1) S.preroll = cvPreroll.take(4);
+  // Always keep the last few seconds: words said in the same breath as "CivicVoice" are not lost (the wake word is cut out later).
+  if (S.stt === 'server' && window.cvPreroll && cvPreroll.on) S.preroll = cvPreroll.take(wake.rest.replace(/[^\p{L}\p{N}]/gu, '').length > 1 ? 4 : 3);
   wake.rest = '';
   wakeStop();
   // Every page, Home included, handles the words itself: on Home the sentence decides (record, track, agent…).

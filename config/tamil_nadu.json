@@ -1391,7 +1391,16 @@
       "english-ல சொல்லுங்க",
       "இங்கிலீஷ்ல சொல்லு",
       "english la sollu",
-      "english la pesu"
+      "english la pesu",
+      "english change",
+      "english change பண்ணு",
+      "english-க்கு மாத்து",
+      "english ku maathu",
+      "இங்கிலீஷுக்கு மாத்து",
+      "change to english",
+      "switch to english",
+      "english mode",
+      "english-ல மாத்து"
     ],
     "lang_ta": [
       "speak in tamil",
@@ -1411,7 +1420,19 @@
       "in tamil please",
       "தமிழ்ல சொல்லு",
       "tamil la sollu",
-      "tamil la pesu"
+      "tamil la pesu",
+      "tamil change",
+      "tamil change பண்ணு",
+      "tamil-க்கு மாத்து",
+      "tamil ku maathu",
+      "தமிழுக்கு மாத்து",
+      "தமிழ் மாத்து",
+      "தமிழுக்கு மாறு",
+      "change to tamil",
+      "switch to tamil",
+      "tamil mode",
+      "தமிழ் mode",
+      "டமில் change"
     ],
     "agent": [
       "agent",
@@ -2685,5 +2706,23 @@
     "ஒரு complaint",
     "ஒரு புகார்",
     "complaint register பண்ணணும்"
+  ],
+  "say_once_words": [
+    "say it in english",
+    "say that in english",
+    "can you say it in english",
+    "tell me in english",
+    "tell it in english",
+    "explain in english",
+    "in english please",
+    "english please",
+    "english-ல சொல்லு",
+    "english-ல சொல்லுங்க",
+    "english la sollu",
+    "say it in tamil",
+    "tell me in tamil",
+    "தமிழ்ல சொல்லு",
+    "தமிழ்ல சொல்லுங்க",
+    "tamil la sollu"
   ]
 }

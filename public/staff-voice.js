@@ -77,9 +77,9 @@
     let echo = null, loud = 0, blocks = 0;
     const off = cvPreroll.watch((rms) => {
       if (!V.cur || V.cur.a !== a) return off();
-      if (++blocks <= 3) { echo = Math.max(echo || 0, rms); return; } // first ~0.75 s: learn how loud our own voice comes back
-      if (rms > Math.max(0.06, echo * 3)) { if (++loud >= 3) { off(); V.preroll = cvPreroll.take(0.7); listenServer(); } }
-      else { loud = 0; echo = Math.max(echo * 0.97, rms); }
+      if (++blocks <= 3) { echo = echo == null ? rms : (echo + rms) / 2; return; } // first ~0.75 s: learn how loud our own voice comes back
+      if (rms > Math.max(0.045, echo * 2.5)) { if (++loud >= 3) { off(); V.preroll = cvPreroll.take(0.7); listenServer(); } }
+      else { loud = 0; echo = echo * 0.85 + rms * 0.15; }
     });
   }
   function speakBrowser(msg) {
