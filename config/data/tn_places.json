@@ -1,0 +1,2260 @@
+{
+ "source": "LGD (lgdirectory.gov.in): All Subdistricts of Tamil Nadu, State Code 33, downloaded 2026-12-11",
+ "kind": "subdistrict (taluk)",
+ "count": 317,
+ "places": [
+  {
+   "name": "Agastheeswaram",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 5884,
+   "ta_auto": "அகஸ்தீஸ்வரம்"
+  },
+  {
+   "name": "Alandur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5704,
+   "ta_auto": "ஆலந்துர்"
+  },
+  {
+   "name": "Alangudi",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5824,
+   "ta_auto": "அலங்கூடி"
+  },
+  {
+   "name": "Alangulam",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5875,
+   "ta_auto": "அலங்கலம்"
+  },
+  {
+   "name": "Alathur",
+   "district": "Perambalur",
+   "district_lgd": 581,
+   "lgd": 5951,
+   "ta_auto": "அலத்துர்"
+  },
+  {
+   "name": "Ambasamudram",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 5878,
+   "ta_auto": "அம்பாசமுத்திரம்"
+  },
+  {
+   "name": "Ambattur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5700,
+   "ta_auto": "அம்பத்தூர்"
+  },
+  {
+   "name": "Ambur",
+   "district": "Tirupathur",
+   "district_lgd": 732,
+   "lgd": 5719,
+   "ta_auto": "அம்பூர்"
+  },
+  {
+   "name": "Aminjikarai",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7161,
+   "ta": "அமைந்தகரை"
+  },
+  {
+   "name": "Anaicut",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 5964,
+   "ta_auto": "அனையச்சுட்"
+  },
+  {
+   "name": "Anaimalai",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 6643,
+   "ta": "ஆனைமலை"
+  },
+  {
+   "name": "Anchetty",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 6662,
+   "ta": "அஞ்செட்டி"
+  },
+  {
+   "name": "Andimadam",
+   "district": "Ariyalur",
+   "district_lgd": 610,
+   "lgd": 5983,
+   "ta": "ஆண்டிமடம்"
+  },
+  {
+   "name": "Andipatti",
+   "district": "Theni",
+   "district_lgd": 588,
+   "lgd": 5846,
+   "ta_auto": "அண்டிபட்டி"
+  },
+  {
+   "name": "Annur",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5955,
+   "ta_auto": "அன்னூர்"
+  },
+  {
+   "name": "Anthiyur",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5969,
+   "ta_auto": "அன்டையர்"
+  },
+  {
+   "name": "Arakonam",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 5715,
+   "ta_auto": "அரக்கோணம்"
+  },
+  {
+   "name": "Arani",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5721,
+   "ta_auto": "அரனி"
+  },
+  {
+   "name": "Aranthangi",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5826,
+   "ta_auto": "அர்ந்தங்கி"
+  },
+  {
+   "name": "Aravakurichi",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5768,
+   "ta_auto": "அரவக்குறிச்சி"
+  },
+  {
+   "name": "Arcot",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 5716,
+   "ta_auto": "ஆர்காட்"
+  },
+  {
+   "name": "Ariyalur",
+   "district": "Ariyalur",
+   "district_lgd": 610,
+   "lgd": 5787,
+   "ta": "அரியலூர்"
+  },
+  {
+   "name": "Aruppukkottai",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5853,
+   "ta_auto": "அறுப்புக்கோட்டை"
+  },
+  {
+   "name": "Athoor",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5994,
+   "ta_auto": "அத்தூர்"
+  },
+  {
+   "name": "Attur",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5743,
+   "ta_auto": "அட்டூர்"
+  },
+  {
+   "name": "Avadi",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 6621,
+   "ta": "ஆவடி"
+  },
+  {
+   "name": "Avinashi",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5903,
+   "ta_auto": "அவினாஷி"
+  },
+  {
+   "name": "Avudayarkoil",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5828,
+   "ta_auto": "அவுुडயர்கோயில்"
+  },
+  {
+   "name": "Ayanavaram",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7163,
+   "ta": "அயனாவரம"
+  },
+  {
+   "name": "Bargur",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 6613,
+   "ta": "பர்கூர்"
+  },
+  {
+   "name": "Bhavani",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5750,
+   "ta_auto": "பவானி"
+  },
+  {
+   "name": "Bhuvanagiri",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 6645,
+   "ta": "புவனகிரி"
+  },
+  {
+   "name": "Bodinayakanur",
+   "district": "Theni",
+   "district_lgd": 588,
+   "lgd": 5842,
+   "ta_auto": "போடிநயாகூறு"
+  },
+  {
+   "name": "Budalur",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5966,
+   "ta_auto": "புதலூர்"
+  },
+  {
+   "name": "Chengalpattu",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5706,
+   "ta_auto": "செங்கல்பட்டு"
+  },
+  {
+   "name": "Chengam",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5725,
+   "ta_auto": "செங்கம்"
+  },
+  {
+   "name": "Cheranmahadevi",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 6648,
+   "ta": "சேரன்மகாதேவி"
+  },
+  {
+   "name": "Chetpet",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 6617,
+   "ta": "சேத்துபட்டு"
+  },
+  {
+   "name": "Cheyyar",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5722,
+   "ta_auto": "செய்யார்"
+  },
+  {
+   "name": "Cheyyur",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5711,
+   "ta_auto": "செய்யூர்"
+  },
+  {
+   "name": "Chidambaram",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5791,
+   "ta_auto": "சிதம்பரம்"
+  },
+  {
+   "name": "Chinnasalem",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 5977,
+   "ta_auto": "சின்னசேல்ம்"
+  },
+  {
+   "name": "Coimbatore North",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5897,
+   "ta_auto": "கோயம்புத்தூர் நார்த்"
+  },
+  {
+   "name": "Coimbatore South",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5898,
+   "ta_auto": "கோயம்புத்தூர் சௌத்"
+  },
+  {
+   "name": "Coonoor",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5758,
+   "ta_auto": "கூனுர்"
+  },
+  {
+   "name": "Cuddalore",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5789,
+   "ta_auto": "கடலூர்"
+  },
+  {
+   "name": "Denkanikottai",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 5892,
+   "ta": "தேன்கனிக்கோட்டை"
+  },
+  {
+   "name": "Devakottai",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5831,
+   "ta_auto": "தேனகொடை"
+  },
+  {
+   "name": "Dharapuram",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5902,
+   "ta_auto": "தற்பூர்ணம்"
+  },
+  {
+   "name": "Dharmapuri",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 5888,
+   "ta_auto": "தர்மபுரி"
+  },
+  {
+   "name": "Dindiguleast",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5980,
+   "ta_auto": "திண்டிக்குலஸ்"
+  },
+  {
+   "name": "Dindigulwest",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5979,
+   "ta_auto": "திண்டுக்கல்வெஸ்ட்"
+  },
+  {
+   "name": "Edappadi",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5738,
+   "ta_auto": "எடப்பாடி"
+  },
+  {
+   "name": "Egmore",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7164,
+   "ta": "எழும்பூர்"
+  },
+  {
+   "name": "Eral",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 6633,
+   "ta": "ஏரல்"
+  },
+  {
+   "name": "Erode",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5753,
+   "ta_auto": "எரோட்"
+  },
+  {
+   "name": "Ettayapuram",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5863,
+   "ta_auto": "எட்டயபுரம்"
+  },
+  {
+   "name": "Gandarvakkottai",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5820,
+   "ta_auto": "கந்தர்கோட்டை"
+  },
+  {
+   "name": "Gangavalli",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5744,
+   "ta_auto": "கங்காவலி"
+  },
+  {
+   "name": "Gingee",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 5728,
+   "ta_auto": "ஜிங்கி"
+  },
+  {
+   "name": "Gobichettipalayam",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5751,
+   "ta_auto": "கோபிச்செட்டிபளயம்"
+  },
+  {
+   "name": "Gudalur",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5755,
+   "ta_auto": "குதாலூர்"
+  },
+  {
+   "name": "Gudiyatham",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 5712,
+   "ta_auto": "குடியயம்"
+  },
+  {
+   "name": "Guindy",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7169,
+   "ta": "கிண்டி"
+  },
+  {
+   "name": "Gujiliamparai",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 6700,
+   "ta": "குஜிலியம்பாறை"
+  },
+  {
+   "name": "Gummidipoondi",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5693,
+   "ta_auto": "கம்மிப்பிண்ணி"
+  },
+  {
+   "name": "Harur",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 5886,
+   "ta_auto": "ஹுர்"
+  },
+  {
+   "name": "Hosur",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 5890,
+   "ta": "ஓசூர்"
+  },
+  {
+   "name": "Ilayangudi",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5834,
+   "ta_auto": "இல்லையுகுடி"
+  },
+  {
+   "name": "Iluppur",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5818,
+   "ta_auto": "இலுப்பு"
+  },
+  {
+   "name": "Jamunamarathoor",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 6631,
+   "ta": "ஜமுனாமரத்தூர்"
+  },
+  {
+   "name": "Kadaladi",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5859,
+   "ta_auto": "கடலடி"
+  },
+  {
+   "name": "Kadavur",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5772,
+   "ta_auto": "கடவுள்"
+  },
+  {
+   "name": "Kadayampatti",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 6619,
+   "ta": "காடயாம்பட்டி"
+  },
+  {
+   "name": "Kadayanallur",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 6639,
+   "ta": "கடையநல்லூா்"
+  },
+  {
+   "name": "Kalaiyarkoil",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 6644,
+   "ta": "காளையார்கோவில்"
+  },
+  {
+   "name": "Kalasapakkam",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5959,
+   "ta_auto": "கலசபக்கம்"
+  },
+  {
+   "name": "Kalavai",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 7059,
+   "ta": "கலவை"
+  },
+  {
+   "name": "Kalkulam",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 5882,
+   "ta_auto": "கற்குளம்"
+  },
+  {
+   "name": "Kallakkurichi",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 5734,
+   "ta_auto": "கள்ளக்குறிச்சி"
+  },
+  {
+   "name": "Kalligudi",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 6615,
+   "ta_auto": "கல்லிகுடி"
+  },
+  {
+   "name": "Kalvarayan Hills",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 7055,
+   "ta": "கல்வராயன் மலை"
+  },
+  {
+   "name": "Kamuthi",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5858,
+   "ta_auto": "கமுதி"
+  },
+  {
+   "name": "Kancheepuram",
+   "district": "Kancheepuram",
+   "district_lgd": 574,
+   "lgd": 5707,
+   "ta_auto": "காஞ்சிபுரம்"
+  },
+  {
+   "name": "Kandachipuram",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 6651,
+   "ta": "கண்டாச்சிபுரம்"
+  },
+  {
+   "name": "Kangeyam",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5901,
+   "ta_auto": "கங்கியம்"
+  },
+  {
+   "name": "Karaikkudi",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5830,
+   "ta_auto": "கரைக்கூடி"
+  },
+  {
+   "name": "Karambakudi",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5825,
+   "ta_auto": "கரங்குடி"
+  },
+  {
+   "name": "Kariapatti",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5851,
+   "ta_auto": "கரியாப்பட்டி"
+  },
+  {
+   "name": "Karimangalam",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 6622,
+   "ta": "காரிமங்கலம்"
+  },
+  {
+   "name": "Karur",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5769,
+   "ta_auto": "கரூர்"
+  },
+  {
+   "name": "Katpadi",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 5713,
+   "ta_auto": "கட்பாடி"
+  },
+  {
+   "name": "Kattumannarkoil",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5792,
+   "ta_auto": "கட்டும்மாங்கொயில்"
+  },
+  {
+   "name": "Kayathar",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 6628,
+   "ta": "கயத்தார்"
+  },
+  {
+   "name": "Kilakarai",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 6654,
+   "ta": "கீழக்கரை"
+  },
+  {
+   "name": "Killiyoor",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 6673,
+   "ta": "கிள்ளியூர்"
+  },
+  {
+   "name": "Kilpennathur",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 6630,
+   "ta": "கீழ்பென்னாத்தூர்"
+  },
+  {
+   "name": "Kilvelur",
+   "district": "Nagapattinam",
+   "district_lgd": 579,
+   "lgd": 5800,
+   "ta_auto": "கிளிவேலூர்"
+  },
+  {
+   "name": "Kinathukadavu",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5956,
+   "ta_auto": "கினத்துக்காடு"
+  },
+  {
+   "name": "Kodaikanal",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5766,
+   "ta_auto": "கொடைக்கானல்"
+  },
+  {
+   "name": "Kodumudi",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 6637,
+   "ta": "கொடுமுடி"
+  },
+  {
+   "name": "Kolathur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7514,
+   "ta": "கொளத்தூர்"
+  },
+  {
+   "name": "Kolli Hills",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 6625,
+   "ta": "கொல்லிமலை"
+  },
+  {
+   "name": "Koothanallur",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 6627,
+   "ta": "கூத்தாநல்லூர்"
+  },
+  {
+   "name": "Kotagiri",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5757,
+   "ta_auto": "கொடகிரி"
+  },
+  {
+   "name": "Kovilpatti",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5862,
+   "ta_auto": "கோவில்பட்டி"
+  },
+  {
+   "name": "Krishnagiri",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 5891,
+   "ta": "கிருஷ்ணகிரி"
+  },
+  {
+   "name": "Krishnarayapuram",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5770,
+   "ta_auto": "கிருஷ்ணராயபுரம்"
+  },
+  {
+   "name": "Kudavasal",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5804,
+   "ta": "குடவாசல்"
+  },
+  {
+   "name": "Kulathur",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5819,
+   "ta_auto": "குளத்துறை"
+  },
+  {
+   "name": "Kulithalai",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5771,
+   "ta_auto": "குளித்தலை"
+  },
+  {
+   "name": "Kumarapalayam",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 6634,
+   "ta": "குமாரபாளையம்"
+  },
+  {
+   "name": "Kumbakonam",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5811,
+   "ta_auto": "கும்பகோணம்"
+  },
+  {
+   "name": "Kundah",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5759,
+   "ta_auto": "குந்தா"
+  },
+  {
+   "name": "Kundrathur",
+   "district": "Kancheepuram",
+   "district_lgd": 574,
+   "lgd": 7057,
+   "ta": "குன்றத்தூர்"
+  },
+  {
+   "name": "Kunnam",
+   "district": "Perambalur",
+   "district_lgd": 581,
+   "lgd": 5976,
+   "ta_auto": "குணம்"
+  },
+  {
+   "name": "Kurinjipadi",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5790,
+   "ta_auto": "குறைஞ்சபடி"
+  },
+  {
+   "name": "Kuthalam",
+   "district": "Mayiladuthurai",
+   "district_lgd": 735,
+   "lgd": 5797,
+   "ta_auto": "குதலம்"
+  },
+  {
+   "name": "K V Kuppam",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 7052,
+   "ta": "கே வி குப்பம்"
+  },
+  {
+   "name": "Lalgudi",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5777,
+   "ta_auto": "லல்குடி"
+  },
+  {
+   "name": "Madathukulam",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5907,
+   "ta_auto": "மதத்துக்குளம்"
+  },
+  {
+   "name": "Madukkari",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5986,
+   "ta_auto": "மடுக்கரி"
+  },
+  {
+   "name": "Madurai East",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5960,
+   "ta_auto": "மதுரை ஈஸ்ட்"
+  },
+  {
+   "name": "Madurai North",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5836,
+   "ta_auto": "மதுரை நார்த்"
+  },
+  {
+   "name": "Madurai South",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5841,
+   "ta_auto": "மதுரை சௌத்"
+  },
+  {
+   "name": "Madurai West",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5961,
+   "ta_auto": "மதுரை வெஸ்ட்"
+  },
+  {
+   "name": "Maduranthakam",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5710,
+   "ta_auto": "மதுராந்தகம்"
+  },
+  {
+   "name": "Maduravoyal",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5981,
+   "ta_auto": "மதுரவழல்"
+  },
+  {
+   "name": "Mambalam",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7165,
+   "ta": "மாம்பலம்"
+  },
+  {
+   "name": "Manachanallur",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5776,
+   "ta_auto": "மனச்சந்நல்"
+  },
+  {
+   "name": "Manamadurai",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5833,
+   "ta_auto": "மனமடூர்"
+  },
+  {
+   "name": "Manamelkudi",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5827,
+   "ta_auto": "மனமேல்குடி"
+  },
+  {
+   "name": "Manapparai",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5781,
+   "ta_auto": "மனப்பறை"
+  },
+  {
+   "name": "Manmangalam",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 5985,
+   "ta_auto": "மன்மங்கலம்"
+  },
+  {
+   "name": "Mannargudi",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5808,
+   "ta_auto": "மன்னர்குடி"
+  },
+  {
+   "name": "Manur",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 6647,
+   "ta": "மானூா்"
+  },
+  {
+   "name": "Marakanam",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 6650,
+   "ta": "மரக்காணம்"
+  },
+  {
+   "name": "Marungapuri",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5954,
+   "ta_auto": "மாற்றுகுரு"
+  },
+  {
+   "name": "Mathavaram",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5701,
+   "ta_auto": "மத்தவரம்"
+  },
+  {
+   "name": "Mayiladuthurai",
+   "district": "Mayiladuthurai",
+   "district_lgd": 735,
+   "lgd": 5796,
+   "ta_auto": "மயிலாடுதுறை"
+  },
+  {
+   "name": "Melmalaiyanur",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 6652,
+   "ta": "மேல்மலையனூர்"
+  },
+  {
+   "name": "Melur",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5835,
+   "ta_auto": "மேலூர்"
+  },
+  {
+   "name": "Mettupalayam",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5895,
+   "ta_auto": "மேட்டுப்பாலயம்"
+  },
+  {
+   "name": "Mettur",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5736,
+   "ta_auto": "மேட்டுறை"
+  },
+  {
+   "name": "Modakkurichi",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 6636,
+   "ta": "மொடக்குறிச்சி"
+  },
+  {
+   "name": "Mohanur",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 6635,
+   "ta": "மோகனூா்"
+  },
+  {
+   "name": "Mudukulathur",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5857,
+   "ta_auto": "முடுக்குலதுறை"
+  },
+  {
+   "name": "Musiri",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5774,
+   "ta_auto": "முசிறி"
+  },
+  {
+   "name": "Muthupettai",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 7408,
+   "ta": "முத்துப்பேட்டை"
+  },
+  {
+   "name": "Mylapore",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7170,
+   "ta": "மயிலாப்பூர்"
+  },
+  {
+   "name": "Nagapattinam",
+   "district": "Nagapattinam",
+   "district_lgd": 579,
+   "lgd": 5799,
+   "ta_auto": "நாகப்பட்டினம்"
+  },
+  {
+   "name": "Nallampalli",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 6623,
+   "ta": "நல்லம்பள்ளி"
+  },
+  {
+   "name": "Namakkal",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 5747,
+   "ta_auto": "நமக்கல்"
+  },
+  {
+   "name": "Nambiyur",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 6638,
+   "ta": "நம்பியூர்"
+  },
+  {
+   "name": "Nanguneri",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 5879,
+   "ta_auto": "நங்குனர்"
+  },
+  {
+   "name": "Nannilam",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5805,
+   "ta_auto": "நண்ணில்ம்"
+  },
+  {
+   "name": "Natham",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5763,
+   "ta_auto": "நத்தம்"
+  },
+  {
+   "name": "Natrampalli",
+   "district": "Tirupathur",
+   "district_lgd": 732,
+   "lgd": 5963,
+   "ta_auto": "இயற்கைப்பள்ளி"
+  },
+  {
+   "name": "Needamangalam",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5807,
+   "ta_auto": "நீதிமங்கலம்"
+  },
+  {
+   "name": "Nemili",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 6664,
+   "ta": "நெமிலி"
+  },
+  {
+   "name": "Nilakkottai",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5767,
+   "ta_auto": "நிலக்கோடೈ"
+  },
+  {
+   "name": "Oddanchatram",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5761,
+   "ta_auto": "ஓத்தட்டன்மை"
+  },
+  {
+   "name": "Omalur",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5737,
+   "ta_auto": "ஓமலூர்"
+  },
+  {
+   "name": "Orathanadu",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5815,
+   "ta_auto": "ஆரத்தனாடு"
+  },
+  {
+   "name": "Ottapidaram",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5865,
+   "ta_auto": "ஓடபிடிaram"
+  },
+  {
+   "name": "Palakkodu",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 5885,
+   "ta_auto": "பாலக்காடு"
+  },
+  {
+   "name": "Palani",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5760,
+   "ta_auto": "ப logical"
+  },
+  {
+   "name": "Palayamkottai",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 5877,
+   "ta_auto": "பளயங்கோட்டை"
+  },
+  {
+   "name": "Palladam",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5905,
+   "ta_auto": "பல்லடம்"
+  },
+  {
+   "name": "Pallavaram",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 6629,
+   "ta": "பல்லாவரம்"
+  },
+  {
+   "name": "Pallipattu",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5697,
+   "ta_auto": "பள்ளிப்பட்டூ"
+  },
+  {
+   "name": "Panruti",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5788,
+   "ta_auto": "உற்பத்தி"
+  },
+  {
+   "name": "Panthalur",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5754,
+   "ta_auto": "பந்தலூறு"
+  },
+  {
+   "name": "Papanasam",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5812,
+   "ta_auto": "பனாசாம்"
+  },
+  {
+   "name": "Pappireddipatti",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 5887,
+   "ta_auto": "பப்பாளிப்பட்டி"
+  },
+  {
+   "name": "Paramakudi",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5856,
+   "ta_auto": "பரமக்குடி"
+  },
+  {
+   "name": "Paramathi-Velur",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 5748,
+   "ta_auto": "பரமத்திவேலூர்"
+  },
+  {
+   "name": "Pattukkottai",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5816,
+   "ta_auto": "பட்டுக் கோட்டை"
+  },
+  {
+   "name": "Pennagaram",
+   "district": "Dharmapuri",
+   "district_lgd": 571,
+   "lgd": 5889,
+   "ta_auto": "நகரம்"
+  },
+  {
+   "name": "Peraiyur",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5839,
+   "ta_auto": "பேரையூர்"
+  },
+  {
+   "name": "Perambalur",
+   "district": "Perambalur",
+   "district_lgd": 581,
+   "lgd": 5973,
+   "ta_auto": "பெரம்பலூர்"
+  },
+  {
+   "name": "Perambur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7166,
+   "ta": "பெரம்புர்"
+  },
+  {
+   "name": "Peravurani",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5817,
+   "ta_auto": "பெராவூரணி"
+  },
+  {
+   "name": "Periyakulam",
+   "district": "Theni",
+   "district_lgd": 588,
+   "lgd": 5843,
+   "ta_auto": "பெரியகுளம்"
+  },
+  {
+   "name": "Pernambut",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 6663,
+   "ta": "பேர்ணாம்பட்டு"
+  },
+  {
+   "name": "Perundurai",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5752,
+   "ta_auto": "பழுதுரை"
+  },
+  {
+   "name": "Perur",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5957,
+   "ta_auto": "பெரு"
+  },
+  {
+   "name": "Pethanaickanpalayam",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 6618,
+   "ta": "பெத்தநாய்க்கன்பாளையம்"
+  },
+  {
+   "name": "Pochampalli",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 5893,
+   "ta": "போச்சம்பள்ளி"
+  },
+  {
+   "name": "Pollachi",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5899,
+   "ta_auto": "பொள்ளாச்சி"
+  },
+  {
+   "name": "Polur",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5724,
+   "ta_auto": "பொலுறு"
+  },
+  {
+   "name": "Ponnamaravathi",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5823,
+   "ta_auto": "பொன்னமரவிதி"
+  },
+  {
+   "name": "Ponneri",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5694,
+   "ta_auto": "பொன்னேரி"
+  },
+  {
+   "name": "Poonamallee",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5699,
+   "ta_auto": "பூனாமல்லி"
+  },
+  {
+   "name": "Pudukkottai",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5821,
+   "ta_auto": "புதுக்கோட்டை"
+  },
+  {
+   "name": "Pugalur",
+   "district": "Karur",
+   "district_lgd": 576,
+   "lgd": 6676,
+   "ta": "புகளூர்"
+  },
+  {
+   "name": "Purasawalkam",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7167,
+   "ta": "புரசைவாக்கம்"
+  },
+  {
+   "name": "Radhapuram",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 5880,
+   "ta_auto": "ராதாபுரம்"
+  },
+  {
+   "name": "Rajapalayam",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5847,
+   "ta_auto": "ராஜபாளையம்"
+  },
+  {
+   "name": "Rajasingamangalam",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 6653,
+   "ta": "இராஜசிங்கமங்கலம்"
+  },
+  {
+   "name": "Ramanathapuram",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5860,
+   "ta_auto": "ராமநாதபுரம்"
+  },
+  {
+   "name": "Rameswaram",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5861,
+   "ta_auto": "ராமநாதபுரம்"
+  },
+  {
+   "name": "Rasipuram",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 5746,
+   "ta_auto": "ராசிபுரம்"
+  },
+  {
+   "name": "R K Pet",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 6674,
+   "ta": "ஆர் கே பேட்டை"
+  },
+  {
+   "name": "Salem",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5740,
+   "ta_auto": "சேலம்"
+  },
+  {
+   "name": "Salem South",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5970,
+   "ta_auto": "சேலம் சவுத்"
+  },
+  {
+   "name": "Salem West",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5971,
+   "ta_auto": "சேலம் வெஸ்ட்"
+  },
+  {
+   "name": "Sankarankoil",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5871,
+   "ta_auto": "சங்கரன்கோயில்"
+  },
+  {
+   "name": "Sankarapuram",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 5733,
+   "ta_auto": "சங்கரபுரம்"
+  },
+  {
+   "name": "Sankari",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5739,
+   "ta_auto": "சங்கரி"
+  },
+  {
+   "name": "Sathankulam",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5869,
+   "ta_auto": "சதன்குளம்"
+  },
+  {
+   "name": "Sathyamangalam",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 5749,
+   "ta_auto": "சத்யமங்கலம்"
+  },
+  {
+   "name": "Sattur",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5854,
+   "ta_auto": "சட்டூர்"
+  },
+  {
+   "name": "Sendamangalam",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 6632,
+   "ta": "சேந்தமங்கலம்"
+  },
+  {
+   "name": "Sendurai",
+   "district": "Ariyalur",
+   "district_lgd": 610,
+   "lgd": 5785,
+   "ta": "செந்துறை"
+  },
+  {
+   "name": "Shenkottai",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5874,
+   "ta_auto": "ஷென்கோட்டை"
+  },
+  {
+   "name": "Sholinganallur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5705,
+   "ta_auto": "ஷோலிங்கணல்யூர்"
+  },
+  {
+   "name": "Sholinghur",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 7060,
+   "ta": "சோளிங்கர்"
+  },
+  {
+   "name": "Shoolagiri",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 6641,
+   "ta": "சூளகிரி"
+  },
+  {
+   "name": "Singampunari",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5995,
+   "ta": "சிங்கம்புணரி"
+  },
+  {
+   "name": "Sirkali",
+   "district": "Mayiladuthurai",
+   "district_lgd": 735,
+   "lgd": 5795,
+   "ta_auto": "சிர்காலி"
+  },
+  {
+   "name": "Sivaganga",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5832,
+   "ta_auto": "சிவகாங்க"
+  },
+  {
+   "name": "Sivagiri",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5870,
+   "ta_auto": "சிவகிருதி"
+  },
+  {
+   "name": "Sivakasi",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5849,
+   "ta_auto": "சிவகாசி"
+  },
+  {
+   "name": "Srimushnam",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 6646,
+   "ta": "ஸ்ரீமுஷ்ணம்"
+  },
+  {
+   "name": "Sriperumbudur",
+   "district": "Kancheepuram",
+   "district_lgd": 574,
+   "lgd": 5702,
+   "ta_auto": "ஸ்ரீபெரும்பூதுர்"
+  },
+  {
+   "name": "Srirangam",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5778,
+   "ta_auto": "ஸ்ரீரங்கம்"
+  },
+  {
+   "name": "Srivaikuntam",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5867,
+   "ta_auto": "ஸ்ரீவைகுண்டம்"
+  },
+  {
+   "name": "Srivilliputhur",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5848,
+   "ta_auto": "ஸ்ரீவில்லிப்புத்தூர்"
+  },
+  {
+   "name": "Sulur",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5896,
+   "ta_auto": "சுளுர்"
+  },
+  {
+   "name": "Tambaram",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5703,
+   "ta_auto": "தம்பரம்"
+  },
+  {
+   "name": "Tenkasi",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5873,
+   "ta_auto": "தேன்காசி"
+  },
+  {
+   "name": "Thalaivasal",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 7120,
+   "ta": "தலைவாசல்"
+  },
+  {
+   "name": "Thalavadi",
+   "district": "Erode",
+   "district_lgd": 573,
+   "lgd": 6539,
+   "ta": "தாளவாடி"
+  },
+  {
+   "name": "Thandrampet",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5726,
+   "ta_auto": "தண்டம்கெட்டு"
+  },
+  {
+   "name": "Thanjavur",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5814,
+   "ta_auto": "தஞ்சாவூர்"
+  },
+  {
+   "name": "Tharangambadi",
+   "district": "Mayiladuthurai",
+   "district_lgd": 735,
+   "lgd": 5798,
+   "ta_auto": "தரங்கம்படி"
+  },
+  {
+   "name": "Theni",
+   "district": "Theni",
+   "district_lgd": 588,
+   "lgd": 5844,
+   "ta_auto": "தேனி"
+  },
+  {
+   "name": "Thirukkuvalai",
+   "district": "Nagapattinam",
+   "district_lgd": 579,
+   "lgd": 5801,
+   "ta_auto": "திருக்குவாலை"
+  },
+  {
+   "name": "Thirumangalam",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5840,
+   "ta_auto": "திருமங்கலம்"
+  },
+  {
+   "name": "Thirumayam",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 5822,
+   "ta_auto": "திருமயம்"
+  },
+  {
+   "name": "Thirupparankundram",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5962,
+   "ta_auto": "திருப்பரங்குன்றம்"
+  },
+  {
+   "name": "Thiruppathur",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5829,
+   "ta": "திருப்பத்தூர்"
+  },
+  {
+   "name": "Thiruppuvanam",
+   "district": "Sivaganga",
+   "district_lgd": 585,
+   "lgd": 5965,
+   "ta": "திருப்புவனம்"
+  },
+  {
+   "name": "Thiruthuraipoondi",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5809,
+   "ta_auto": "திருத்துறைப்பூண்டி"
+  },
+  {
+   "name": "Thiruvaiyaru",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5813,
+   "ta_auto": "திருவையாறு"
+  },
+  {
+   "name": "Thiruvallur",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5698,
+   "ta_auto": "திருவள்ளூர்"
+  },
+  {
+   "name": "Thiruvarur",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5806,
+   "ta_auto": "திருவூர்"
+  },
+  {
+   "name": "Thiruvattar",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 6672,
+   "ta": "திருவட்டார்"
+  },
+  {
+   "name": "Thiruvennainallur",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 7053,
+   "ta": "திருவெண்ணைநல்லூர்"
+  },
+  {
+   "name": "Thiruverumbur",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5780,
+   "ta_auto": "திருவெம்பூாறு"
+  },
+  {
+   "name": "Thiruvidaimarudur",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 5810,
+   "ta_auto": "திருவிதீமுகர்துரு"
+  },
+  {
+   "name": "Thiruvonam",
+   "district": "Thanjavur",
+   "district_lgd": 586,
+   "lgd": 7406,
+   "ta": "திருவோணம்"
+  },
+  {
+   "name": "Thoothukkudi",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5866,
+   "ta_auto": "தூதுக்குடி"
+  },
+  {
+   "name": "Thottiyam",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5773,
+   "ta_auto": "தோட்டிయం"
+  },
+  {
+   "name": "Thovala",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 5883,
+   "ta_auto": "தோவால்"
+  },
+  {
+   "name": "Thuraiyur",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5775,
+   "ta_auto": "துறையூர்"
+  },
+  {
+   "name": "Tindivanam",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 5729,
+   "ta_auto": "திண்டிவனம்"
+  },
+  {
+   "name": "Tiruchendur",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5868,
+   "ta_auto": "திருசெந்தூர்"
+  },
+  {
+   "name": "Tiruchengode",
+   "district": "Namakkal",
+   "district_lgd": 580,
+   "lgd": 5745,
+   "ta_auto": "திருசெங்கோட்"
+  },
+  {
+   "name": "Tiruchirappalli East",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 6620,
+   "ta": "திருச்சிராப்பள்ளி  கிழக்கு"
+  },
+  {
+   "name": "Tiruchirappalli West",
+   "district": "Tiruchirappalli",
+   "district_lgd": 591,
+   "lgd": 5779,
+   "ta": "திருச்சிராப்பள்ளி மேற்கு"
+  },
+  {
+   "name": "Tiruchuli",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5852,
+   "ta_auto": "திருச்சுலி"
+  },
+  {
+   "name": "Tirukalukundram",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5709,
+   "ta_auto": "திருকালக்குன்றம்"
+  },
+  {
+   "name": "Tirukkoyilur",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 5732,
+   "ta_auto": "திருச்சோலை"
+  },
+  {
+   "name": "Tirunelveli",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 5876,
+   "ta_auto": "திருநெல்வேலி"
+  },
+  {
+   "name": "Tirupathur",
+   "district": "Tirupathur",
+   "district_lgd": 732,
+   "lgd": 5720,
+   "ta_auto": "திருப்பூத்து"
+  },
+  {
+   "name": "Tiruporur",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 5958,
+   "ta_auto": "திருப்புறுப்பு"
+  },
+  {
+   "name": "Tiruppurnorth",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5967,
+   "ta_auto": "திருப்புநார்று"
+  },
+  {
+   "name": "Tiruppursouth",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5968,
+   "ta_auto": "திருப்புர்சௌத்"
+  },
+  {
+   "name": "Tiruttani",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5696,
+   "ta_auto": "திருட்டுனி"
+  },
+  {
+   "name": "Tiruvadanai",
+   "district": "Ramanathapuram",
+   "district_lgd": 583,
+   "lgd": 5855,
+   "ta_auto": "திருவடனை"
+  },
+  {
+   "name": "Tiruvannamalai",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5727,
+   "ta_auto": "திருவண்ணாமலை"
+  },
+  {
+   "name": "Tiruvengadam",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 6642,
+   "ta": "திருவேங்கடம்"
+  },
+  {
+   "name": "Tiruvottiyur",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 5982,
+   "ta_auto": "திருவொற்றியூர்"
+  },
+  {
+   "name": "Tisayanvilai",
+   "district": "Tirunelveli",
+   "district_lgd": 592,
+   "lgd": 6649,
+   "ta": "திசையன்விளை"
+  },
+  {
+   "name": "Tittakudi",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5794,
+   "ta_auto": "டிட்குடி"
+  },
+  {
+   "name": "Tondiarpet",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7168,
+   "ta": "தண்டையார்பேட்டை"
+  },
+  {
+   "name": "Udayarpalayam",
+   "district": "Ariyalur",
+   "district_lgd": 610,
+   "lgd": 5786,
+   "ta": "உடையார்பாளையம்"
+  },
+  {
+   "name": "Udhagamandalam",
+   "district": "The Nilgiris",
+   "district_lgd": 587,
+   "lgd": 5756,
+   "ta_auto": "உதகமண்டலம்"
+  },
+  {
+   "name": "Udumalaipettai",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 5906,
+   "ta_auto": "உடும்பலைப்பேட்டை"
+  },
+  {
+   "name": "Ulundurpettai",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 5735,
+   "ta_auto": "உளுந்துபெட்டி"
+  },
+  {
+   "name": "Usilampatti",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5838,
+   "ta_auto": "உசிலம்பட்டி"
+  },
+  {
+   "name": "Uthamapalayam",
+   "district": "Theni",
+   "district_lgd": 588,
+   "lgd": 5845,
+   "ta_auto": "உத்மபாலயம்"
+  },
+  {
+   "name": "Uthangarai",
+   "district": "Krishnagiri",
+   "district_lgd": 577,
+   "lgd": 5894,
+   "ta": "ஊத்தங்கரை"
+  },
+  {
+   "name": "Uthiramerur",
+   "district": "Kancheepuram",
+   "district_lgd": 574,
+   "lgd": 5708,
+   "ta_auto": "உத்திரமேறூர்"
+  },
+  {
+   "name": "Uthukkottai",
+   "district": "Thiruvallur",
+   "district_lgd": 589,
+   "lgd": 5695,
+   "ta_auto": "உத்துக்கோட்டை"
+  },
+  {
+   "name": "Uthukuli",
+   "district": "Tiruppur",
+   "district_lgd": 634,
+   "lgd": 6616,
+   "ta_auto": "உதுக்குளி"
+  },
+  {
+   "name": "Vadipatti",
+   "district": "Madurai",
+   "district_lgd": 578,
+   "lgd": 5837,
+   "ta_auto": "வடபட்டி"
+  },
+  {
+   "name": "Valangaiman",
+   "district": "Thiruvarur",
+   "district_lgd": 590,
+   "lgd": 5803,
+   "ta_auto": "வழங்கaimன்"
+  },
+  {
+   "name": "Valparai",
+   "district": "Coimbatore",
+   "district_lgd": 569,
+   "lgd": 5900,
+   "ta_auto": "வலபரை"
+  },
+  {
+   "name": "Vanapuram",
+   "district": "Kallakurichi",
+   "district_lgd": 729,
+   "lgd": 7405,
+   "ta": "வாணாபுரம்"
+  },
+  {
+   "name": "Vandalur",
+   "district": "Chengalpattu",
+   "district_lgd": 730,
+   "lgd": 7058,
+   "ta": "வண்டலூர்"
+  },
+  {
+   "name": "Vandavasi",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 5723,
+   "ta_auto": "வந்தவாசி"
+  },
+  {
+   "name": "Vaniyambadi",
+   "district": "Tirupathur",
+   "district_lgd": 732,
+   "lgd": 5718,
+   "ta_auto": "வணிகம்படி"
+  },
+  {
+   "name": "Vanur",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 5730,
+   "ta_auto": "வணூர்"
+  },
+  {
+   "name": "Vazhapadi",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5742,
+   "ta_auto": "வழப்படி"
+  },
+  {
+   "name": "Vedaranyam",
+   "district": "Nagapattinam",
+   "district_lgd": 579,
+   "lgd": 5802,
+   "ta_auto": "வேதராணம்"
+  },
+  {
+   "name": "Vedasandur",
+   "district": "Dindigul",
+   "district_lgd": 572,
+   "lgd": 5762,
+   "ta_auto": "வேதாசந்தூர்"
+  },
+  {
+   "name": "Veerakeralamputhur",
+   "district": "Tenkasi",
+   "district_lgd": 733,
+   "lgd": 5872,
+   "ta_auto": "வீரகேரளம்புத்துறை"
+  },
+  {
+   "name": "Velachery",
+   "district": "Chennai",
+   "district_lgd": 568,
+   "lgd": 7171,
+   "ta": "வேளச்சேரி"
+  },
+  {
+   "name": "Vellore",
+   "district": "Vellore",
+   "district_lgd": 595,
+   "lgd": 5717,
+   "ta_auto": "வெல்லூர்"
+  },
+  {
+   "name": "Vembakkam",
+   "district": "Tiruvannamalai",
+   "district_lgd": 593,
+   "lgd": 6624,
+   "ta": "வெம்பாக்கம்"
+  },
+  {
+   "name": "Vembakottai",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 6640,
+   "ta": "வெம்பக்கோட்டை"
+  },
+  {
+   "name": "Veppanthattai",
+   "district": "Perambalur",
+   "district_lgd": 581,
+   "lgd": 5974,
+   "ta_auto": "வெப்பநாற்றம்"
+  },
+  {
+   "name": "Veppur",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5953,
+   "ta_auto": "வெப்பூர்"
+  },
+  {
+   "name": "Vikravandi",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 5978,
+   "ta_auto": "விகிரவண்டி"
+  },
+  {
+   "name": "Vilathikulam",
+   "district": "Thoothukkudi",
+   "district_lgd": 594,
+   "lgd": 5864,
+   "ta_auto": "விளையாட்டுகுளம்"
+  },
+  {
+   "name": "Vilavancode",
+   "district": "Kanniyakumari",
+   "district_lgd": 575,
+   "lgd": 5881,
+   "ta_auto": "விலவனக்கோடு"
+  },
+  {
+   "name": "Viluppuram",
+   "district": "Viluppuram",
+   "district_lgd": 596,
+   "lgd": 5731,
+   "ta_auto": "வில்லம்புரம்"
+  },
+  {
+   "name": "Viralimalai",
+   "district": "Pudukkottai",
+   "district_lgd": 582,
+   "lgd": 6614,
+   "ta_auto": "விரலிமலை"
+  },
+  {
+   "name": "Virudhachalam",
+   "district": "Cuddalore",
+   "district_lgd": 570,
+   "lgd": 5793,
+   "ta_auto": "விருಚರ್ಡ್சம்"
+  },
+  {
+   "name": "Virudhunagar",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 5850,
+   "ta_auto": "விருதுநகர்"
+  },
+  {
+   "name": "Walajabad",
+   "district": "Kancheepuram",
+   "district_lgd": 574,
+   "lgd": 6626,
+   "ta": "வாலாஜாபாத்"
+  },
+  {
+   "name": "Wallajah",
+   "district": "Ranipet",
+   "district_lgd": 731,
+   "lgd": 5714,
+   "ta_auto": "வல்லஜஹ்"
+  },
+  {
+   "name": "Watrap",
+   "district": "Virudhunagar",
+   "district_lgd": 597,
+   "lgd": 6675,
+   "ta": "வத்திராயிருப்பு"
+  },
+  {
+   "name": "Yercaud",
+   "district": "Salem",
+   "district_lgd": 584,
+   "lgd": 5741,
+   "ta_auto": "யெர்சௌட்"
+  }
+ ],
+ "note": "ta = Tamil name from LGD; ta_auto = machine transliteration of the English name (Sarvam transliterate, 2026-12-12), used only for matching spoken place names. districts_ta_auto = machine transliteration of district names that have no Tamil name in the config.",
+ "districts_ta_auto": {
+  "Coimbatore": "கோயம்புத்தூர்",
+  "Cuddalore": "கடலூர்",
+  "Dharmapuri": "தர்மபுரி",
+  "Dindigul": "திண்டுக்கல்",
+  "Erode": "எரோட்",
+  "Kancheepuram": "காஞ்சிபுரம்",
+  "Kanniyakumari": "கன்னியாகுமரி",
+  "Karur": "கரூர்",
+  "Krishnagiri": "கிருஷ்ணகிரி",
+  "Madurai": "மதுரை",
+  "Mayiladuthurai": "மயிலாடுதுறை",
+  "Nagapattinam": "நாகப்பட்டினம்",
+  "Namakkal": "நமக்கல்",
+  "Perambalur": "பெரம்பலூர்",
+  "Pudukkottai": "புதுக்கோட்டை",
+  "Ramanathapuram": "ராமநாதபுரம்",
+  "Salem": "சேலம்",
+  "Sivaganga": "சிவகாங்க",
+  "Thanjavur": "தஞ்சாவூர்",
+  "Theni": "தேனி",
+  "The Nilgiris": "தி நீல்கிரீஸ்",
+  "Thiruvallur": "திருவள்ளூர்",
+  "Thiruvarur": "திருவூர்",
+  "Thoothukkudi": "தூதுக்குடி",
+  "Tiruchirappalli": "திருச்சிற்றம்பலம்",
+  "Tirunelveli": "திருநெல்வேலி",
+  "Tiruppur": "திருப்பூர்",
+  "Tiruvannamalai": "திருவண்ணாமலை",
+  "Vellore": "வெல்லூர்",
+  "Viluppuram": "வில்லம்புரம்",
+  "Virudhunagar": "விருதுநகர்"
+ }
+}

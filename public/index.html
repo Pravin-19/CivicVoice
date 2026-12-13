@@ -23,14 +23,18 @@
         </svg>
         <span class="brand-name">CivicVoice</span>
       </button>
+      <button id="wakeBtn" class="wake off" type="button" aria-live="polite">
+        <span class="wake-dot" aria-hidden="true"></span><svg class="wake-mic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg><span id="wakeText">Turn on voice</span>
+      </button>
       <label class="state-pick">
         <span class="sr-only">State</span>
         <select id="state" aria-label="State"></select>
       </label>
+      <nav class="view-switch" aria-label="Switch view"><a href="/" aria-current="page" title="Citizen app: report and track complaints"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg><span>User</span></a><a href="/staff.html" title="Agent page: engineers and Chief Engineer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2Z"/></svg><span>Agent</span></a></nav>
     </div>
   </header>
 
-  <p class="disclaimer" id="disclaimer"><span class="wrap">Independent prototype. Not connected to, or endorsed by, any government. Complaints stay inside CivicVoice.</span></p>
+  <p class="disclaimer" id="disclaimer">Independent prototype. Not connected to, or endorsed by, any government. Complaints stay inside CivicVoice.</p>
 
   <main>
     <!-- 1. Landing -->
@@ -62,7 +66,7 @@
           <button id="goTrack" class="btn ghost big" type="button" data-go="track">Track a complaint</button>
         </div>
         <ol class="how" aria-label="How it works">
-          <li><b>1</b> Tap the mic and say the problem</li>
+          <li><b>1</b> Say “CivicVoice”, or tap the mic, and say the problem</li>
           <li><b>2</b> Check what we heard, then submit</li>
           <li><b>3</b> Get a number and follow it</li>
         </ol>
@@ -71,51 +75,44 @@
 
     <!-- 2. Record -->
     <section id="scr-record" class="screen" aria-labelledby="recTitle" hidden>
-      <div class="wrap narrow">
+      <div class="wrap">
         <div class="screen-head">
           <h2 id="recTitle">Tell us the problem</h2>
         </div>
-        <p class="step-note">Step 1 of 2 &middot; Tap the mic and speak in Tamil, English or both. Tap again when you finish</p>
-
-        <div class="lang" role="group" aria-label="Language you will speak" id="langGroup"></div>
-
-        <div class="mic-stage">
-          <button id="mic" class="mic idle" type="button" aria-label="Tap to speak">
-            <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
-          </button>
-          <p class="mic-label" id="micLabel">Tap to speak</p>
-        </div>
-
-        <p id="reply" class="reply" aria-live="polite">Tap the microphone and speak.</p>
-
-        <div class="heard-box">
-          <span class="box-label">What we heard</span>
-          <p id="transcript" class="heard" aria-live="polite"></p>
-        </div>
-
-        <div id="notice" class="notice" role="status" hidden></div>
-
-        <div id="photoRow" class="photo-row" hidden>
-          <label class="btn ghost">Add a photo
-            <input id="photo" type="file" accept="image/*" capture="environment" hidden>
-          </label>
-          <button id="skipPhoto" class="btn quiet" type="button">Skip photo</button>
-        </div>
-
-        <details id="typed" class="typed">
-          <summary>Can't speak right now? Type instead</summary>
-          <form id="typedForm">
-            <label class="sr-only" for="typedInput">Type your message</label>
-            <input id="typedInput" type="text" autocomplete="off" placeholder="e.g. open manhole near the school">
-            <button class="btn primary" type="submit">Send</button>
-          </form>
-        </details>
-
-        <div class="bar">
-          <button class="btn quiet back" type="button" data-go="home">&larr; Back</button>
-          <div class="bar-right">
-            <button id="clearBtn" class="btn quiet" type="button">Clear</button>
-            <button id="toReview" class="btn primary" type="button" disabled>Next &rarr;</button>
+        <p class="step-note" id="stepNote">Step 1 of 2</p>
+        <div class="rec-grid">
+          <div class="panel rec-stage">
+            <div class="lang" role="group" aria-label="Language you will speak" id="langGroup"></div>
+            <div class="mic-stage">
+              <button id="mic" class="mic idle" type="button" aria-label="Tap to speak">
+                <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+              </button>
+              <p class="mic-label" id="micLabel">Tap to speak</p>
+            </div>
+            <p id="reply" class="reply" aria-live="polite">Tap the microphone and speak.</p>
+          </div>
+          <div class="rec-side">
+            <div class="heard-box">
+              <span class="box-label">What we heard</span>
+              <p id="transcript" class="heard" aria-live="polite"></p>
+            </div>
+            <div id="notice" class="notice" role="status" hidden></div>
+            <details id="typed" class="typed">
+              <summary>Can't speak right now? Type instead</summary>
+              <form id="typedForm">
+                <label class="sr-only" for="typedInput">Type your message</label>
+                <input id="typedInput" type="text" autocomplete="off" placeholder="e.g. open manhole near the school">
+                <button class="btn primary" type="submit">Send</button>
+              </form>
+              <p class="typed-note">Typed text is added to what you already said. Use Clear to start again.</p>
+            </details>
+            <div class="bar">
+              <button class="btn quiet back" type="button" data-back="home">&larr; Back</button>
+              <div class="bar-right">
+                <button id="clearBtn" class="btn quiet" type="button">Clear</button>
+                <button id="toReview" class="btn primary" type="button" disabled>Next &rarr;</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -123,37 +120,43 @@
 
     <!-- 3. Review and submit -->
     <section id="scr-review" class="screen" aria-labelledby="slipTitle" hidden>
-      <div class="wrap narrow">
+      <div class="wrap">
         <div class="screen-head">
           <h2 id="slipTitle">Check and submit</h2>
         </div>
         <p class="step-note">Step 2 of 2 &middot; Check the details. Change anything that is wrong, then submit</p>
-
-        <div class="slip">
-          <dl id="card">
-            <div class="field"><dt><label for="fIssue">Problem</label></dt><dd><select id="fIssue"></select><p id="errIssue" class="err" role="alert"></p></dd></div>
-            <div class="field"><dt><label for="fLandmark">Where</label></dt><dd><input id="fLandmark" type="text" autocomplete="off" placeholder="e.g. near Sholinganallur signal"><p id="errWhere" class="err" role="alert"></p></dd></div>
-            <div class="field"><dt><label for="fUrgency">Urgency</label></dt><dd><select id="fUrgency"></select></dd></div>
-            <div class="field wide"><dt><label for="fDesc">In your words</label></dt><dd><textarea id="fDesc" rows="3"></textarea></dd></div>
-            <div class="field"><dt>Goes to</dt><dd id="fBody" class="pending">Decided from the problem type</dd></div>
-            <div class="field wide"><dt>Photos (up to 5)</dt><dd><div id="fPhoto" class="thumbs"></div><label class="btn quiet add-photo">+ Add photos<input id="photos" type="file" accept="image/*" multiple hidden></label></dd></div>
-            <div class="field"><dt><label for="fName">Your name</label></dt><dd><input id="fName" type="text" autocomplete="name" placeholder="Your name"><p id="errName" class="err" role="alert"></p></dd></div>
-            <div class="field"><dt><label for="fPhone">Phone number</label></dt><dd><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"><p id="errPhone" class="err" role="alert"></p></dd></div>
-          </dl>
-          <div id="safety" class="hazard" role="alert" hidden></div>
+        <div class="review-grid">
+          <div class="slip">
+            <dl id="card">
+              <div class="field"><dt><label for="fIssue">Problem</label></dt><dd><select id="fIssue"></select><p id="errIssue" class="err" role="alert"></p></dd></div>
+              <div class="field"><dt><label for="fUrgency">Urgency</label></dt><dd><select id="fUrgency"></select></dd></div>
+              <div class="field wide"><dt><label for="fLandmark">Where (street, area, village or panchayat)</label></dt><dd><input id="fLandmark" type="text" autocomplete="off" placeholder="e.g. near Sholinganallur signal"><p id="errWhere" class="err" role="alert"></p></dd></div>
+              <div class="field"><dt><label for="fDistrict">District</label></dt><dd><input id="fDistrict" type="text" list="districtList" autocomplete="off" placeholder="Choose or type the district"><datalist id="districtList"></datalist><p id="errDistrict" class="err" role="alert"></p></dd></div>
+              <div class="field"><dt><label for="fState">State</label></dt><dd><select id="fState"></select></dd></div>
+              <div class="field wide"><dt><label for="fDesc">In your words</label></dt><dd><textarea id="fDesc" rows="3"></textarea></dd></div>
+              <div class="field wide"><dt>Photos (up to 5)</dt><dd><div id="fPhoto" class="thumbs"></div><label class="btn quiet add-photo">+ Add photos<input id="photos" type="file" accept="image/*" multiple hidden></label></dd></div>
+              <div class="field"><dt><label for="fName">Your name</label></dt><dd><input id="fName" type="text" autocomplete="name" placeholder="Your name"><p id="errName" class="err" role="alert"></p></dd></div>
+              <div class="field"><dt><label for="fPhone">Phone number</label></dt><dd><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"><p id="errPhone" class="err" role="alert"></p></dd></div>
+            </dl>
+          </div>
+          <aside class="review-side">
+            <div class="panel goes-to">
+              <span class="box-label">Goes to</span>
+              <p id="fBody" class="pending">Decided from the problem type</p>
+            </div>
+            <div id="safety" class="urgent" role="alert" hidden></div>
+            <div class="voice-row">
+              <button id="reviewMic" class="mic-small" type="button" aria-label="Answer by voice">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+              </button>
+              <p id="reviewReply" class="reply small" aria-live="polite">Say "yes" to submit, or say what to change.</p>
+            </div>
+          </aside>
         </div>
-
-        <div class="voice-row">
-          <button id="reviewMic" class="mic-small" type="button" aria-label="Answer by voice">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
-          </button>
-          <p id="reviewReply" class="reply small" aria-live="polite">Say "yes" to submit, or say what to change.</p>
-        </div>
-
         <div class="bar">
-          <button class="btn quiet back" type="button" data-go="record">&larr; Back</button>
+          <button class="btn quiet back" type="button" data-back="record">&larr; Back</button>
           <div class="bar-right">
-            <button id="cancelBtn" class="btn quiet" type="button">Cancel</button>
+            <button id="cancelBtn" class="btn quiet" type="button">Discard</button>
             <button id="submitBtn" class="btn primary" type="button">Submit complaint</button>
           </div>
         </div>
@@ -162,77 +165,111 @@
 
     <!-- 4. Track list -->
     <section id="scr-track" class="screen" aria-labelledby="trackListTitle" hidden>
-      <div class="wrap narrow">
-        <div class="screen-head">
+      <div class="wrap">
+        <div class="screen-head track-title">
           <h2 id="trackListTitle">Track your complaints</h2>
           <button class="mic-small head-mic" type="button" data-mic aria-label="Ask by voice"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
         </div>
-        <form id="findForm" class="find" role="search">
-          <label for="findInput">Complaint number</label>
-          <div class="find-row">
-            <input id="findInput" type="text" autocomplete="off" placeholder="CV-0001">
-            <button class="btn primary" type="submit">Find</button>
+        <div class="track-head">
+          <div class="track-intro">
+            <p class="step-note">Find one by its number, or pick it from the list below.</p>
+            <form id="findForm" class="find" role="search">
+              <label for="findInput">Complaint number</label>
+              <div class="find-row">
+                <input id="findInput" type="text" autocomplete="off" placeholder="CV-0001">
+                <button class="btn primary" type="submit">Find</button>
+              </div>
+              <p id="findMsg" class="find-msg" role="status"></p>
+              <p id="trackReply" class="voice-reply" aria-live="polite"></p>
+            </form>
           </div>
-          <p id="findMsg" class="find-msg" role="status"></p>
-        </form>
-        <ul id="trackList" class="track-list" aria-label="Your complaints"></ul>
+          <div class="stats" id="trackStats" aria-label="Summary"></div>
+        </div>
+        <div class="tabs-row">
+          <div class="tabs" role="tablist" aria-label="Filter complaints" id="trackTabs"></div>
+        </div>
+        <ul id="trackList" class="track-rail" aria-label="Your complaints"></ul>
         <div class="bar">
-          <button class="btn quiet back" type="button" data-go="home">&larr; Back</button>
+          <button class="btn quiet back" type="button" data-back="home">&larr; Back</button>
+          <div class="bar-right">
+            <button class="btn primary" type="button" data-go="record">New complaint</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 5. Status of one complaint -->
     <section id="scr-status" class="screen" aria-labelledby="trackTitle" hidden>
-      <div class="wrap narrow">
+      <div class="wrap">
         <div class="screen-head">
           <h2 id="trackTitle">Complaint status</h2>
           <button class="mic-small head-mic" type="button" data-mic aria-label="Ask by voice"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
         </div>
-        <div class="status-card">
-          <span id="latestRef" class="ref"></span>
-          <p id="latest" class="status-what">Loading…</p>
-          <ol id="steps" class="steps" aria-label="Progress"></ol>
-          <details class="log" open>
-            <summary>Full history</summary>
-            <ol id="history" class="history"></ol>
-          </details>
-          <div id="fixedRow" class="fixed-row" hidden>
-            <button id="fixedYes" class="btn ghost" type="button"></button>
-            <button id="fixedNo" class="btn primary" type="button"></button>
-          </div>
-          <form id="reopenForm" class="reopen" hidden>
-            <label for="reopenReason">Why is it not fixed?</label>
-            <textarea id="reopenReason" rows="3" placeholder="e.g. They filled the pothole but it broke again after rain"></textarea>
-            <p id="errReason" class="err" role="alert"></p>
-            <span class="box-label">Photo of how it looks now (up to 5)</span>
-            <div id="reopenThumbs" class="thumbs"></div>
-            <label class="btn quiet add-photo">+ Add photos<input id="reopenPhotos" type="file" accept="image/*" multiple hidden></label>
-            <div class="fixed-row">
-              <button id="reopenCancel" class="btn quiet" type="button">Cancel</button>
-              <button class="btn primary" type="submit">File it again</button>
+        <div class="status-grid">
+          <div class="status-left">
+          <div class="status-card">
+            <span id="latestRef" class="ref"></span>
+            <p id="latest" class="status-what">Loading…</p>
+            <div id="statusMeta" class="meta"></div>
+            <ol id="steps" class="steps" aria-label="Progress"></ol>
+            <div id="fixedRow" class="fixed-row" hidden>
+              <button id="fixedYes" class="btn ghost" type="button"></button>
+              <button id="fixedNo" class="btn primary" type="button"></button>
             </div>
-          </form>
-          <p id="fixedMsg" class="fixed-msg" role="status"></p>
-        </div>
-        <p class="hint">Ask by voice on the Record screen: "En complaint ennachu?" or "What is the status?"</p>
-        <div class="bar">
-          <button class="btn quiet back" type="button" data-go="track">&larr; Back</button>
-          <div class="bar-right">
-            <button id="advance" class="btn quiet" type="button" disabled>Move status forward (demo)</button>
-            <button id="newBtn" class="btn primary" type="button">New complaint</button>
+            <form id="reopenForm" class="reopen" hidden>
+              <p class="reopen-once" id="reopenOnce">You can reopen a complaint only once.</p>
+              <label for="reopenReason">Why is it not fixed?</label>
+              <textarea id="reopenReason" rows="3" placeholder="e.g. They filled the pothole but it broke again after rain"></textarea>
+              <p id="errReason" class="err" role="alert"></p>
+              <span class="box-label">Photo of how it looks now (up to 5)</span>
+              <div id="reopenThumbs" class="thumbs"></div>
+              <label class="btn quiet add-photo">+ Add photos<input id="reopenPhotos" type="file" accept="image/*" multiple hidden></label>
+              <div class="fixed-row">
+                <button id="reopenCancel" class="btn quiet" type="button">Cancel</button>
+                <button class="btn primary" type="submit">File it again</button>
+              </div>
+            </form>
+            <p id="fixedMsg" class="fixed-msg" role="status"></p>
+            <button id="fixedNew" class="btn primary" type="button" data-go="record" hidden>File a new complaint</button>
+            <p id="statusReply" class="voice-reply" aria-live="polite"></p>
+            <p class="hint">Ask by voice: "En complaint ennachu?" or "What is the status?"</p>
+          </div>
+          <button class="btn quiet back side-back" type="button" data-back="track">&larr; Back</button>
+          </div>
+          <div class="status-right">
+            <div class="panel timeline-card">
+              <h3>Full history</h3>
+              <ol id="history" class="timeline"></ol>
+            </div>
+            <div class="status-actions">
+              <button class="btn quiet back bottom-back" type="button" data-back="track">&larr; Back</button>
+              <button id="newBtn" class="btn primary" type="button">New complaint</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Welcome line, spoken on every page load (Sarvam voice when its key is set, else the browser's voice) -->
+  <div id="welcomeBar" class="welcome-bar" role="status" hidden>
+    <button id="welcomePlay" class="welcome-play" type="button" aria-label="Play the welcome message">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    </button>
+    <span id="welcomeText"></span>
+    <button id="welcomeClose" class="welcome-close" type="button" aria-label="Close">&times;</button>
+  </div>
+
   <footer class="wrap foot">
     <span id="sttBadge" class="badge">Speech: loading</span>
     <span id="engine" class="badge">Understanding: loading</span>
+    <span class="foot-note" data-auth-who hidden></span>
     <span class="foot-note">Built for the India Runs on Voice hackathon</span>
   </footer>
 
+  <script src="auth.js"></script>
+  <script src="preroll.js"></script>
   <script src="app.js"></script>
+  <script src="lightbox.js"></script>
 </body>
 </html>

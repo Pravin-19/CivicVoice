@@ -1,0 +1,151 @@
+{
+  "source": "Local Government Directory (LGD), Ministry of Panchayati Raj: state list on https://lgdirectory.gov.in/districtWiseDetailReport.do",
+  "fetched": "2026-12-12",
+  "count": 36,
+  "states": [
+    {
+      "name": "Andaman And Nicobar Islands",
+      "lgd": 35
+    },
+    {
+      "name": "Andhra Pradesh",
+      "lgd": 28
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "lgd": 12
+    },
+    {
+      "name": "Assam",
+      "lgd": 18
+    },
+    {
+      "name": "Bihar",
+      "lgd": 10
+    },
+    {
+      "name": "Chandigarh",
+      "lgd": 4
+    },
+    {
+      "name": "Chhattisgarh",
+      "lgd": 22
+    },
+    {
+      "name": "Delhi",
+      "lgd": 7
+    },
+    {
+      "name": "Goa",
+      "lgd": 30
+    },
+    {
+      "name": "Gujarat",
+      "lgd": 24
+    },
+    {
+      "name": "Haryana",
+      "lgd": 6
+    },
+    {
+      "name": "Himachal Pradesh",
+      "lgd": 2
+    },
+    {
+      "name": "Jammu And Kashmir",
+      "lgd": 1
+    },
+    {
+      "name": "Jharkhand",
+      "lgd": 20
+    },
+    {
+      "name": "Karnataka",
+      "lgd": 29
+    },
+    {
+      "name": "Kerala",
+      "lgd": 32
+    },
+    {
+      "name": "Ladakh",
+      "lgd": 37
+    },
+    {
+      "name": "Lakshadweep",
+      "lgd": 31
+    },
+    {
+      "name": "Madhya Pradesh",
+      "lgd": 23
+    },
+    {
+      "name": "Maharashtra",
+      "lgd": 27
+    },
+    {
+      "name": "Manipur",
+      "lgd": 14
+    },
+    {
+      "name": "Meghalaya",
+      "lgd": 17
+    },
+    {
+      "name": "Mizoram",
+      "lgd": 15
+    },
+    {
+      "name": "Nagaland",
+      "lgd": 13
+    },
+    {
+      "name": "Odisha",
+      "lgd": 21
+    },
+    {
+      "name": "Puducherry",
+      "lgd": 34
+    },
+    {
+      "name": "Punjab",
+      "lgd": 3
+    },
+    {
+      "name": "Rajasthan",
+      "lgd": 8
+    },
+    {
+      "name": "Sikkim",
+      "lgd": 11
+    },
+    {
+      "name": "Tamil Nadu",
+      "lgd": 33
+    },
+    {
+      "name": "Telangana",
+      "lgd": 36
+    },
+    {
+      "name": "The Dadra And Nagar Haveli And Daman And Diu",
+      "lgd": 38
+    },
+    {
+      "name": "Tripura",
+      "lgd": 16
+    },
+    {
+      "name": "Uttar Pradesh",
+      "lgd": 9
+    },
+    {
+      "name": "Uttarakhand",
+      "lgd": 5
+    },
+    {
+      "name": "West Bengal",
+      "lgd": 19
+    }
+  ]
+}

@@ -1,4 +1,16 @@
 .env
 node_modules/
-data/
+/data/
 Images/
+
+# Raw LGD downloads (large; re-download from lgdirectory.gov.in)
+data-src/lgd/
+
+# local only (finale prep)
+/data-src/
+.mcp.json
+.playwright-mcp/
+# deck drafts and PowerPoint lock files: only the final deck is kept
+docs/round3/deck/~$*
+docs/round3/deck/CivicVoice-Finale*.pptx
+!docs/round3/deck/CivicVoice-Finale-v12.pptx

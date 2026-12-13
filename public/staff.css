@@ -1,0 +1,165 @@
+/* Staff page: Engineer and Chief Engineer. Uses the tokens from style.css. */
+body.staff { background: var(--bg); min-height: 100vh; }
+.s-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px clamp(16px, 4vw, 40px); background: var(--ink); color: #fff; }
+.s-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.1rem; margin-right: auto; }
+.s-brand b { color: #ffb547; font-weight: 900; }
+.s-role { display: inline-flex; background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 4px; }
+.s-role button { border: 0; background: transparent; color: #dfe6ee; font: inherit; font-weight: 700; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: background .2s var(--ease), color .2s; }
+.s-role button[aria-selected="true"] { background: #fff; color: var(--ink); }
+.s-dept { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: #dfe6ee; }
+.s-dept select { font: inherit; color: var(--ink); border-radius: 10px; border: 0; padding: 8px 10px; max-width: 60vw; }
+.s-demo { margin: 0; padding: 8px clamp(16px, 4vw, 40px); background: var(--accent-soft); color: var(--ink-2); font-size: .85rem; border-bottom: 1px solid var(--line); }
+
+.s-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px clamp(16px, 4vw, 40px) 48px; max-width: 1280px; margin: 0 auto; }
+.s-board-head h1 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; color: var(--ink); }
+.s-sub { margin: 4px 0 16px; color: var(--muted); }
+
+.s-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.kpi { text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font: inherit; cursor: pointer; transition: border-color .2s, transform .18s var(--ease); }
+.kpi:hover { transform: translateY(-2px); }
+.kpi b { display: block; font-size: 1.7rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.kpi span { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.kpi.on { border-color: var(--accent); box-shadow: 0 6px 18px -12px rgba(226, 115, 27, .9); }
+
+.s-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.s-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.s-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: border-color .2s, transform .18s var(--ease), box-shadow .2s; animation: s-in .35s var(--ease) both; }
+.s-card:hover, .s-card:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px -16px rgba(14, 42, 71, .5); outline: none; }
+.s-card.on { border-color: var(--ink); }
+.s-card.flagged { border-left: 5px solid var(--warn); }
+.s-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.s-card-title { margin: 8px 0 2px; font-weight: 700; color: var(--ink); }
+.s-card-meta { margin: 0; font-size: .85rem; color: var(--muted); }
+.s-flags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.s-empty { color: var(--muted); padding: 24px; text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius); }
+
+.pill { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #e8edf3; color: var(--ink); }
+.pill.s-inprogress { background: #fff1e3; color: #9a4a0b; }
+.pill.s-done { background: #e3f3ea; color: var(--ok); }
+.pill.s-closed { background: var(--ok); color: #fff; }
+.pill.s-reopened { background: #fde8e6; color: var(--warn); }
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #fde8e6; color: var(--warn); }
+.tag.overdue { background: #fff1e3; color: #9a4a0b; }
+.tag.locked { background: var(--warn); color: #fff; }
+.tag.hot { background: var(--warn); color: #fff; }
+
+.s-detail { background: var(--surface); border: 1.5px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: clamp(18px, 3vw, 26px); animation: s-in .3s var(--ease) both; box-shadow: 0 18px 40px -30px rgba(14, 42, 71, .5); }
+.s-close { min-height: 36px; padding: 6px 14px; font-size: .9rem; margin-bottom: 12px; }
+.s-d-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.s-detail h2 { margin: 10px 0 12px; font-size: 1.5rem; font-weight: 900; color: var(--ink); }
+.s-detail h3 { margin: 20px 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.s-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.s-facts dt { color: var(--muted); font-size: .9rem; }
+.s-facts dd { margin: 0; font-weight: 600; color: var(--ink); }
+.s-words { margin: 0; padding: 12px 14px; background: var(--bg); border-radius: 10px; color: var(--ink); }
+.s-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.s-note { margin: 0; color: var(--ink-2); font-weight: 600; }
+.s-note.ok { color: var(--ok); }
+.s-done { display: grid; gap: 8px; }
+.s-done label[for] { font-weight: 700; color: var(--ink); }
+.s-note-row { display: flex; gap: 10px; align-items: flex-start; }
+.s-note-row textarea { flex: 1; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.s-note-row textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.mic-small.listening { animation: s-pulse 1s ease-in-out infinite; }
+.s-done .btn.primary { justify-self: start; }
+.s-done .add-photo { justify-self: start; }
+
+.s-timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+.s-ev { position: relative; }
+.s-ev::before { content: ""; position: absolute; left: -25px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--surface); }
+.s-ev.s-done::before, .s-ev.s-closed::before { background: var(--ok); }
+.s-ev.s-reopened::before { background: var(--warn); }
+.s-ev.s-inprogress::before { background: var(--accent); }
+.s-ev b { color: var(--ink); }
+.s-ev .s-when { display: block; font-size: .8rem; color: var(--muted); }
+.s-ev p { margin: 4px 0 0; color: var(--ink-2); }
+.thumb img { cursor: zoom-in; }
+
+@keyframes s-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes s-pulse { 50% { transform: scale(1.12); } }
+@media (max-width: 900px) { .s-dept { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .s-card, .s-detail { animation: none; } .kpi, .s-card { transition: none; } }
+.s-who { padding-top: 0; }
+.s-denied { max-width: 640px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.s-denied h1 { margin: 0 0 10px; font-size: 1.5rem; }
+.s-role button:disabled { opacity: .45; cursor: not-allowed; }
+.s-dept select:disabled { opacity: .85; }
+.s-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8rem; color: #5b6676; word-break: break-all; }
+
+/* Ticket page: replaces the list while a ticket is open (like the citizen's Complaint status page) */
+body.s-has-detail .s-board { display: none; }
+.s-ticket { display: grid; gap: 14px; }
+.s-ticket-title { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; color: var(--ink); }
+.s-ticket-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.s-ticket-left, .s-ticket-right { display: grid; gap: 14px; align-content: start; }
+.s-back { justify-self: start; min-height: 44px; }
+.s-back-end { display: none; }
+.s-ticket .timeline-card { padding: 22px; }
+@media (min-width: 768px) {
+  .s-ticket-left.s-pin { position: sticky; top: calc(var(--s-head, 68px) + 16px); } /* pinned under the sticky header while the history scrolls, only when it fits on screen */
+  .s-ticket-right { min-height: calc(100vh - var(--s-head, 68px) - 48px); }
+
+}
+@media (max-width: 767px) {
+  .s-ticket-grid { grid-template-columns: 1fr; gap: 18px; }
+  .s-back-end { display: inline-flex; }
+  .s-ticket .timeline-card { padding: 16px; }
+  .s-facts { grid-template-columns: 1fr; gap: 2px; }
+  .s-facts dd { margin-bottom: 8px; }
+}
+/* Unsaved-work popup */
+.s-dialog { border: 0; border-radius: 20px; padding: clamp(20px, 4vw, 28px); width: min(460px, calc(100vw - 32px)); box-shadow: 0 30px 70px -20px rgba(8, 20, 36, .6); color: var(--ink); }
+.s-dialog::backdrop { background: rgba(8, 20, 36, .55); }
+.s-dialog h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 900; }
+.s-dialog p { margin: 0 0 18px; color: var(--ink-2); line-height: 1.5; }
+.s-dialog-btns { display: grid; gap: 10px; }
+.s-dialog-btns .btn { width: 100%; justify-content: center; }
+.s-draft-note { background: #eef6f0; color: var(--ok); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+/* Voice on the Agent page: wake pill in the dark header, mic on each page heading, spoken reply line */
+.staff .s-top .wake { margin-left: 0; border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .1); color: #fff; }
+.staff .s-top .wake.waiting { border-color: #7fd1a3; background: rgba(46, 160, 98, .22); }
+.staff .s-top .wake.heard { border-color: #ffb547; background: rgba(255, 181, 71, .25); }
+.staff .s-top .wake.blocked { border-color: #f1b5af; background: rgba(214, 69, 56, .25); color: #ffd9d4; }
+.s-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.s-head-row .head-mic { flex: none; }
+.head-mic.listening { animation: s-pulse 1s ease-in-out infinite; }
+.s-voice-reply { margin: 0; padding: 10px clamp(16px, 4vw, 40px); background: #0e2a47; color: #fff; font-weight: 600; position: sticky; top: var(--s-head, 68px); z-index: 4; }
+/* Header on one row: logo left, everything else grouped on the right; the department picker is compact */
+.s-top { flex-wrap: nowrap; justify-content: flex-end; gap: 12px; }
+.s-brand { flex: none; margin-right: auto; }
+.s-role { flex: none; }
+.s-role button { padding: 7px 14px; font-size: .92rem; }
+.s-dept { flex: 0 1 auto; min-width: 0; }
+.s-dept select { width: clamp(150px, 15vw, 220px); max-width: none; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
+.s-dept select option { white-space: normal; }
+.s-top .view-switch, .s-top .wake { flex: none; }
+.staff .s-top .wake .wake-mic { display: none; }
+@media (max-width: 1320px) {
+  .s-dept-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 1180px) { /* the wake pill becomes a round mic with its status dot */
+  .staff .s-top .wake { position: relative; width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .staff .s-top .wake .wake-mic { display: block; }
+  .staff .s-top .wake #wakeText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .staff .s-top .wake .wake-dot { position: absolute; top: 3px; right: 3px; border: 2px solid #0e2a47; box-sizing: content-box; }
+}
+@media (max-width: 900px) { /* small screens: two tidy rows, still aligned to the right */
+  .s-top { flex-wrap: wrap; row-gap: 10px; }
+  .s-dept { width: auto; }
+  .s-dept select { width: clamp(140px, 40vw, 220px); }
+}
+@media (max-width: 560px) {
+  .s-brand { width: 100%; margin-right: 0; }
+  .s-top .view-switch a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .s-top .view-switch a { padding: 0 10px; }
+}
+
+/* Wide screens: use the whole width. Counters in one row, filters in one row, tickets as a grid of cards below. */
+.s-main { width: 100%; max-width: 1480px; }
+@media (min-width: 1100px) {
+  .s-kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .s-list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-content: start; gap: 14px; }
+}

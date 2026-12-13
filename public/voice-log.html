@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicVoice · Voice log</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 24px; color: #0e2a47; background: #f7f4ee; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  p { color: #3c5068; margin: 0 0 14px; max-width: 70ch; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  button, label { font: inherit; }
+  button { padding: 6px 14px; border-radius: 999px; border: 1px solid #0e2a47; background: #fff; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3ddd2; vertical-align: top; }
+  th { background: #0e2a47; color: #fff; font-weight: 600; }
+  tr.miss td { background: #fff1e3; }
+  .when { white-space: nowrap; color: #6b7a8c; font-size: .85rem; }
+</style>
+</head>
+<body>
+  <h1>Voice log</h1>
+  <p>What the app heard and what it decided, newest first. Kept only on this computer. Rows in orange were not understood: add those sentences to <code>voice_examples</code> (with the right action) or to the word lists in <code>config/tamil_nadu.json</code>, then restart the server.</p>
+  <div class="bar">
+    <button type="button" id="reload">Refresh</button>
+    <label><input type="checkbox" id="misses"> Only not understood</label>
+  </div>
+  <table><thead><tr><th>When</th><th>Where</th><th>Heard</th><th>Decided</th><th>By</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+  const rows = document.getElementById('rows');
+  async function load() {
+    const list = await (await fetch('/api/voice-log?limit=300' + (document.getElementById('misses').checked ? '&misses=1' : ''))).json();
+    rows.innerHTML = '';
+    for (const e of list) {
+      const tr = document.createElement('tr');
+      const decided = e.error ? 'error: ' + e.error : e.kind ? 'answer: ' + e.kind : (e.action || '') + (e.detail ? ' ' + JSON.stringify(e.detail) : '') + (e.lang ? 'speech-to-text (' + e.lang + ', ' + e.ms + ' ms)' : '');
+      if (e.action === 'none' || e.kind === 'unclear' || e.error) tr.className = 'miss';
+      for (const v of [new Date(e.at).toLocaleTimeString(), [e.route, e.screen, e.mode].filter(Boolean).join(' · '), e.heard || '', decided, e.engine || '']) {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      }
+      tr.firstChild.className = 'when';
+      rows.appendChild(tr);
+    }
+    if (!list.length) rows.innerHTML = '<tr><td colspan="5">Nothing yet. Use the voice on the app, then refresh.</td></tr>';
+  }
+  document.getElementById('reload').onclick = load;
+  document.getElementById('misses').onchange = load;
+  load();
+</script>
+</body>
+</html>

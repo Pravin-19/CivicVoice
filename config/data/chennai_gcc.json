@@ -1,0 +1,34 @@
+{
+  "title": "Greater Chennai Corporation: departments, zones and wards",
+  "checked_on": "2026-12-11",
+  "note": "Departments from the GCC website. Ward-to-zone ranges checked against GCC's own ward boundary file (200 wards, 15 zones). Not yet used by the app.",
+  "complaint_number": { "value": "1913", "source": "https://chennaicorporation.gov.in/gcc/department/" },
+  "departments": {
+    "source": "https://chennaicorporation.gov.in/gcc/department/",
+    "list": [
+      "Health", "Revenue", "Education", "Town Planning", "Electrical", "Roads", "Bridges", "Parks",
+      "Buildings", "Solid Waste Management", "Storm Water Drain", "Mechanical Engineering",
+      "Special Projects", "Finance", "Land & Estates", "Legal Cell", "Small Saving", "Gender & Policy Lab"
+    ]
+  },
+  "zones": {
+    "source": "https://chennaicorporation.gov.in/gcc/delimited_ward (zone names); https://chennaicorporation.gov.in/gcc/citizen-details/location-service-lb/assets/GCC_DIVISION.geojson (wards per zone)",
+    "list": [
+      { "zone": 1,  "name": "Thiruvottiyur",     "wards": [1, 14] },
+      { "zone": 2,  "name": "Manali",            "wards": [15, 22] },
+      { "zone": 3,  "name": "Madhavaram",        "wards": [23, 33] },
+      { "zone": 4,  "name": "Tondiarpet",        "wards": [34, 48] },
+      { "zone": 5,  "name": "Royapuram",         "wards": [49, 63] },
+      { "zone": 6,  "name": "Thiru-Vi-Ka Nagar", "wards": [64, 78] },
+      { "zone": 7,  "name": "Ambattur",          "wards": [79, 93] },
+      { "zone": 8,  "name": "Anna Nagar",        "wards": [94, 108] },
+      { "zone": 9,  "name": "Teynampet",         "wards": [109, 126] },
+      { "zone": 10, "name": "Kodambakkam",       "wards": [127, 142] },
+      { "zone": 11, "name": "Valasaravakkam",    "wards": [143, 155] },
+      { "zone": 12, "name": "Alandur",           "wards": [156, 167] },
+      { "zone": 13, "name": "Adyar",             "wards": [168, 180] },
+      { "zone": 14, "name": "Perungudi",         "wards": [181, 191] },
+      { "zone": 15, "name": "Sholinganallur",    "wards": [192, 200] }
+    ]
+  }
+}

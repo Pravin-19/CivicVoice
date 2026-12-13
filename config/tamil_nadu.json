@@ -5,11 +5,13 @@
   "languages": [
     {
       "code": "ta-IN",
-      "label": "தமிழ்"
+      "label": "தமிழ்",
+      "name": "Tamil"
     },
     {
       "code": "en-IN",
-      "label": "English"
+      "label": "English",
+      "name": "English"
     }
   ],
   "default_language": "ta-IN",
@@ -91,8 +93,8 @@
       "en": "The browser's speech service could not be reached. Check the internet, try Chrome or Edge, or type instead."
     },
     "safety_advisory": {
-      "ta": "இது ஆபத்தான பிரச்சனை. உடனே உதவி எண்ணை அழையுங்கள்.",
-      "en": "This looks dangerous. Please also call the helpline now."
+      "ta": "இது மிக அவசரமான பிரச்சனை. உடனே உதவி எண்ணை அழையுங்கள்.",
+      "en": "This looks highly urgent. Please also call the helpline now."
     },
     "no_voice": {
       "ta": "இந்த சாதனத்தில் தமிழ் குரல் இல்லை. பதில்கள் திரையில் காட்டப்படும்.",
@@ -117,6 +119,322 @@
     "btn_not_resolved": {
       "ta": "இன்னும் சரி செய்யப்படவில்லை",
       "en": "Still not resolved"
+    },
+    "escalated": {
+      "ta": "இந்த புகார் தலைமைப் பொறியாளருக்கு அனுப்பப்பட்டது.",
+      "en": "This complaint has been escalated to the Chief Engineer."
+    },
+    "ready_next": {
+      "ta": "சரி, பதிவு செய்தோம். மேலும் சொல்லலாம், அல்லது \"அடுத்து\" அழுத்துங்கள்.",
+      "en": "Got it. Say more to add details, or tap Next."
+    },
+    "track_help": {
+      "ta": "புகார் எண்ணைச் சொல்லுங்க (உதா: CV 4), இல்லன்னா \"எல்லாம்\", \"open ஆனவை\", \"closed ஆனவை\", \"வரைவுகள்\" என்று சொல்லுங்க.",
+      "en": "Say a complaint number, like \"CV 4\", or say \"All\", \"Open\", \"Closed\" or \"Drafts\"."
+    },
+    "track_found": {
+      "ta": "கீழே உள்ளது. நிலையைப் பார்க்க அட்டையைத் தொடுங்கள்.",
+      "en": "Found it below. Tap the card to see its status."
+    },
+    "track_not_found": {
+      "ta": "அந்த எண்ணில் புகார் இல்லை.",
+      "en": "No complaint with that number."
+    },
+    "track_tab": {
+      "ta": "காட்டுகிறேன்:",
+      "en": "Showing:"
+    },
+    "status_help": {
+      "ta": "\"நிலை என்ன\" என்று கேளுங்கள். பணி முடிந்த பிறகு, சரியானால் \"ஆமா\", இல்லையென்றால் \"இல்ல\" என்று சொல்லுங்கள்.",
+      "en": "Say \"what is the status\". When the work is done, say \"yes\" if it is fixed or \"no\" if it is not."
+    },
+    "status_not_done": {
+      "ta": "பணி இன்னும் முடியவில்லை. முடிந்ததும் உறுதி செய்யலாம்.",
+      "en": "The work is not done yet. You can confirm it once it is done."
+    },
+    "reopen_prefilled": {
+      "ta": "காரணத்தை எழுதினோம். முடிந்தால் புகைப்படம் சேர்த்து, \"மீண்டும் பதிவு\" அழுத்துங்கள்.",
+      "en": "We wrote your reason. Add a photo if you can, then tap \"File it again\"."
+    },
+    "reopen_used": {
+      "ta": "நீங்கள் ஒரு முறை மீண்டும் திறந்துவிட்டீர்கள். இதை தலைமைப் பொறியாளர் கவனிக்கிறார். பிரச்சினை இன்னும் இருந்தால், புதிய புகார் அளிக்கவும்.",
+      "en": "You have already reopened this complaint once. The Chief Engineer is following it. If the problem is still there, please file a new complaint."
+    },
+    "reopen_once": {
+      "ta": "ஒரு புகாரை ஒரு முறை மட்டுமே மீண்டும் திறக்க முடியும்.",
+      "en": "A complaint can be reopened only once."
+    },
+    "welcome": {
+      "ta": "சிவிக் வாய்ஸுக்கு வரவேற்கிறோம். புகார் சொல்ல, முதலில் \"சிவிக் வாய்ஸ்\" என்று சொல்லுங்கள். பீப் சத்தம் கேட்டதும், உங்கள் மாவட்டத்தின் பெயர், பிறகு பிரச்சனையைச் சொல்லுங்கள். உதாரணம்: சென்னை, எங்க தெருவுல லைட் எரியல.",
+      "en": "Welcome to CivicVoice. To report a problem, say \"CivicVoice\". After the beep, say your district name first, then the problem. For example: Chennai, the street light on my road is not working."
+    },
+    "nav_help": {
+      "ta": "நீங்கள் சொல்லலாம்: புதிய புகார், என் புகார்கள், அடுத்து, சமர்ப்பி, பின்னால், முகப்பு.",
+      "en": "You can say: new complaint, my complaints, next, submit, go back, or home."
+    },
+    "nav_submitting": {
+      "ta": "உங்கள் புகாரைச் சமர்ப்பிக்கிறேன்.",
+      "en": "Submitting your complaint."
+    },
+    "nav_incomplete": {
+      "ta": "சமர்ப்பிக்கும் முன், குறிக்கப்பட்ட விவரங்களை நிரப்புங்கள்.",
+      "en": "Before submitting, please fill in the marked details."
+    },
+    "tap_to_hear": {
+      "ta": "கேட்க இங்கே தொடவும்",
+      "en": "Tap to hear"
+    },
+    "contact_noted": {
+      "ta": "குறித்துக்கொண்டேன். தயாரானதும் \"சமர்ப்பி\" என்று சொல்லுங்கள்.",
+      "en": "Noted. Say \"submit\" when you are ready."
+    },
+    "ask_district": {
+      "ta": "இது எந்த மாவட்டம்? மாவட்டத்தின் பெயரைச் சொல்லுங்க.",
+      "en": "Which district is this in? Please say the district name."
+    },
+    "ask_district_again": {
+      "ta": "மாவட்டம் புரியல. ஊர் பெயர், தாலுகா அல்லது பக்கத்துல இருக்கிற பெரிய இடம் சொல்லுங்க.",
+      "en": "I did not get the district. Please say the town, taluk or a big place nearby."
+    },
+    "district_guess": {
+      "ta": "நீங்க சொன்ன இடத்தை வெச்சு, இது {d} மாவட்டம்னு நினைக்கிறேன். தப்பா இருந்தா சொல்லுங்க.",
+      "en": "From the place you said, I think this is in {d} district. Tell me if that is wrong."
+    },
+    "district_unknown": {
+      "ta": "மாவட்டம் கண்டுபிடிக்க முடியல. அடுத்த பக்கத்துல மாவட்டத்தைத் தேர்ந்தெடுங்க.",
+      "en": "I could not find the district. Please choose it on the next page."
+    },
+    "summary_prefix": {
+      "ta": "நீங்க சொன்னது:",
+      "en": "You said:"
+    },
+    "ask_summary_ok": {
+      "ta": "இதுதான் நீங்க சொன்னதா? சரின்னா, அடுத்த பக்கத்துக்குப் போகலாமா?",
+      "en": "Is this what you said? If yes, shall we go to the next step?"
+    },
+    "ask_what_change": {
+      "ta": "சரி, என்ன தப்பு? சரியானதைச் சொல்லுங்க.",
+      "en": "Okay, what is wrong? Please say the right details."
+    },
+    "review_intro": {
+      "ta": "இதைத்தான் பதிவு செய்யப்போறேன்.",
+      "en": "Here is what I will file."
+    },
+    "review_ask": {
+      "ta": "எல்லாம் சரியா? சரின்னா \"சமர்ப்பி\"னு சொல்லுங்க. ஏதாவது மாத்தணும்னா சொல்லுங்க.",
+      "en": "Is everything correct? Say \"submit\" to file it, or tell me what to change."
+    },
+    "ask_contact": {
+      "ta": "சமர்ப்பிக்க, உங்க பெயரும் மொபைல் நம்பரும் சொல்லுங்க.",
+      "en": "To submit, please say your name and mobile number."
+    },
+    "changed": {
+      "ta": "மாத்திட்டேன்.",
+      "en": "Changed."
+    },
+    "anything_else": {
+      "ta": "வேற ஏதாவது மாத்தணுமா? இல்லன்னா \"சமர்ப்பி\"னு சொல்லுங்க.",
+      "en": "Anything else to change? If not, say \"submit\"."
+    },
+    "review_help": {
+      "ta": "புரியல. \"சமர்ப்பி\"னு சொல்லுங்க, இல்லன்னா என்ன மாத்தணும்னு சொல்லுங்க.",
+      "en": "Sorry, I did not get that. Say \"submit\", or tell me what to change."
+    },
+    "label_problem": {
+      "ta": "பிரச்சனை",
+      "en": "Problem"
+    },
+    "label_urgency": {
+      "ta": "அவசரம்",
+      "en": "Urgency"
+    },
+    "label_place": {
+      "ta": "இடம்",
+      "en": "Place"
+    },
+    "label_district": {
+      "ta": "மாவட்டம்",
+      "en": "District"
+    },
+    "label_name": {
+      "ta": "பெயர்",
+      "en": "Name"
+    },
+    "label_phone": {
+      "ta": "மொபைல்",
+      "en": "Mobile"
+    },
+    "not_relevant": {
+      "ta": "நீங்க சொன்னது இந்தப் பக்கத்துக்குப் பொருந்தல. மறுபடியும் சொல்லுங்க.",
+      "en": "What you said does not fit this page. Please say it again."
+    },
+    "lang_set": {
+      "ta": "சரி, இனிமே தமிழ்ல பேசுறேன்.",
+      "en": "Okay, I will speak in English now."
+    },
+    "tab_all": {
+      "ta": "எல்லாப் புகார்களும்",
+      "en": "All"
+    },
+    "tab_draft": {
+      "ta": "வரைவுகள்",
+      "en": "Drafts"
+    },
+    "tab_open": {
+      "ta": "open-ஆ இருக்கிற புகார்கள்",
+      "en": "Open"
+    },
+    "tab_closed": {
+      "ta": "closed ஆன புகார்கள்",
+      "en": "Closed"
+    },
+    "cleared": {
+      "ta": "சரி, எல்லாத்தையும் அழிச்சிட்டேன். மறுபடியும் பிரச்சனையைச் சொல்லுங்க.",
+      "en": "Okay, I have cleared everything. Please tell me the problem again."
+    },
+    "not_understood": {
+      "ta": "மன்னிக்கணும், சரியா புரியல. கொஞ்சம் மெதுவா, மறுபடியும் சொல்லுங்க.",
+      "en": "Sorry, I did not understand. Please say it again, a little slowly."
+    },
+    "not_a_complaint": {
+      "ta": "இதுல புகார் எதுவும் புரியல. என்ன பிரச்சனை, எங்கேன்னு சொல்லுங்க.",
+      "en": "I could not find a complaint in that. Please tell me what the problem is and where."
+    },
+    "state_only_tn": {
+      "ta": "இப்போ தமிழ்நாடு மட்டும் தான் இருக்கு. மற்ற மாநிலங்கள் விரைவில் வரும்.",
+      "en": "Only Tamil Nadu is available now. Other states are coming soon."
+    },
+    "to_agent": {
+      "ta": "Agent பக்கத்துக்கு போறேன்.",
+      "en": "Opening the Agent page."
+    },
+    "voice_on": {
+      "ta": "சரி, voice on ஆயிடுச்சு. எப்போ வேணும்னாலும் \"சிவிக் வாய்ஸ்\" சொல்லுங்க.",
+      "en": "Okay, voice is on. Say \"CivicVoice\" any time."
+    },
+    "home_help": {
+      "ta": "சொல்லலாம்: \"புகார் பதிவு பண்ணணும்\", \"என் புகார் நிலை\", \"Agent mode\", இல்லன்னா நேரடியா மாவட்டமும் பிரச்சனையும் சொல்லுங்க.",
+      "en": "You can say: record a complaint, track my complaint, agent mode, or just say your district and the problem."
+    },
+    "confirm_delete_drafts": {
+      "ta": "{n} வரைவுகளையும் அழிக்கட்டுமா? \"ஆமா\" அல்லது \"வேண்டாம்\" சொல்லுங்க.",
+      "en": "Delete all {n} drafts? Say yes or no."
+    },
+    "confirm_delete_draft": {
+      "ta": "இந்த வரைவை அழிக்கட்டுமா: {d}? \"ஆமா\" அல்லது \"வேண்டாம்\" சொல்லுங்க.",
+      "en": "Delete this draft: {d}? Say yes or no."
+    },
+    "drafts_deleted": {
+      "ta": "சரி, {n} வரைவுகளை அழிச்சிட்டேன்.",
+      "en": "Done, I deleted {n} drafts."
+    },
+    "draft_deleted": {
+      "ta": "சரி, அந்த வரைவை அழிச்சிட்டேன்.",
+      "en": "Done, I deleted that draft."
+    },
+    "no_drafts": {
+      "ta": "அழிக்க வரைவு எதுவும் இல்ல.",
+      "en": "There are no drafts to delete."
+    },
+    "kept": {
+      "ta": "சரி, எதையும் அழிக்கல.",
+      "en": "Okay, I did not delete anything."
+    },
+    "opening_draft": {
+      "ta": "அந்த வரைவைத் திறக்கிறேன்.",
+      "en": "Opening that draft."
+    },
+    "pending_prefix": {
+      "ta": "இன்னும் தேவை:",
+      "en": "Still needed:"
+    },
+    "pending_suffix": {
+      "ta": "இதைச் சொல்லுங்க.",
+      "en": "Please say it."
+    },
+    "need_problem": {
+      "ta": "பிரச்சனை வகை",
+      "en": "the problem type"
+    },
+    "need_place": {
+      "ta": "இடம்",
+      "en": "the place"
+    },
+    "need_district": {
+      "ta": "மாவட்டம்",
+      "en": "the district"
+    },
+    "need_name": {
+      "ta": "உங்க பெயர்",
+      "en": "your name"
+    },
+    "need_phone": {
+      "ta": "மொபைல் நம்பர்",
+      "en": "your mobile number"
+    },
+    "wrong_phone": {
+      "ta": "மொபைல் நம்பர் சரியா இல்ல, 10 இலக்க நம்பர் வேணும்",
+      "en": "the mobile number looks wrong, it needs 10 digits"
+    },
+    "wrong_district": {
+      "ta": "மாவட்டம் பட்டியல்ல இல்ல, சரியான மாவட்டம் சொல்லுங்க",
+      "en": "that district is not in the list, please say the right one"
+    },
+    "all_filled": {
+      "ta": "எல்லா விவரமும் இருக்கு. சரின்னா \"சமர்ப்பி\"னு சொல்லுங்க, மாத்தணும்னா சொல்லுங்க.",
+      "en": "Everything is filled in. Say \"submit\" to file it, or tell me what to change."
+    },
+    "already_have": {
+      "ta": "{f} ஏற்கனவே இருக்கு.",
+      "en": "{f} is already filled in."
+    },
+    "convo_end": {
+      "ta": "சரி, நன்றி! மறுபடியும் தேவைப்பட்டா \"CivicVoice\"-னு சொல்லுங்க.",
+      "en": "Okay, thank you! Say \"CivicVoice\" whenever you need me again."
+    },
+    "convo_sleep": {
+      "ta": "நான் காத்திருக்கேன். தேவைப்பட்டா \"CivicVoice\"-னு சொல்லுங்க.",
+      "en": "I will wait. Say \"CivicVoice\" when you need me."
+    },
+    "state_home_only": {
+      "ta": "மாநிலம் மாத்த Home பக்கத்துக்கு போங்க. \"Home போ\"-னு சொல்லுங்க.",
+      "en": "To change the state, go to the Home page first. Say \"go home\"."
+    },
+    "finish_first": {
+      "ta": "இந்த complaint இன்னும் முடியல. முதல்ல submit பண்ணுங்க, இல்லன்னா \"அழிச்சிரு\"-னு சொல்லுங்க. அப்புறம் வேற பக்கம் போகலாம்.",
+      "en": "This complaint is not finished. Submit it first, or say \"clear\". Then you can go to another page."
+    },
+    "which_page": {
+      "ta": "எந்தப் பக்கம் போகணும்? \"Track\", \"Home\", இல்லன்னா \"Agent\"-னு சொல்லுங்க.",
+      "en": "Which page? Say \"Track\", \"Home\" or \"Agent\"."
+    },
+    "ask_name_ok": {
+      "ta": "உங்க பெயர் \"{n}\"-னு எழுதிட்டேன். சரியா? சரின்னா \"ஆமா\" சொல்லுங்க, இல்லன்னா சரியான பெயரை மட்டும் சொல்லுங்க.",
+      "en": "I wrote your name as \"{n}\". Is that right? Say yes, or say just your correct name."
+    },
+    "say_help": {
+      "ta": "இந்தப் பக்கத்தை எப்படி use பண்ணணும்னு தெரியணும்னா \"உதவி\"-னு சொல்லுங்க.",
+      "en": "Say \"help\" to hear how to use this page."
+    },
+    "photo_tap": {
+      "ta": "Photo optional தான். சேர்க்கணும்னா திறந்த window-ல photo-வ தேர்ந்தெடுங்க. Window வரலன்னா \"Add photos\" button-ஐ tap பண்ணுங்க.",
+      "en": "A photo is optional. Pick one in the window that opened. If no window opened, tap the \"Add photos\" button."
+    },
+    "reopen_spoken": {
+      "ta": "சரி, இந்த complaint-ஐ திரும்ப open பண்ணலாம். நீங்க சொன்னதை காரணமா எழுதிட்டேன். Photo இருந்தா சேருங்க, அப்புறம் \"submit\"-னு சொல்லுங்க.",
+      "en": "Okay, this complaint can be reopened. I wrote what you said as the reason. Add a photo if you have one, then say submit."
+    },
+    "reopen_filed": {
+      "ta": "திரும்ப open பண்ணிட்டேன். Engineer-க்கு அனுப்பிட்டோம்.",
+      "en": "Reopened and sent back to the engineer."
+    },
+    "already_here": {
+      "ta": "நீங்க ஏற்கனவே இந்தப் பக்கத்துல தான் இருக்கீங்க.",
+      "en": "You are already on this page."
+    },
+    "replaced": {
+      "ta": "சரி, முதல்ல சொன்னதை விட்டுட்டு இப்போ சொன்ன பிரச்சனையை எடுத்துக்கிட்டேன்.",
+      "en": "Okay, I replaced what you said before with this new problem."
     }
   },
   "urgency_labels": {
@@ -146,6 +464,10 @@
       "ta": "நடைபெறுகிறது",
       "en": "In progress"
     },
+    "Done": {
+      "ta": "பணி முடிந்தது",
+      "en": "Work done"
+    },
     "Closed": {
       "ta": "முடிக்கப்பட்டது",
       "en": "Closed"
@@ -165,7 +487,17 @@
     "seri",
     "ஆமா",
     "ஆம்",
-    "சரி"
+    "சரி",
+    "close",
+    "close பண்ணு",
+    "close pannu",
+    "fixed",
+    "solved",
+    "resolved",
+    "சரியாயிடுச்சு",
+    "சரி ஆயிடுச்சு",
+    "முடிஞ்சது",
+    "solve ஆயிடுச்சு"
   ],
   "no_words": [
     "illa",
@@ -175,7 +507,23 @@
     "vendam",
     "இல்ல",
     "இல்லை",
-    "வேண்டாம்"
+    "வேண்டாம்",
+    "reopen",
+    "re open",
+    "open again",
+    "திரும்ப open",
+    "திருப்பி open",
+    "thirumba open",
+    "thiruppi open",
+    "முடியல",
+    "mudiyala",
+    "solve ஆகல",
+    "solve பண்ணல",
+    "சரியாகல",
+    "not fixed",
+    "not solved",
+    "still there",
+    "இன்னும் இருக்கு"
   ],
   "correct_words": [
     "maathunga",
@@ -294,7 +642,8 @@
         "பல்லம்",
         "பல்லா"
       ],
-      "body": "Local civic body or highways team (mock mapping, verify before real use)"
+      "body": "Local civic body or highways team (mock mapping, verify before real use)",
+      "department": "roads"
     },
     "drainage": {
       "label": {
@@ -315,7 +664,8 @@
         "ட்ரைனேஜ்",
         "டிரெயினேஜ்"
       ],
-      "body": "Metro water and sewerage board (mock mapping, verify before real use)"
+      "body": "Metro water and sewerage board (mock mapping, verify before real use)",
+      "department": "storm_water"
     },
     "garbage": {
       "label": {
@@ -330,7 +680,8 @@
         "குப்பை",
         "கார்பேஜ்"
       ],
-      "body": "Solid waste management team (mock mapping, verify before real use)"
+      "body": "Solid waste management team (mock mapping, verify before real use)",
+      "department": "solid_waste"
     },
     "streetlight": {
       "label": {
@@ -349,7 +700,8 @@
         "ஸ்ட்ரீட்லைட்",
         "லைட்"
       ],
-      "body": "Electrical wing of the local body (mock mapping, verify before real use)"
+      "body": "Electrical wing of the local body (mock mapping, verify before real use)",
+      "department": "electrical"
     },
     "water_supply": {
       "label": {
@@ -366,7 +718,8 @@
         "தண்ணி வரல",
         "தண்ணீர் வரல"
       ],
-      "body": "Water supply team (mock mapping, verify before real use)"
+      "body": "Water supply team (mock mapping, verify before real use)",
+      "department": "water"
     },
     "open_manhole": {
       "label": {
@@ -379,7 +732,8 @@
         "மேன்ஹோல்",
         "மேன் ஹோல்"
       ],
-      "body": "Sewerage team (mock mapping, verify before real use)"
+      "body": "Sewerage team (mock mapping, verify before real use)",
+      "department": "storm_water"
     },
     "other": {
       "label": {
@@ -387,7 +741,8 @@
         "en": "Other"
       },
       "synonyms": [],
-      "body": "To be decided"
+      "body": "To be decided",
+      "department": "general"
     }
   },
   "urgency_high_words": [
@@ -418,11 +773,29 @@
   "helplines": [
     {
       "name": "Greater Chennai Corporation complaints",
-      "number": "1913"
+      "number": "1913",
+      "districts": [
+        "Chennai"
+      ],
+      "issues": [
+        "road_damage",
+        "drainage",
+        "open_manhole",
+        "garbage",
+        "streetlight"
+      ]
     },
     {
       "name": "Chennai Metro Water (CMWSSB)",
-      "number": "1916"
+      "number": "1916",
+      "districts": [
+        "Chennai"
+      ],
+      "issues": [
+        "water_supply",
+        "drainage",
+        "open_manhole"
+      ]
     },
     {
       "name": "CM Helpline (Mudhalvarin Mugavari)",
@@ -442,5 +815,1740 @@
     "Udhagamandalam",
     "Ooty",
     "Chennai"
-  ]
+  ],
+  "departments": {
+    "roads": {
+      "en": "Roads",
+      "ta": "சாலைகள்"
+    },
+    "storm_water": {
+      "en": "Storm Water Drain",
+      "ta": "மழைநீர் வடிகால்"
+    },
+    "solid_waste": {
+      "en": "Solid Waste Management",
+      "ta": "திடக்கழிவு மேலாண்மை"
+    },
+    "electrical": {
+      "en": "Electrical",
+      "ta": "மின்"
+    },
+    "water": {
+      "en": "Water supply",
+      "ta": "குடிநீர்"
+    },
+    "general": {
+      "en": "General",
+      "ta": "பொது"
+    }
+  },
+  "departments_note": "Department names for Chennai from chennaicorporation.gov.in/gcc/department (checked 11 Dec 2026). Issue-to-department mapping is a mock mapping, verify. Water supply is not a GCC department (mock, verify).",
+  "escalate_after_hours": 24,
+  "max_reopens": 1,
+  "districts": [
+    {
+      "en": "Ariyalur",
+      "ta": "அரியலூர்",
+      "lgd": 610
+    },
+    {
+      "en": "Chengalpattu",
+      "ta": "செங்கல்பட்டு",
+      "lgd": 730
+    },
+    {
+      "en": "Chennai",
+      "ta": "சென்னை",
+      "lgd": 568
+    },
+    {
+      "en": "Coimbatore",
+      "lgd": 569
+    },
+    {
+      "en": "Cuddalore",
+      "lgd": 570
+    },
+    {
+      "en": "Dharmapuri",
+      "lgd": 571
+    },
+    {
+      "en": "Dindigul",
+      "lgd": 572
+    },
+    {
+      "en": "Erode",
+      "lgd": 573
+    },
+    {
+      "en": "Kallakurichi",
+      "ta": "கள்ளக்குறிச்சி",
+      "lgd": 729
+    },
+    {
+      "en": "Kancheepuram",
+      "lgd": 574
+    },
+    {
+      "en": "Kanniyakumari",
+      "lgd": 575
+    },
+    {
+      "en": "Karur",
+      "lgd": 576
+    },
+    {
+      "en": "Krishnagiri",
+      "lgd": 577
+    },
+    {
+      "en": "Madurai",
+      "lgd": 578
+    },
+    {
+      "en": "Mayiladuthurai",
+      "lgd": 735
+    },
+    {
+      "en": "Nagapattinam",
+      "lgd": 579
+    },
+    {
+      "en": "Namakkal",
+      "lgd": 580
+    },
+    {
+      "en": "Perambalur",
+      "lgd": 581
+    },
+    {
+      "en": "Pudukkottai",
+      "lgd": 582
+    },
+    {
+      "en": "Ramanathapuram",
+      "lgd": 583
+    },
+    {
+      "en": "Ranipet",
+      "ta": "ராணிப்பேட்டை",
+      "lgd": 731
+    },
+    {
+      "en": "Salem",
+      "lgd": 584
+    },
+    {
+      "en": "Sivaganga",
+      "lgd": 585
+    },
+    {
+      "en": "Tenkasi",
+      "ta": "தென்காசி",
+      "lgd": 733
+    },
+    {
+      "en": "Thanjavur",
+      "lgd": 586
+    },
+    {
+      "en": "Theni",
+      "lgd": 588
+    },
+    {
+      "en": "The Nilgiris",
+      "lgd": 587
+    },
+    {
+      "en": "Thiruvallur",
+      "lgd": 589
+    },
+    {
+      "en": "Thiruvarur",
+      "lgd": 590
+    },
+    {
+      "en": "Thoothukkudi",
+      "lgd": 594
+    },
+    {
+      "en": "Tiruchirappalli",
+      "lgd": 591
+    },
+    {
+      "en": "Tirunelveli",
+      "lgd": 592
+    },
+    {
+      "en": "Tirupathur",
+      "ta": "திருப்பத்தூர்",
+      "lgd": 732
+    },
+    {
+      "en": "Tiruppur",
+      "lgd": 634
+    },
+    {
+      "en": "Tiruvannamalai",
+      "lgd": 593
+    },
+    {
+      "en": "Vellore",
+      "lgd": 595
+    },
+    {
+      "en": "Viluppuram",
+      "lgd": 596
+    },
+    {
+      "en": "Virudhunagar",
+      "lgd": 597
+    }
+  ],
+  "districts_source": "Local Government Directory (lgdirectory.gov.in), Tamil Nadu districts, downloaded 2026-12-11",
+  "wake_words": [
+    "civicvoice",
+    "civic voice",
+    "civic vice",
+    "sivic voice",
+    "சிவிக் வாய்ஸ்",
+    "சிவிக்வாய்ஸ்",
+    "சிவிக் வாய்",
+    "civic voys",
+    "civic voyce",
+    "civic boys",
+    "civic choice",
+    "civic wise",
+    "civic ways",
+    "civil voice",
+    "civic voices",
+    "civicvoice app"
+  ],
+  "helplines_note": "A helpline shows only for the listed districts and problem types. No list = all. Issue-to-helpline mapping is a mock, verify before real use.",
+  "wake_language": "en-IN",
+  "track_words": {
+    "draft": [
+      "draft",
+      "drafts",
+      "வரைவு",
+      "வரைவுகள்",
+      "டிராஃப்ட்",
+      "டிராப்ட்"
+    ],
+    "closed": [
+      "closed",
+      "close",
+      "completed",
+      "solved",
+      "முடிந்த",
+      "முடிஞ்ச",
+      "மூடிய",
+      "மூடின",
+      "தீர்ந்த",
+      "க்ளோஸ்",
+      "க்ளோஸ்டு",
+      "க்ளோஸ்ட்",
+      "close ஆன",
+      "mudinja",
+      "enclosed",
+      "closed ones",
+      "close ones"
+    ],
+    "open": [
+      "open complaints",
+      "open tickets",
+      "open ones",
+      "pending",
+      "not closed",
+      "still open",
+      "திறந்த",
+      "திறந்தவை",
+      "நிலுவை",
+      "நிலுவையில்",
+      "இன்னும் முடியாத",
+      "முடியாத",
+      "நடந்துட்டு",
+      "ஓப்பன் ஆன",
+      "பெண்டிங்"
+    ],
+    "all": [
+      "all",
+      "everything",
+      "ellam",
+      "எல்லாம்",
+      "எல்லா",
+      "அனைத்தும்",
+      "ஆல்"
+    ]
+  },
+  "places_file": "data/tn_places.json",
+  "wake_terms": [
+    "CivicVoice",
+    "civic voice",
+    "சிவிக் வாய்ஸ்",
+    "சிவிக்வாய்ஸ்"
+  ],
+  "tts_speakers": {
+    "ta-IN": "gokul_ta_narration",
+    "en-IN": "simran_en_customer",
+    "kn-IN": "chaitra_kn_conversation"
+  },
+  "nav_words": {
+    "submit": [
+      "submit",
+      "submit complaint",
+      "submit it",
+      "send it",
+      "file it",
+      "file the complaint",
+      "சமர்ப்பி",
+      "சமர்ப்பிக்கவும்",
+      "சமர்ப்பிங்க",
+      "அனுப்பு",
+      "அனுப்புங்க",
+      "சப்மிட்",
+      "சப்மிட் பண்ணு",
+      "சப்மிட் பண்ணுங்க",
+      "submit பண்ணு",
+      "submit பண்ணுங்க",
+      "samarpi",
+      "samarpikka",
+      "samarpikkavum",
+      "samarpinga",
+      "anuppu",
+      "anuppunga",
+      "submit pannu",
+      "submit pannunga",
+      "சமர்ப்பிங்க",
+      "submit பண்ணிடுங்க",
+      "சமர்ப்பிச்சிடுங்க",
+      "file பண்ணுங்க",
+      "பதிவு பண்ணுங்க",
+      "பதிவு செய்யுங்க",
+      "register பண்ணுங்க"
+    ],
+    "next": [
+      "next",
+      "continue",
+      "go next",
+      "check and submit",
+      "அடுத்து",
+      "அடுத்தது",
+      "நெக்ஸ்ட்",
+      "next பண்ணு",
+      "aduthu",
+      "aduthathu",
+      "அடுத்து போ",
+      "அடுத்த பக்கம்",
+      "next page",
+      "next போலாம்",
+      "அடுத்து போலாம்",
+      "adutha pakkam"
+    ],
+    "track": [
+      "track",
+      "my complaints",
+      "show complaints",
+      "complaint list",
+      "track complaints",
+      "track my complaint",
+      "என் புகார்கள்",
+      "எனது புகார்கள்",
+      "புகார்கள்",
+      "ட்ராக்",
+      "ட்ராக் பண்ணு",
+      "track பண்ணு",
+      "en pugargal",
+      "enathu pugargal",
+      "pugargal",
+      "track a complaint",
+      "track complaint",
+      "track my status",
+      "my status",
+      "complaint status",
+      "check status",
+      "status",
+      "என் புகார் நிலை",
+      "புகார் நிலை",
+      "நிலைமை என்ன",
+      "ஸ்டேட்டஸ்",
+      "status பாக்கணும்",
+      "track பண்ணணும்",
+      "tracking",
+      "tracking page",
+      "track page",
+      "tracking பக்கம்",
+      "track பக்கம்",
+      "complaints பக்கம்",
+      "என் complaints",
+      "என்னோட complaints",
+      "complaint list பக்கம்",
+      "tracking mode",
+      "track mode",
+      "track a complaint page",
+      "complaint status page",
+      "status tracking page",
+      "complaint status tracking",
+      "open the track page",
+      "open track"
+    ],
+    "record": [
+      "new complaint",
+      "report a problem",
+      "new problem",
+      "file a new complaint",
+      "make a complaint",
+      "புதிய புகார்",
+      "புது புகார்",
+      "புகார் கொடு",
+      "புகார் சொல்லணும்",
+      "new complaint பண்ணு",
+      "pudhiya pugar",
+      "puthiya pugar",
+      "pudhu pugar",
+      "record a complaint",
+      "record complaint",
+      "record my complaint",
+      "complaint record",
+      "register a complaint",
+      "file a complaint",
+      "raise a complaint",
+      "புகார் பதிவு",
+      "புகார் பதிவு பண்ணணும்",
+      "புகார் பதிவு செய்",
+      "புகார் சொல்லணும்",
+      "complaint பண்ணணும்",
+      "complaint கொடுக்கணும்",
+      "complaint record பண்ணு",
+      "ticket raise பண்ணணும்",
+      "pugar pathivu",
+      "புது complaint",
+      "புதிய complaint",
+      "இன்னொரு complaint",
+      "இன்னொரு புகார்",
+      "வேற complaint",
+      "complaint raise",
+      "complaint raise பண்ணு",
+      "complaint raise பண்ணணும்",
+      "raise பண்ணு",
+      "complaint போடணும்",
+      "complaint போடு",
+      "complaint பண்ணு",
+      "New-ஆ complaint",
+      "puthu complaint",
+      "pudhu complaint",
+      "innoru complaint",
+      "complaint raise pannu",
+      "complaint pannanum",
+      "complaint podanum",
+      "another complaint",
+      "one more complaint",
+      "raise a new complaint"
+    ],
+    "home": [
+      "home",
+      "home page",
+      "main page",
+      "go home",
+      "முகப்பு",
+      "முகப்புப் பக்கம்",
+      "ஹோம்",
+      "ஹோம் பேஜ்",
+      "mugappu"
+    ],
+    "back": [
+      "go back",
+      "back",
+      "previous",
+      "previous page",
+      "பின்னால்",
+      "பின்னால் போ",
+      "திரும்பி போ",
+      "பேக்",
+      "back போ",
+      "pinnal",
+      "pinnaal",
+      "thirumbi po",
+      "பின்னாடி",
+      "பின்னாடி போ",
+      "பின்னால போ",
+      "முந்தைய பக்கம்",
+      "முன்னாடி இருந்த பக்கம்",
+      "pinnadi po"
+    ],
+    "help": [
+      "help",
+      "what can i say",
+      "உதவி",
+      "ஹெல்ப்",
+      "udhavi",
+      "uthavi",
+      "how does this work",
+      "how does it work",
+      "how to use",
+      "how do i use this",
+      "how to use this page",
+      "explain this page",
+      "what is this page",
+      "எப்படி use பண்ணணும்",
+      "எப்படி use பண்றது",
+      "எப்படி யூஸ் பண்ணணும்",
+      "எப்படி பயன்படுத்துவது",
+      "இந்த பக்கத்தை எப்படி",
+      "எப்படி வேலை செய்யும்",
+      "எப்படி work ஆகும்",
+      "தெரியல சொல்லு",
+      "eppadi use pannanum",
+      "eppadi use panradhu",
+      "theriyala"
+    ],
+    "lang_en": [
+      "speak in english",
+      "talk in english",
+      "in english",
+      "english please",
+      "english-ல பேசு",
+      "english-ல பேசுங்க",
+      "english-ல சொல்லு",
+      "இங்கிலீஷ்ல பேசு",
+      "இங்கிலீஷ்ல",
+      "ஆங்கிலத்தில் பேசு",
+      "ஆங்கிலத்தில்",
+      "englishla pesu",
+      "say it in english",
+      "say that in english",
+      "can you say it in english",
+      "tell me in english",
+      "in english please",
+      "speak english",
+      "english-ல சொல்லுங்க",
+      "இங்கிலீஷ்ல சொல்லு",
+      "english la sollu",
+      "english la pesu"
+    ],
+    "lang_ta": [
+      "speak in tamil",
+      "talk in tamil",
+      "in tamil",
+      "tamil please",
+      "தமிழ்ல பேசு",
+      "தமிழ்ல பேசுங்க",
+      "தமிழில் பேசு",
+      "தமிழில்",
+      "தமிழ்ல",
+      "டமில்ல",
+      "tamil-ல பேசு",
+      "tamilla pesu",
+      "say it in tamil",
+      "speak tamil",
+      "in tamil please",
+      "தமிழ்ல சொல்லு",
+      "tamil la sollu",
+      "tamil la pesu"
+    ],
+    "agent": [
+      "agent",
+      "agent mode",
+      "agent page",
+      "staff",
+      "staff page",
+      "engineer page",
+      "officer page",
+      "ஏஜென்ட்",
+      "ஏஜென்ட் mode",
+      "ஏஜென்ட் பக்கம்",
+      "agent mode-க்கு மாத்து",
+      "staff பக்கம்",
+      "agent பக்கம்",
+      "agent-க்கு மாத்து",
+      "agent-க்கு போ",
+      "agent mode-க்கு போ",
+      "staff mode",
+      "open the agent mode",
+      "switch to agent",
+      "switch to the agent mode",
+      "agent mode only",
+      "open agent",
+      "go to agent"
+    ],
+    "state": [
+      "change the state",
+      "change state",
+      "state change",
+      "select state",
+      "which state",
+      "மாநிலம்",
+      "மாநிலத்தை மாத்து",
+      "மாநிலம் மாத்து",
+      "state மாத்து",
+      "ஸ்டேட் மாத்து",
+      "state change பண்ணு"
+    ],
+    "voice_on": [
+      "turn on voice",
+      "voice on",
+      "enable voice",
+      "enable civicvoice",
+      "switch on voice",
+      "start listening",
+      "வாய்ஸ் on",
+      "voice on பண்ணு",
+      "voice-ஐ on பண்ணு",
+      "குரல் on"
+    ],
+    "photo": [
+      "photo",
+      "photos",
+      "போட்டோ",
+      "புகைப்படம்",
+      "படம்",
+      "photo upload",
+      "upload photo",
+      "add photo",
+      "add a photo",
+      "photo சேர்",
+      "photo போடு",
+      "photo upload பண்ணு",
+      "photo add பண்ணு",
+      "image",
+      "picture"
+    ]
+  },
+  "name_markers": [
+    "my name is",
+    "name is",
+    "this is",
+    "i am",
+    "என் பெயர்",
+    "என்னுடைய பெயர்",
+    "என் பேரு",
+    "என்னோட பேரு",
+    "பெயர்",
+    "பேரு",
+    "en peyar",
+    "en peru",
+    "your name is",
+    "name",
+    "பெயரு",
+    "பேர்",
+    "என் பேர்",
+    "naan",
+    "my name"
+  ],
+  "name_stop_words": [
+    "phone",
+    "number",
+    "mobile",
+    "and",
+    "my",
+    "போன்",
+    "நம்பர்",
+    "மொபைல்",
+    "எண்",
+    "பெயர்",
+    "பேரு",
+    "enter",
+    "entered",
+    "entry",
+    "fill",
+    "filled",
+    "is",
+    "not",
+    "already",
+    "here",
+    "there",
+    "இல்ல",
+    "இல்லை",
+    "வரல",
+    "ஆகல",
+    "பண்ணல",
+    "போடல",
+    "கொடுக்கல",
+    "எழுதல",
+    "என்டர்",
+    "illa",
+    "aagala",
+    "pannala",
+    "the",
+    "a",
+    "field",
+    "box",
+    "அங்க",
+    "இங்க",
+    "தான்"
+  ],
+  "confirm_words": [
+    "சரி",
+    "சரிங்க",
+    "சரிதான்",
+    "சரியா இருக்கு",
+    "சரியாக இருக்கு",
+    "சரியாக உள்ளது",
+    "சரியாக இருக்கிறது",
+    "இது சரி",
+    "இது சரியா இருக்கு",
+    "எல்லாம் சரி",
+    "ஆமா",
+    "ஆமாம்",
+    "ஆமாங்க",
+    "ஆம்",
+    "அதுதான்",
+    "அதே தான்",
+    "அப்படியே",
+    "அப்படித்தான்",
+    "கரெக்ட்",
+    "கரெக்டா இருக்கு",
+    "கரெக்ட் தான்",
+    "ஓகே",
+    "ஓக்கே",
+    "போலாம்",
+    "போகலாம்",
+    "போங்க",
+    "அடுத்து போலாம்",
+    "அடுத்து போங்க",
+    "தொடரலாம்",
+    "பரவாயில்லை",
+    "நல்லா இருக்கு",
+    "yes",
+    "yeah",
+    "yep",
+    "yup",
+    "ok",
+    "okay",
+    "okey",
+    "correct",
+    "right",
+    "that's right",
+    "exactly",
+    "fine",
+    "sure",
+    "proceed",
+    "go ahead",
+    "perfect",
+    "all good",
+    "looks good",
+    "sari",
+    "seri",
+    "sariya irukku",
+    "sariyaga ullathu",
+    "aama",
+    "aamaa",
+    "amam",
+    "aamanga",
+    "adhuthaan",
+    "athuthan",
+    "apdiye",
+    "appadiye",
+    "polam",
+    "pogalam",
+    "ponga",
+    "correct thaan",
+    "okay thaan"
+  ],
+  "change_words": [
+    "இல்ல",
+    "இல்லை",
+    "இல்லீங்க",
+    "வேண்டாம்",
+    "தப்பு",
+    "தப்பா",
+    "தவறு",
+    "தவறாக",
+    "சரியில்ல",
+    "சரி இல்ல",
+    "சரியில்லை",
+    "மாத்துங்க",
+    "மாத்து",
+    "மாத்தணும்",
+    "மாற்று",
+    "மாற்றவும்",
+    "அது இல்ல",
+    "அப்படி இல்ல",
+    "திருத்து",
+    "திருத்துங்க",
+    "no",
+    "nope",
+    "not",
+    "wrong",
+    "incorrect",
+    "change",
+    "change it",
+    "edit",
+    "mistake",
+    "not correct",
+    "illa",
+    "illai",
+    "illeenga",
+    "venam",
+    "vendam",
+    "thappu",
+    "thappa",
+    "maathunga",
+    "mathunga",
+    "maathu",
+    "sariyilla"
+  ],
+  "urgency_up_words": [
+    "ரொம்ப அவசரம்",
+    "மிக அவசரம்",
+    "அவசரம்",
+    "அவசரமா",
+    "அவசரமான",
+    "உடனே",
+    "உடனடியா",
+    "உடனடியாக",
+    "முக்கியம்",
+    "முக்கியமா",
+    "முக்கியமான",
+    "ரொம்ப முக்கியம்",
+    "ரொம்ப பிரச்சனை",
+    "பெரிய பிரச்சனை",
+    "ஆபத்தா",
+    "ஆபத்து",
+    "high urgency",
+    "high-ஆ",
+    "high பண்ணுங்க",
+    "அர்ஜென்ட்",
+    "urgent",
+    "very urgent",
+    "highly urgent",
+    "emergency",
+    "immediately",
+    "asap",
+    "high priority",
+    "make it high",
+    "high",
+    "dangerous",
+    "serious",
+    "romba avasaram",
+    "avasaram",
+    "udane",
+    "mukkiyam",
+    "mukkiyama",
+    "romba prachanai",
+    "periya prachanai",
+    "aabathu"
+  ],
+  "urgency_down_words": [
+    "அவசரம் இல்ல",
+    "அவசரமில்லை",
+    "மெதுவா",
+    "மெதுவாக பாத்துக்கலாம்",
+    "low",
+    "low urgency",
+    "not urgent",
+    "no hurry",
+    "later is fine",
+    "avasaram illa",
+    "medhuva"
+  ],
+  "urgency_medium_words": [
+    "நடுத்தர",
+    "சாதாரணம்",
+    "medium",
+    "normal",
+    "moderate",
+    "naduthara",
+    "saadharanam"
+  ],
+  "ref_words": [
+    "cv",
+    "c v",
+    "see v",
+    "ticket",
+    "number",
+    "complaint",
+    "சிவி",
+    "சி வி",
+    "சீவி",
+    "டிக்கெட்",
+    "நம்பர்",
+    "புகார்",
+    "கம்ப்ளைன்ட்"
+  ],
+  "ordinal_words": {
+    "1": [
+      "first",
+      "1st",
+      "முதல்",
+      "முதல்ல",
+      "முதலாவது",
+      "முதல் டிக்கெட்",
+      "first-ஆ",
+      "பர்ஸ்ட்",
+      "mudhal"
+    ],
+    "2": [
+      "second",
+      "2nd",
+      "இரண்டாவது",
+      "ரெண்டாவது",
+      "செகண்ட்",
+      "rendavathu"
+    ],
+    "3": [
+      "third",
+      "3rd",
+      "மூன்றாவது",
+      "மூணாவது",
+      "தேர்ட்",
+      "moonavathu"
+    ],
+    "4": [
+      "fourth",
+      "4th",
+      "நான்காவது",
+      "நாலாவது"
+    ],
+    "5": [
+      "fifth",
+      "5th",
+      "ஐந்தாவது",
+      "அஞ்சாவது"
+    ],
+    "last": [
+      "last",
+      "கடைசி",
+      "கடைசியா",
+      "லாஸ்ட்",
+      "kadaisi"
+    ]
+  },
+  "open_words": [
+    "open",
+    "show",
+    "see",
+    "go to",
+    "திற",
+    "திறந்து",
+    "ஓப்பன்",
+    "ஓபன்",
+    "காட்டு",
+    "காமி",
+    "பாரு",
+    "பாக்கணும்",
+    "பார்க்கணும்",
+    "போ",
+    "எடு",
+    "kaattu",
+    "kaami",
+    "paaru"
+  ],
+  "staff_words": {
+    "help": [
+      "help",
+      "what can i say",
+      "உதவி",
+      "ஹெல்ப்",
+      "என்ன சொல்லலாம்",
+      "enna sollalam",
+      "udhavi"
+    ],
+    "back": [
+      "go back",
+      "back",
+      "ticket list",
+      "all tickets",
+      "பின்னால்",
+      "பின்னாடி",
+      "திரும்பி போ",
+      "திரும்ப போ",
+      "லிஸ்டுக்கு போ",
+      "லிஸ்ட்",
+      "பேக்",
+      "pinnaadi",
+      "thirumbi po"
+    ],
+    "start": [
+      "start work",
+      "start",
+      "begin",
+      "வேலை ஆரம்பி",
+      "வேலையை ஆரம்பி",
+      "ஆரம்பி",
+      "ஆரம்பிக்கலாம்",
+      "தொடங்கு",
+      "தொடங்கலாம்",
+      "ஸ்டார்ட்",
+      "start பண்ணு",
+      "start பண்ணுங்க",
+      "aarambi"
+    ],
+    "done": [
+      "mark done",
+      "mark it done",
+      "work done",
+      "done",
+      "finished",
+      "completed",
+      "முடிஞ்சது",
+      "முடிந்தது",
+      "வேலை முடிஞ்சது",
+      "வேலை முடிந்தது",
+      "முடிச்சாச்சு",
+      "டன்",
+      "done பண்ணு",
+      "done பண்ணுங்க",
+      "mudinjathu",
+      "mudichachu"
+    ],
+    "chief": [
+      "chief engineer",
+      "chief",
+      "சீஃப் இன்ஜினியர்",
+      "சீஃப்",
+      "சீப்",
+      "தலைமை பொறியாளர்",
+      "chief engineer page",
+      "chief page"
+    ],
+    "engineer": [
+      "engineer",
+      "engineer page",
+      "my tickets",
+      "இன்ஜினியர்",
+      "என்ஜினியர்",
+      "பொறியாளர்",
+      "என் டிக்கெட்",
+      "என் டிக்கெட்டுகள்"
+    ],
+    "status": [
+      "status",
+      "details",
+      "summary",
+      "read it",
+      "விவரம்",
+      "விவரங்கள்",
+      "ஸ்டேட்டஸ்",
+      "நிலைமை",
+      "என்ன நிலைமை",
+      "details சொல்லு",
+      "vivaram"
+    ],
+    "user": [
+      "user",
+      "user mode",
+      "user page",
+      "citizen page",
+      "citizen app",
+      "யூசர்",
+      "யூசர் பக்கம்",
+      "பொதுமக்கள் பக்கம்",
+      "user mode-க்கு மாத்து"
+    ]
+  },
+  "lang_words": {
+    "en": [
+      "speak in english",
+      "talk in english",
+      "in english",
+      "english please",
+      "english-ல பேசு",
+      "english-ல பேசுங்க",
+      "english-ல சொல்லு",
+      "இங்கிலீஷ்ல பேசு",
+      "இங்கிலீஷ்ல",
+      "ஆங்கிலத்தில் பேசு",
+      "ஆங்கிலத்தில்",
+      "englishla pesu"
+    ],
+    "ta": [
+      "speak in tamil",
+      "talk in tamil",
+      "in tamil",
+      "tamil please",
+      "தமிழ்ல பேசு",
+      "தமிழ்ல பேசுங்க",
+      "தமிழில் பேசு",
+      "தமிழில்",
+      "தமிழ்ல",
+      "டமில்ல",
+      "tamil-ல பேசு",
+      "tamilla pesu"
+    ]
+  },
+  "staff_filter_words": {
+    "closed": [
+      "closed",
+      "close",
+      "க்ளோஸ்",
+      "க்ளோஸ்டு",
+      "க்ளோஸ்ட்",
+      "மூடிய",
+      "மூடின",
+      "மூடப்பட்ட",
+      "முடிஞ்ச",
+      "முடிந்த",
+      "முடிஞ்சது list",
+      "close ஆன",
+      "closed ஆன",
+      "mudinja",
+      "enclosed"
+    ],
+    "reopened": [
+      "reopened",
+      "reopen",
+      "re open",
+      "ரீஓப்பன்",
+      "ரீ ஓப்பன்",
+      "மீண்டும் திறந்த",
+      "மறுபடி திறந்த",
+      "திரும்ப திறந்த"
+    ],
+    "in progress": [
+      "in progress",
+      "progress",
+      "ongoing",
+      "working",
+      "நடக்குது",
+      "நடந்துட்டு",
+      "நடைபெறுகிறது",
+      "வேலை நடக்குற",
+      "பிராக்ரஸ்"
+    ],
+    "waiting": [
+      "waiting",
+      "waiting for citizen",
+      "காத்திருக்கு",
+      "காத்திருக்கும்",
+      "வெயிட்டிங்"
+    ],
+    "new": [
+      "new",
+      "new tickets",
+      "புது",
+      "புதிய",
+      "புதுசு",
+      "நியூ"
+    ],
+    "to do": [
+      "to do",
+      "todo",
+      "pending",
+      "செய்ய வேண்டிய",
+      "பாக்கி",
+      "பெண்டிங்",
+      "டூ டூ"
+    ],
+    "over 24": [
+      "over 24",
+      "overdue",
+      "late",
+      "delayed",
+      "24 மணி",
+      "லேட்",
+      "தாமதம்",
+      "தாமதமான"
+    ],
+    "reopen used": [
+      "reopen used",
+      "final",
+      "கடைசி வாய்ப்பு"
+    ],
+    "all": [
+      "all",
+      "everything",
+      "escalated",
+      "எல்லாம்",
+      "எல்லா",
+      "அனைத்தும்",
+      "ஆல்"
+    ]
+  },
+  "dept_words": {
+    "roads": [
+      "road",
+      "roads",
+      "ரோடு",
+      "ரோட்",
+      "சாலை",
+      "சாலைகள்",
+      "road department"
+    ],
+    "storm_water": [
+      "drain",
+      "drainage",
+      "storm water",
+      "டிரைனேஜ்",
+      "வடிகால்",
+      "மழைநீர்",
+      "சாக்கடை",
+      "மழைநீர் வடிகால்"
+    ],
+    "solid_waste": [
+      "garbage",
+      "waste",
+      "solid waste",
+      "குப்பை",
+      "திடக்கழிவு",
+      "கழிவு",
+      "கார்பேஜ்",
+      "kuppai"
+    ],
+    "electrical": [
+      "electrical",
+      "electricity",
+      "streetlight",
+      "street light",
+      "கரண்ட்",
+      "மின்",
+      "மின்சாரம்",
+      "லைட்",
+      "தெருவிளக்கு",
+      "எலக்ட்ரிக்கல்",
+      "current",
+      "current department",
+      "கரண்டு",
+      "மின்வாரியம்"
+    ],
+    "water": [
+      "water supply",
+      "water",
+      "drinking water",
+      "தண்ணி",
+      "தண்ணீர்",
+      "குடிநீர்",
+      "வாட்டர்",
+      "thanni",
+      "kudineer"
+    ],
+    "general": [
+      "general",
+      "பொது",
+      "ஜெனரல்"
+    ]
+  },
+  "staff_phrases": {
+    "welcome": {
+      "ta": "சிவிக் வாய்ஸ் staff பக்கத்துக்கு வரவேற்கிறோம். \"சிவிக் வாய்ஸ்\" என்று சொல்லுங்க, பீப் கேட்டதும் command சொல்லுங்க: உதாரணம், \"CV 8 open பண்ணு\", \"வேலை ஆரம்பி\", \"முடிஞ்சது\".",
+      "en": "Welcome to CivicVoice for staff. Say \"CivicVoice\", then a command, like: open CV 8, start work, or mark done."
+    },
+    "heard": {
+      "ta": "கேட்டது:",
+      "en": "Heard:"
+    },
+    "nothing_heard": {
+      "ta": "எதுவும் கேட்கல. \"சிவிக் வாய்ஸ்\" சொல்லுங்க, இல்லன்னா mic-ஐ தொட்டு மறுபடியும் சொல்லுங்க.",
+      "en": "I did not hear anything. Say \"CivicVoice\" or tap the mic and try again."
+    },
+    "cannot_listen": {
+      "ta": "இந்த browser கேட்க முடியாது. Button-களைப் பயன்படுத்துங்க.",
+      "en": "This browser cannot listen. Please use the buttons."
+    },
+    "not_in_list": {
+      "ta": "{ref} இந்த list-ல இல்ல.",
+      "en": "{ref} is not in this list."
+    },
+    "no_match": {
+      "ta": "அந்தப் பெயர்ல டிக்கெட் இந்த list-ல இல்ல. CV நம்பர் சொல்லுங்க.",
+      "en": "No ticket with that name in this list. Please say the CV number."
+    },
+    "unsaved": {
+      "ta": "சேமிக்காத வேலை இருக்கு. Popup-ல தேர்ந்தெடுங்க.",
+      "en": "You have unsaved work. Please choose in the popup."
+    },
+    "opened": {
+      "ta": "திறந்தேன்.",
+      "en": "Opened"
+    },
+    "on_list": {
+      "ta": "நீங்க ticket list-லதான் இருக்கீங்க.",
+      "en": "You are on the ticket list."
+    },
+    "back_list": {
+      "ta": "Ticket list-க்கு திரும்பியாச்சு.",
+      "en": "Back to the ticket list."
+    },
+    "open_first": {
+      "ta": "முதல்ல ஒரு டிக்கெட் திறங்க. உதாரணம், \"CV 8 open பண்ணு\".",
+      "en": "Open a ticket first. For example, say open CV 8."
+    },
+    "chief_read_only": {
+      "ta": "Chief Engineer பக்கம் பார்க்க மட்டும்.",
+      "en": "The Chief Engineer view is read only."
+    },
+    "already_started": {
+      "ta": "வேலை ஏற்கனவே ஆரம்பிச்சாச்சு. என்ன செஞ்சீங்கன்னு சொல்லுங்க, பிறகு \"முடிஞ்சது\" சொல்லுங்க.",
+      "en": "Work has already started. Say what was done, then mark done."
+    },
+    "cannot_start": {
+      "ta": "இந்த டிக்கெட்டை இப்போ ஆரம்பிக்க முடியாது. நிலைமை: {status}.",
+      "en": "This ticket cannot be started now. Its status is {status}."
+    },
+    "started": {
+      "ta": "{ref} வேலை ஆரம்பிச்சாச்சு. முடிஞ்சதும் என்ன செஞ்சீங்கன்னு சொல்லுங்க, ஒரு photo சேருங்க, \"முடிஞ்சது\" சொல்லுங்க.",
+      "en": "Work started on {ref}. When it is finished, say what was done, add a photo, and say mark done."
+    },
+    "nothing_to_done": {
+      "ta": "இந்த டிக்கெட்ல இப்போ முடிக்க எதுவும் இல்ல.",
+      "en": "There is nothing to mark done on this ticket now."
+    },
+    "marked_done": {
+      "ta": "முடிஞ்சதுன்னு குறிச்சாச்சு. Fix ஆச்சான்னு citizen-கிட்ட கேட்போம்.",
+      "en": "Marked done. The citizen will be asked to confirm the fix."
+    },
+    "start_first": {
+      "ta": "முதல்ல வேலையை ஆரம்பிங்க, பிறகு என்ன செஞ்சீங்கன்னு சொல்லுங்க.",
+      "en": "Start the work first, then say what was done."
+    },
+    "note_added": {
+      "ta": "Note-ல சேர்த்தாச்சு.",
+      "en": "Added to the note."
+    },
+    "say_done": {
+      "ta": "Submit பண்ண \"முடிஞ்சது\" சொல்லுங்க.",
+      "en": "Say mark done to submit."
+    },
+    "add_photo": {
+      "ta": "குறைஞ்சது ஒரு photo சேருங்க, பிறகு \"முடிஞ்சது\" சொல்லுங்க.",
+      "en": "Add at least one photo, then say mark done."
+    },
+    "no_filter": {
+      "ta": "இங்க {f} list இல்ல.",
+      "en": "There is no {f} list here."
+    },
+    "showing": {
+      "ta": "{label} காட்டுறேன்: {n} டிக்கெட்.",
+      "en": "Showing {label}: {n} tickets."
+    },
+    "chief_all_depts": {
+      "ta": "Chief Engineer board எல்லா department-ம் காட்டும்.",
+      "en": "The Chief Engineer board shows all departments."
+    },
+    "dept_locked": {
+      "ta": "உங்க department உங்க account-ல set ஆகியிருக்கு.",
+      "en": "Your department is set by your account."
+    },
+    "already_dept": {
+      "ta": "நீங்க ஏற்கனவே {label}-லதான் இருக்கீங்க.",
+      "en": "You are already on {label}."
+    },
+    "showing_dept": {
+      "ta": "{label} டிக்கெட்டுகள் காட்டுறேன்.",
+      "en": "Showing {label} tickets."
+    },
+    "is_chief": {
+      "ta": "இது Chief Engineer board.",
+      "en": "This is the Chief Engineer board."
+    },
+    "is_engineer": {
+      "ta": "இது Engineer பக்கம்.",
+      "en": "This is the engineer view."
+    },
+    "role_locked": {
+      "ta": "உங்க account அந்தப் பக்கத்துக்கு மாற முடியாது.",
+      "en": "Your account cannot switch to that view."
+    },
+    "to_chief": {
+      "ta": "Chief Engineer board-க்கு மாறிட்டேன்.",
+      "en": "Chief Engineer board."
+    },
+    "to_engineer": {
+      "ta": "Engineer பக்கத்துக்கு மாறிட்டேன்.",
+      "en": "Engineer view."
+    },
+    "count": {
+      "ta": "இந்த list-ல {n} டிக்கெட் இருக்கு.",
+      "en": "{n} tickets in this list."
+    },
+    "summary": {
+      "ta": "{ref}: {issue}{where}. நிலைமை: {status}.",
+      "en": "{ref}: {issue}{where}. Status {status}."
+    },
+    "at": {
+      "ta": ", இடம் ",
+      "en": " at "
+    },
+    "help_list": {
+      "ta": "சொல்லலாம்: \"CV 8 open பண்ணு\", \"முதல் டிக்கெட் open பண்ணு\", \"Perungudi signal ticket காட்டு\", \"closed list காட்டு\", \"குடிநீர் department\", \"Chief Engineer பக்கம்\", \"English-ல பேசு\".",
+      "en": "You can say: open CV 8, open the first ticket, open the Perungudi signal ticket, closed, water supply, chief engineer, or speak in Tamil."
+    },
+    "help_ticket": {
+      "ta": "சொல்லலாம்: \"வேலை ஆரம்பி\", பிறகு என்ன செஞ்சீங்கன்னு சொல்லுங்க, பிறகு \"முடிஞ்சது\". List-க்கு போக \"பின்னாடி\".",
+      "en": "You can say: start work, then say what was done to write the note, then mark done. Say go back for the list."
+    },
+    "help_chief": {
+      "ta": "சொல்லலாம்: \"CV 11 open பண்ணு\", \"reopened list\", \"24 மணி தாண்டியவை\", \"எல்லாம்\", \"Engineer பக்கம்\".",
+      "en": "You can say: open CV 11, reopened, over 24 hours, all, engineer, or go back."
+    },
+    "not_relevant": {
+      "ta": "நீங்க சொன்னது இந்தப் பக்கத்துக்குப் பொருந்தல. மறுபடியும் சொல்லுங்க, இல்லன்னா \"உதவி\" சொல்லுங்க.",
+      "en": "That does not fit this page. Please say it again, or say help."
+    },
+    "lang_set": {
+      "ta": "சரி, இனிமே தமிழ்ல பேசுறேன்.",
+      "en": "Okay, I will speak in English now."
+    },
+    "to_user": {
+      "ta": "User பக்கத்துக்கு போறேன்.",
+      "en": "Opening the citizen page."
+    },
+    "convo_end": {
+      "ta": "சரி, நன்றி! மறுபடியும் தேவைப்பட்டா \"CivicVoice\"-னு சொல்லுங்க.",
+      "en": "Okay, thank you! Say \"CivicVoice\" whenever you need me again."
+    },
+    "convo_sleep": {
+      "ta": "நான் காத்திருக்கேன். தேவைப்பட்டா \"CivicVoice\"-னு சொல்லுங்க.",
+      "en": "I will wait. Say \"CivicVoice\" when you need me."
+    }
+  },
+  "clear_words": [
+    "erase",
+    "erase it",
+    "erase everything",
+    "delete",
+    "delete it",
+    "delete everything",
+    "reset",
+    "start again",
+    "start over",
+    "restart",
+    "cancel",
+    "cancel it",
+    "scrap it",
+    "அழி",
+    "அழிச்சிரு",
+    "அழிச்சிடு",
+    "அழிச்சுடு",
+    "அழிக்கவும்",
+    "அழிங்க",
+    "அழிச்சிருங்க",
+    "எல்லாத்தையும் அழி",
+    "நீக்கு",
+    "நீக்கிடு",
+    "மறுபடியும் ஆரம்பி",
+    "மறுபடி ஆரம்பி",
+    "புதுசா ஆரம்பி",
+    "திரும்ப ஆரம்பி",
+    "முதல்ல இருந்து",
+    "கேன்சல்",
+    "ரீசெட்",
+    "டிலீட்",
+    "azhichidu",
+    "azhi",
+    "marubadiyum aarambi"
+  ],
+  "clear_soft_words": [
+    "clear",
+    "clear it",
+    "clear பண்ணு",
+    "clear பண்ணிரு",
+    "clear பண்ணுங்க",
+    "க்ளியர்"
+  ],
+  "clear_scope_words": [
+    "everything",
+    "what i said",
+    "what i have said",
+    "this issue",
+    "the message",
+    "this message",
+    "எல்லாத்தையும்",
+    "எல்லாமே",
+    "நான் சொன்னது",
+    "நான் சொன்னத",
+    "நான் சொன்னதை",
+    "இந்த issue",
+    "மொத்தமா",
+    "முழுசா"
+  ],
+  "draft_words": [
+    "draft",
+    "drafts",
+    "my drafts",
+    "வரைவு",
+    "வரைவுகள்",
+    "டிராஃப்ட்",
+    "டிராப்ட்",
+    "save பண்ணாம",
+    "submit பண்ணாம",
+    "submit பண்ணாத",
+    "சமர்ப்பிக்காத",
+    "not submitted",
+    "unsaved",
+    "unsent"
+  ],
+  "delete_words": [
+    "delete",
+    "remove",
+    "clear",
+    "clear all",
+    "discard",
+    "throw away",
+    "நீக்கு",
+    "நீக்கிடு",
+    "அழி",
+    "அழிச்சிடு",
+    "அழிச்சிரு",
+    "அழிச்சுடு",
+    "தூக்கிடு",
+    "எடுத்துடு",
+    "clear பண்ணு",
+    "clear பண்ணிடு",
+    "delete பண்ணு",
+    "remove பண்ணு"
+  ],
+  "voice_examples": {
+    "_note": "Example sentences that teach the AI what people mean on each page. Add real sentences from the voice log (voice-log.html) with the right action; no code change needed.",
+    "home": [
+      [
+        "Civic Voice-ல் நான் இதுவரை செய்த complaints எல்லாவற்றையும் track பண்ணணும். Open பண்ணி check பண்ணணும்.",
+        "track"
+      ],
+      [
+        "என் complaint என்ன ஆச்சுன்னு பாக்கணும்",
+        "track"
+      ],
+      [
+        "ஒரு புது பிரச்சனை சொல்லணும்",
+        "record"
+      ],
+      [
+        "எங்க தெருவுல ஒரு problem இருக்கு, அதை register பண்ணணும்",
+        "record"
+      ],
+      [
+        "officer-ங்க பக்கம் போகணும்",
+        "agent"
+      ],
+      [
+        "வேற மாநிலம் select பண்ணணும்",
+        "state"
+      ]
+    ],
+    "track": [
+      [
+        "நான் என்னோட draft எல்லாத்தையும் clear பண்ணிடு. Submit பண்ணாம இருக்கறது எல்லாத்தையும் clear பண்ணிடு.",
+        "delete_drafts"
+      ],
+      [
+        "save பண்ணி வெச்சதை எல்லாம் காட்டு",
+        "show_tab draft"
+      ],
+      [
+        "closed ஆன complaints மட்டும் காட்டுங்க",
+        "show_tab closed"
+      ],
+      [
+        "இன்னும் முடியாத புகார் எல்லாம் பாக்கணும்",
+        "show_tab open"
+      ],
+      [
+        "Ashok Nagar drainage draft-ஐ திறங்க, continue பண்ணணும்",
+        "open_draft"
+      ],
+      [
+        "புது complaint raise பண்ணு",
+        "record"
+      ],
+      [
+        "இன்னொரு complaint பண்ணணும்",
+        "record"
+      ],
+      [
+        "என்ன பிரச்சனை இருக்குன்னு புது complaint பண்ணணும்",
+        "record"
+      ],
+      [
+        "New-ஆ ஒரு complaint போடணும்",
+        "record"
+      ]
+    ],
+    "status": [
+      [
+        "இப்போ என் complaint எந்த நிலைமையில இருக்கு",
+        "read_status"
+      ],
+      [
+        "இன்னும் சரி பண்ணல, அதே மாதிரி தான் இருக்கு",
+        "not_fixed"
+      ],
+      [
+        "சரி பண்ணிட்டாங்க, இப்போ நல்லா இருக்கு",
+        "fixed"
+      ],
+      [
+        "புது complaint raise பண்ணு",
+        "record"
+      ],
+      [
+        "இன்னொரு complaint பண்ணணும்",
+        "record"
+      ],
+      [
+        "என்ன பிரச்சனை இருக்குன்னு புது complaint பண்ணணும்",
+        "record"
+      ],
+      [
+        "New-ஆ ஒரு complaint போடணும்",
+        "record"
+      ]
+    ],
+    "staff": [
+      [
+        "முதல் டிக்கெட்டை open பண்ணுங்க",
+        "open (the first ticket on screen)"
+      ],
+      [
+        "Perungudi signal ticket காட்டு",
+        "open (the ticket whose place is Perungudi signal)"
+      ],
+      [
+        "Chief Engineer பக்கத்துக்கு போங்க",
+        "role chief"
+      ],
+      [
+        "கரண்ட் department காட்டு",
+        "dept electrical"
+      ]
+    ]
+  },
+  "bye_words": [
+    "நன்றி",
+    "ரொம்ப நன்றி",
+    "போதும்",
+    "அவ்வளவுதான்",
+    "அவ்ளோதான்",
+    "அவ்வளவு தான்",
+    "முடிஞ்சது",
+    "நிறுத்து",
+    "நிறுத்துங்க",
+    "bye",
+    "bye bye",
+    "thank you",
+    "thanks",
+    "thats all",
+    "that is all",
+    "stop listening",
+    "nandri",
+    "pothum",
+    "avlothan",
+    "போதும் நன்றி",
+    "சரி நன்றி"
+  ],
+  "name_filler_words": [
+    "வந்து",
+    "அது",
+    "அதாவது",
+    "இப்போ",
+    "இப்போதைக்கு",
+    "அப்புறம்",
+    "என்னன்னா",
+    "சரி",
+    "ok",
+    "okay",
+    "so",
+    "um",
+    "uh",
+    "ah",
+    "like",
+    "just",
+    "vandhu",
+    "vanthu",
+    "adhu",
+    "athu",
+    "அ",
+    "ம்"
+  ],
+  "go_words": [
+    "போ",
+    "போங்க",
+    "போகணும்",
+    "போகனும்",
+    "போலாம்",
+    "மாத்து",
+    "மாத்துங்க",
+    "திற",
+    "open",
+    "go",
+    "move",
+    "switch",
+    "po",
+    "ponum"
+  ],
+  "reopen_words": [
+    "reopen",
+    "re open",
+    "open again",
+    "open it again",
+    "not fixed",
+    "not solved",
+    "not done",
+    "still there",
+    "still not",
+    "திரும்ப open",
+    "திருப்பி open",
+    "திரும்பி open",
+    "மறுபடியும் open",
+    "thirumba open",
+    "thiruppi open",
+    "முடியல",
+    "முடியலை",
+    "mudiyala",
+    "solve ஆகல",
+    "solve ஆகவே இல்ல",
+    "solve பண்ணல",
+    "solve பண்ணவே இல்ல",
+    "பண்ணவே இல்ல",
+    "சரியாகல",
+    "சரி ஆகல",
+    "சரி பண்ணல",
+    "fix பண்ணல",
+    "fix ஆகல",
+    "இன்னும் இருக்கு",
+    "இன்னும் அப்படியே"
+  ],
+  "close_words": [
+    "close",
+    "close பண்ணு",
+    "close pannu",
+    "close பண்ணிடு",
+    "fixed",
+    "solved",
+    "resolved",
+    "சரியாயிடுச்சு",
+    "சரி ஆயிடுச்சு",
+    "sari aayiduchu",
+    "solve ஆயிடுச்சு",
+    "முடிஞ்சது",
+    "வேலை முடிஞ்சது"
+  ],
+  "confirm_do_words": [
+    "பண்ணிடு",
+    "பண்ணிருங்க",
+    "பண்ணுங்க",
+    "பண்ணு",
+    "அழிச்சிடு",
+    "அழிச்சிரு",
+    "அழைச்சிடு",
+    "அழி",
+    "delete",
+    "delete it",
+    "do it",
+    "go ahead",
+    "yes",
+    "ok",
+    "okay",
+    "sure",
+    "pannidu",
+    "pannu",
+    "azhichidu",
+    "ஆமா",
+    "சரி"
+  ],
+  "place_aliases": {
+    "ooty": "Udhagamandalam",
+    "ஊட்டி": "Udhagamandalam",
+    "kovai": "Coimbatore",
+    "கோவை": "Coimbatore",
+    "trichy": "Tiruchirappalli",
+    "திருச்சி": "Tiruchirappalli",
+    "tuticorin": "Thoothukkudi",
+    "தூத்துக்குடி": "Thoothukkudi",
+    "nellai": "Tirunelveli",
+    "நெல்லை": "Tirunelveli",
+    "kanyakumari": "Kanniyakumari",
+    "madras": "Chennai"
+  }
 }
