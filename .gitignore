@@ -10,7 +10,5 @@ data-src/lgd/
 /data-src/
 .mcp.json
 .playwright-mcp/
-# deck drafts and PowerPoint lock files: only the final deck is kept
+# PowerPoint lock files
 docs/round3/deck/~$*
-docs/round3/deck/CivicVoice-Finale*.pptx
-!docs/round3/deck/CivicVoice-Finale-v14.pptx

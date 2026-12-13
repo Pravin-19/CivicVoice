@@ -1,6 +1,6 @@
 # CivicVoice pitch script (finale, 13 Dec 2026)
 
-Deck: `docs/round3/deck/CivicVoice-Finale-v14.pptx` (12 slides + 2 appendix). The deck supports the live demo; it does not replace it.
+Deck: `docs/round3/deck/CivicVoice.pptx` (12 slides + 2 appendix). The deck supports the live demo; it does not replace it.
 
 ## Round 1: 4 minutes with a mentor (about 2.5 min demo, then Q&A)
 | Time | Do / say |

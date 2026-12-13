@@ -72,7 +72,7 @@ The latest edge run passed 100/100 (report: `docs/round3/EDGE-TEST-REPORT.md`). 
 
 ## Project layout
 
-`server.js` (static files + JSON API) · `lib/` (`sarvam.js` speech, `command.js` page commands, `dialog.js` conversation, `pageagent.js` page AI, `places.js` LGD matching, `extract.js` rules, `llm.js` grounded AI, `store.js` data) · `public/` (citizen app, staff board) · `config/tamil_nadu.json` (all words, phrases and departments; one file per state) · `docs/round3/` (pitch deck, pitch script, test reports, voice pipeline notes).
+`server.js` (static files + JSON API) · `lib/` (`sarvam.js` speech, `command.js` page commands, `dialog.js` conversation, `pageagent.js` page AI, `places.js` LGD matching, `extract.js` rules, `llm.js` grounded AI, `store.js` data) · `public/` (citizen app, staff board) · `config/tamil_nadu.json` (all words, phrases and departments; one file per state) · `docs/round3/` (pitch deck `deck/CivicVoice.pptx`, pitch script, test reports, voice pipeline notes).
 
 ## Known limits
 
